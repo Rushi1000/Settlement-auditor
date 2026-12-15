@@ -200,6 +200,11 @@ We found no archived CLINYC for the June 2 climate day. The June 4 CF6NYC
 lists **71°F** for June 2. Both temperatures win the **below 72°F**
 contract. The records do not establish how Kalshi obtained 66°F.
 
+The [Central Park evidence ZIP](data/nyc-2025/Central-Park-2025-NWS-NOAA-evidence.zip)
+contains 56 public NWS bulletin files and four NOAA data files for the
+February, March and June 2025 checks. Its SHA-256 checksum is
+`847151b339231653effa07dc9c7a66aa8c486e298f723e9196ab237f3d9ddcdb`.
+
 ### NWS products issued June 1–4, 2025
 
 We searched the Iowa Environmental Mesonet (IEM) archive by product and
