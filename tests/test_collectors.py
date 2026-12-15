@@ -1,4 +1,5 @@
 import json
+import sqlite3
 from datetime import UTC, datetime
 from decimal import Decimal
 from pathlib import Path
@@ -45,6 +46,30 @@ class Collectors(TestCase):
         self.assertEqual(ts, datetime(2024, 6, 6, 17, 53, tzinfo=UTC))
         self.assertIs(fetched.tzinfo, UTC)
         self.assertEqual((station, temp), ("KIXD", Decimal("82.04")))
+
+    def test_repeated_observation_keeps_first_fetch(self):
+        first = datetime(2024, 6, 6, 17, 54, tzinfo=UTC)
+        api = Mock()
+        api.get.side_effect = [(self.weather, first), (self.weather, first.replace(minute=55))]
+        nws.collect(api, self.db, "KIXD")
+        nws.collect(api, self.db, "KIXD")
+
+        conn = sqlite3.connect(":memory:")
+        self.addCleanup(conn.close)
+        conn.execute("""CREATE TABLE observations (
+            ts TEXT, fetched_at TEXT, station_id TEXT, temp_f NUMERIC,
+            product TEXT, is_final BOOLEAN
+        )""")
+        migration = Path(__file__).resolve().parents[1] / "db/migrations/002_observations_unique.sql"
+        conn.execute(migration.read_text())
+        # Replay both PostgreSQL inserts with SQLite placeholders and scalar values.
+        self.assertEqual(self.db.execute.call_count, 2)
+        for write in self.db.execute.call_args_list:
+            sql, (ts, fetched, station, temp) = write.args
+            conn.execute(sql.replace("%s", "?"),
+                         (ts.isoformat(), fetched.isoformat(), station, str(temp)))
+        rows = conn.execute("SELECT fetched_at FROM observations").fetchall()
+        self.assertEqual(rows, [(first.isoformat(),)])
 
     def test_units_and_null(self):
         temp = self.weather["properties"]["temperature"]
