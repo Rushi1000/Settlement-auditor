@@ -8,6 +8,7 @@ from engine.rulebook_parser import settlement_station
 
 BASE = "https://external-api.kalshi.com/trade-api/v2"
 SERIES = ("KXHIGHNY", "KXHIGHCHI")
+_reported_tickers: set[str] = set()
 FIELDS = ("yes_bid_dollars", "yes_ask_dollars", "last_price_dollars")
 
 
@@ -39,7 +40,9 @@ def collect(api, db, series):
                 try:
                     station = settlement_station(market)
                 except ValueError as exc:
-                    logging.error("Unverified station for %s (%s)", ticker, error_message(exc))
+                    if ticker not in _reported_tickers:
+                        logging.error("Unverified station for %s (%s)", ticker, error_message(exc))
+                        _reported_tickers.add(ticker)
                     station = None
                 rows.append((ticker, close, station, quotes))
 
@@ -51,9 +54,10 @@ def collect(api, db, series):
                        VALUES (%s, 'kalshi', %s, %s)
                        ON CONFLICT (ticker) DO UPDATE
                        SET close_time = EXCLUDED.close_time,
-                           station_id = EXCLUDED.station_id
+                           station_id = COALESCE(EXCLUDED.station_id, markets.station_id)
                        WHERE markets.close_time IS DISTINCT FROM EXCLUDED.close_time
-                          OR markets.station_id IS DISTINCT FROM EXCLUDED.station_id""",
+                          OR (EXCLUDED.station_id IS NOT NULL
+                              AND markets.station_id IS DISTINCT FROM EXCLUDED.station_id)""",
                     [(ticker, close, station) for ticker, close, station, _ in rows],
                 )
                 cursor.executemany(
