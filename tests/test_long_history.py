@@ -55,3 +55,16 @@ class History(TestCase):
         for code in ("20220101", "220101", "2022JAN01", "2022-01-01"):
             data = group([winner(ticker=f"HIGHNY-{code}-B40.5")], "KXHIGHNY")
             self.assertEqual(list(data), [date(2022, 1, 1)])
+
+    def test_recorded_legacy_outcomes(self):
+        import json
+        from pathlib import Path
+        records = json.loads(Path("tests/fixtures/legacy_events.json").read_text())
+        groups = group([r for r in records if r["ticker"].startswith("HIGHCHI")], "KXHIGHCHI")
+        for day, high in [(date(2021, 10, 1), 86), (date(2022, 4, 2), 45)]:
+            row = check(groups[day].values(), (high, "GHCN-Daily"))
+            self.assertIn("result_value_conflict", row["status"])
+            self.assertIs(row["bracket_changed"], False)
+        row = check(groups[date(2024, 2, 28)].values(), (53, "GHCN-Daily"))
+        self.assertEqual(row["markets"], 12)
+        self.assertIs(row["bracket_changed"], False)
