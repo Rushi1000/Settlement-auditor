@@ -1,0 +1,567 @@
+https://mesonet.agron.iastate.edu/api/1/nwstext/202502231010-KOKX-CXUS51-CF6NYC
+217
+CXUS51 KOKX 231010
+CF6NYC
+PRELIMINARY LOCAL CLIMATOLOGICAL DATA (WS FORM: F-6)
+
+                                          STATION:   CENTRAL PARK NY
+                                          MONTH:     FEBRUARY
+                                          YEAR:      2025
+                                          LATITUDE:   40 46 N
+                                          LONGITUDE:  73 58 W
+
+  TEMPERATURE IN F:       :PCPN:    SNOW:  WIND      :SUNSHINE: SKY     :PK WND
+================================================================================
+1   2   3   4   5  6A  6B    7    8   9   10  11  12  13   14  15   16   17  18
+                                     12Z  AVG MX 2MIN
+DY MAX MIN AVG DEP HDD CDD  WTR  SNW DPTH SPD SPD DIR MIN PSBL S-S WX    SPD DR
+================================================================================
+
+ 1  48  21  35   1  30   0    T  0.0    0  7.8 17 300   M    M   6 1      27 290
+ 2  31  17  24 -10  41   0 0.11  1.0    0  6.4 16  50   M    M   4 1      23  40
+ 3  49  31  40   6  25   0 0.00  0.0    1  3.7 10 220   M    M   2 1      19 220
+ 4  47  30  39   5  26   0 0.00  0.0    0  9.3 22 300   M    M   3        37 310
+ 5  36  26  31  -3  34   0 0.00  0.0    0  6.1 13 300   M    M   3        22 320
+ 6  38  30  34   0  31   0 0.34  0.5    1  6.3 13 250   M    M  10 18     24 130
+ 7  43  30  37   3  28   0 0.00  0.0    0  8.4 21 310   M    M   2 1      36 310
+ 8  35  26  31  -4  34   0 0.61  3.0    0  3.9 13 300   M    M   4 12     18 310
+ 9  36  30  33  -2  32   0 0.06  0.1    3  4.9 14 310   M    M   9 168    28 300
+10  37  29  33  -2  32   0 0.00  0.0    2  5.1 12 300   M    M   3        19 310
+11  35  28  32  -3  33   0 0.12  1.2    1  3.0  9 250   M    M   4 1      16 270
+12  36  31  34  -1  31   0 0.11  0.4    3  8.4 18  60   M    M  10 18     29  50
+13  46  35  41   6  24   0 0.15    T    2  7.5 18 280   M    M   9 1      34 310
+14  36  29  33  -3  32   0 0.00  0.0    T  7.6 18 300   M    M   0        30 330
+15  35  28  32  -4  33   0 0.31  0.5    0  5.1 12  60   M    M   7 1268   21  70
+16  47  33  40   4  25   0 0.77  0.0    0  9.3 22 270   M    M  10 12     40 290
+17  36  26  31  -5  34   0 0.00  0.0    0 14.4 26 280   M    M   5        44 280
+18  27  19  23 -13  42   0 0.00  0.0    0 10.7 21 280   M    M   0        35 270
+19  30  17  24 -13  41   0 0.00  0.0    0  8.9 16 300   M    M   0        25 270
+20  29  18  24 -13  41   0 0.01  0.4    0  7.5 20 300   M    M   5 8      32 300
+21  36  22  29  -8  36   0 0.00  0.0    T 99.0 99  99   M    M   1        99  99
+22  39  21  30  -7  35   0 0.00  0.0    0  6.3 17 310   M    M   0        20  99
+================================================================================
+SM  832  577       720   0  2.59  7.1    249.6          M       97
+================================================================================
+AV 37.8 26.2                              11.3 FASTST   M    M   4    MAX(MPH)
+                                 MISC ---->    99  99                 99  99
+================================================================================
+NOTES:
+# LAST OF SEVERAL OCCURRENCES
+
+COLUMN 17 PEAK WIND IN M.P.H.
+
+
+PRELIMINARY LOCAL CLIMATOLOGICAL DATA (WS FORM: F-6) , PAGE 2
+
+                                          STATION:   CENTRAL PARK NY
+                                          MONTH:     FEBRUARY
+                                          YEAR:      2025
+                                          LATITUDE:   40 46 N
+                                          LONGITUDE:  73 58 W
+
+[TEMPERATURE DATA]      [PRECIPITATION DATA]       SYMBOLS USED IN COLUMN 16
+
+AVERAGE MONTHLY: 32.0   TOTAL FOR MONTH:   2.59    1 = FOG OR MIST
+DPTR FM NORMAL:  -3.2   DPTR FM NORMAL:    0.13    2 = FOG REDUCING VISIBILITY
+HIGHEST:    49 ON  3    GRTST 24HR  0.99 ON 15-16      TO 1/4 MILE OR LESS
+LOWEST:     17 ON 19, 2                             3 = THUNDER
+                        SNOW, ICE PELLETS, HAIL    4 = ICE PELLETS
+                        TOTAL MONTH:   7.1 INCHES  5 = HAIL
+                        GRTST 24HR   3.0 ON  8- 8  6 = FREEZING RAIN OR DRIZZLE
+                        GRTST DEPTH:   3 ON 12, 9  7 = DUSTSTORM OR SANDSTORM:
+                                                       VSBY 1/2 MILE OR LESS
+                                                   8 = SMOKE OR HAZE
+[NO. OF DAYS WITH]      [WEATHER - DAYS WITH]      9 = BLOWING SNOW
+                                                   X = TORNADO
+MAX 32 OR BELOW:   4    0.01 INCH OR MORE:  10
+MAX 90 OR ABOVE:   0    0.10 INCH OR MORE:   8
+MIN 32 OR BELOW:  20    0.50 INCH OR MORE:   2
+MIN  0 OR BELOW:   0    1.00 INCH OR MORE:   0
+
+[HDD (BASE 65) ]
+TOTAL THIS MO.   720    CLEAR  (SCALE 0-3)   8
+DPTR FM NORMAL    66    PTCLDY (SCALE 4-7)   9
+TOTAL FM JUL 1  3148    CLOUDY (SCALE 8-10)  5
+DPTR FM NORMAL   -64
+
+[CDD (BASE 65) ]
+TOTAL THIS MO.     0
+DPTR FM NORMAL     0    [PRESSURE DATA]
+TOTAL FM JAN 1     0    HIGHEST SLP M ON M
+DPTR FM NORMAL     0    LOWEST  SLP 28.99 ON 16
+
+[REMARKS]
+
+https://mesonet.agron.iastate.edu/api/1/nwstext/202503011010-KOKX-CXUS51-CF6NYC
+389
+CXUS51 KOKX 011010
+CF6NYC
+PRELIMINARY LOCAL CLIMATOLOGICAL DATA (WS FORM: F-6)
+
+                                          STATION:   CENTRAL PARK NY
+                                          MONTH:     FEBRUARY
+                                          YEAR:      2025
+                                          LATITUDE:   40 46 N
+                                          LONGITUDE:  73 58 W
+
+  TEMPERATURE IN F:       :PCPN:    SNOW:  WIND      :SUNSHINE: SKY     :PK WND
+================================================================================
+1   2   3   4   5  6A  6B    7    8   9   10  11  12  13   14  15   16   17  18
+                                     12Z  AVG MX 2MIN
+DY MAX MIN AVG DEP HDD CDD  WTR  SNW DPTH SPD SPD DIR MIN PSBL S-S WX    SPD DR
+================================================================================
+
+ 1  48  21  35   1  30   0    T  0.0    0  7.8 17 300   M    M   6 1      27 290
+ 2  31  17  24 -10  41   0 0.11  1.0    0  6.4 16  50   M    M   4 1      23  40
+ 3  49  31  40   6  25   0 0.00  0.0    1  3.7 10 220   M    M   2 1      19 220
+ 4  47  30  39   5  26   0 0.00  0.0    0  9.3 22 300   M    M   3        37 310
+ 5  36  26  31  -3  34   0 0.00  0.0    0  6.1 13 300   M    M   3        22 320
+ 6  38  30  34   0  31   0 0.34  0.5    1  6.3 13 250   M    M  10 18     24 130
+ 7  43  30  37   3  28   0 0.00  0.0    0  8.4 21 310   M    M   2 1      36 310
+ 8  35  26  31  -4  34   0 0.61  3.0    0  3.9 13 300   M    M   4 12     18 310
+ 9  36  30  33  -2  32   0 0.06  0.1    3  4.9 14 310   M    M   9 168    28 300
+10  37  29  33  -2  32   0 0.00  0.0    2  5.1 12 300   M    M   3        19 310
+11  35  28  32  -3  33   0 0.12  1.2    1  3.0  9 250   M    M   4 1      16 270
+12  36  31  34  -1  31   0 0.11  0.4    3  8.4 18  60   M    M  10 18     29  50
+13  46  35  41   6  24   0 0.15    T    2  7.5 18 280   M    M   9 1      34 310
+14  36  29  33  -3  32   0 0.00  0.0    T  7.6 18 300   M    M   0        30 330
+15  35  28  32  -4  33   0 0.31  0.5    0  5.1 12  60   M    M   7 1268   21  70
+16  47  33  40   4  25   0 0.77  0.0    0  9.3 22 270   M    M  10 12     40 290
+17  36  26  31  -5  34   0 0.00  0.0    0 14.4 26 280   M    M   5        44 280
+18  27  19  23 -13  42   0 0.00  0.0    0 10.7 21 280   M    M   0        35 270
+19  30  17  24 -13  41   0 0.00  0.0    0  8.9 16 300   M    M   0        25 270
+20  29  18  24 -13  41   0 0.01  0.4    0  7.5 20 300   M    M   5 8      32 300
+21  36  22  29  -8  36   0 0.00  0.0    T 99.0 99  99   M    M   1        99  99
+22  39  21  30  -7  35   0 0.00  0.0    0  6.3 17 310   M    M   0        20  99
+23  46  34  40   3  25   0 0.00  0.0    0  5.2 10 270   M    M   0        21 260
+24  48  36  42   4  23   0 0.00  0.0    0  5.6  8 220   M    M   2        20  99
+25  57  43  50  12  15   0 0.00  0.0    0    M  M   M   M    M   2         M   M
+26  56  42  49  11  16   0 0.00  0.0    0    M  M   M   M    M   2         M   M
+27  54  45  50  12  15   0    M  0.0    0  5.1 10 300   M    M   8        22 290
+28  50  43  47   9  18   0    M  0.0    0  6.6 13 290   M    M   0        23 300
+================================================================================
+SM 1143  820       832   0  2.59  7.1    272.1          M      111
+================================================================================
+AV 40.8 29.3                              10.5 FASTST   M    M   4    MAX(MPH)
+                                 MISC ---->    99  99                 99  99
+================================================================================
+NOTES:
+# LAST OF SEVERAL OCCURRENCES
+
+COLUMN 17 PEAK WIND IN M.P.H.
+
+
+PRELIMINARY LOCAL CLIMATOLOGICAL DATA (WS FORM: F-6) , PAGE 2
+
+                                          STATION:   CENTRAL PARK NY
+                                          MONTH:     FEBRUARY
+                                          YEAR:      2025
+                                          LATITUDE:   40 46 N
+                                          LONGITUDE:  73 58 W
+
+[TEMPERATURE DATA]      [PRECIPITATION DATA]       SYMBOLS USED IN COLUMN 16
+
+AVERAGE MONTHLY: 35.1   TOTAL FOR MONTH:   2.59    1 = FOG OR MIST
+DPTR FM NORMAL:  -0.8   DPTR FM NORMAL:   -0.60    2 = FOG REDUCING VISIBILITY
+HIGHEST:    57 ON 25    GRTST 24HR  0.99 ON 15-16      TO 1/4 MILE OR LESS
+LOWEST:     17 ON 19, 2                             3 = THUNDER
+                        SNOW, ICE PELLETS, HAIL    4 = ICE PELLETS
+                        TOTAL MONTH:   7.1 INCHES  5 = HAIL
+                        GRTST 24HR   3.0 ON  8- 8  6 = FREEZING RAIN OR DRIZZLE
+                        GRTST DEPTH:   3 ON 12, 9  7 = DUSTSTORM OR SANDSTORM:
+                                                       VSBY 1/2 MILE OR LESS
+                                                   8 = SMOKE OR HAZE
+[NO. OF DAYS WITH]      [WEATHER - DAYS WITH]      9 = BLOWING SNOW
+                                                   X = TORNADO
+MAX 32 OR BELOW:   4    0.01 INCH OR MORE:  10
+MAX 90 OR ABOVE:   0    0.10 INCH OR MORE:   8
+MIN 32 OR BELOW:  20    0.50 INCH OR MORE:   2
+MIN  0 OR BELOW:   0    1.00 INCH OR MORE:   0
+
+[HDD (BASE 65) ]
+TOTAL THIS MO.   832    CLEAR  (SCALE 0-3)  13
+DPTR FM NORMAL    16    PTCLDY (SCALE 4-7)   9
+TOTAL FM JUL 1  3260    CLOUDY (SCALE 8-10)  6
+DPTR FM NORMAL  -114
+
+[CDD (BASE 65) ]
+TOTAL THIS MO.     0
+DPTR FM NORMAL     0    [PRESSURE DATA]
+TOTAL FM JAN 1     0    HIGHEST SLP M ON M
+DPTR FM NORMAL     0    LOWEST  SLP 28.99 ON 16
+
+[REMARKS]
+#FINAL-02-25#
+
+https://mesonet.agron.iastate.edu/api/1/nwstext/202503031010-KOKX-CXUS51-CF6NYC
+963
+CXUS51 KOKX 031010
+CF6NYC
+PRELIMINARY LOCAL CLIMATOLOGICAL DATA (WS FORM: F-6)
+
+                                          STATION:   CENTRAL PARK NY
+                                          MONTH:     MARCH
+                                          YEAR:      2025
+                                          LATITUDE:   40 46 N
+                                          LONGITUDE:  73 58 W
+
+  TEMPERATURE IN F:       :PCPN:    SNOW:  WIND      :SUNSHINE: SKY     :PK WND
+================================================================================
+1   2   3   4   5  6A  6B    7    8   9   10  11  12  13   14  15   16   17  18
+                                     12Z  AVG MX 2MIN
+DY MAX MIN AVG DEP HDD CDD  WTR  SNW DPTH SPD SPD DIR MIN PSBL S-S WX    SPD DR
+================================================================================
+
+ 1  64  28  46   7  19   0 0.00  0.0    0  9.6 22 300   M    M   4        37 320
+ 2  34  19  27 -12  38   0 0.00  0.0    M  8.4 14 310   M    M   1        33 320
+================================================================================
+SM   98   47        57   0  0.00  0.0     18.0          M        5
+================================================================================
+AV 49.0 23.5                               9.0 FASTST   M    M   3    MAX(MPH)
+                                 MISC ---->    22 300                 37 320
+================================================================================
+NOTES:
+# LAST OF SEVERAL OCCURRENCES
+
+COLUMN 17 PEAK WIND IN M.P.H.
+
+
+PRELIMINARY LOCAL CLIMATOLOGICAL DATA (WS FORM: F-6) , PAGE 2
+
+                                          STATION:   CENTRAL PARK NY
+                                          MONTH:     MARCH
+                                          YEAR:      2025
+                                          LATITUDE:   40 46 N
+                                          LONGITUDE:  73 58 W
+
+[TEMPERATURE DATA]      [PRECIPITATION DATA]       SYMBOLS USED IN COLUMN 16
+
+AVERAGE MONTHLY: 36.3   TOTAL FOR MONTH:   0.00    1 = FOG OR MIST
+DPTR FM NORMAL:  -2.7   DPTR FM NORMAL:   -0.26    2 = FOG REDUCING VISIBILITY
+HIGHEST:    64 ON  1    GRTST 24HR  0.00 ON  1- 1      TO 1/4 MILE OR LESS
+LOWEST:     19 ON  2                               3 = THUNDER
+                        SNOW, ICE PELLETS, HAIL    4 = ICE PELLETS
+                        TOTAL MONTH:   0.0 INCH    5 = HAIL
+                        GRTST 24HR  0.0            6 = FREEZING RAIN OR DRIZZLE
+                        GRTST DEPTH:  0            7 = DUSTSTORM OR SANDSTORM:
+                                                       VSBY 1/2 MILE OR LESS
+                                                   8 = SMOKE OR HAZE
+[NO. OF DAYS WITH]      [WEATHER - DAYS WITH]      9 = BLOWING SNOW
+                                                   X = TORNADO
+MAX 32 OR BELOW:   0    0.01 INCH OR MORE:   0
+MAX 90 OR ABOVE:   0    0.10 INCH OR MORE:   0
+MIN 32 OR BELOW:   2    0.50 INCH OR MORE:   0
+MIN  0 OR BELOW:   0    1.00 INCH OR MORE:   0
+
+[HDD (BASE 65) ]
+TOTAL THIS MO.    57    CLEAR  (SCALE 0-3)   1
+DPTR FM NORMAL     5    PTCLDY (SCALE 4-7)   1
+TOTAL FM JUL 1  3317    CLOUDY (SCALE 8-10)  0
+DPTR FM NORMAL  -109
+
+[CDD (BASE 65) ]
+TOTAL THIS MO.     0
+DPTR FM NORMAL     0    [PRESSURE DATA]
+TOTAL FM JAN 1     0    HIGHEST SLP M ON M
+DPTR FM NORMAL     0    LOWEST  SLP 29.42 ON  1
+
+[REMARKS]
+
+https://mesonet.agron.iastate.edu/api/1/nwstext/202503040647-KOKX-CXUS51-CF6NYC?nolimit=true
+801
+CXUS51 KOKX 040647
+CF6NYC
+PRELIMINARY LOCAL CLIMATOLOGICAL DATA (WS FORM: F-6)
+
+                                          STATION:   CENTRAL PARK NY
+                                          MONTH:     FEBRUARY
+                                          YEAR:      2025
+                                          LATITUDE:   40 46 N
+                                          LONGITUDE:  73 58 W
+
+  TEMPERATURE IN F:       :PCPN:    SNOW:  WIND      :SUNSHINE: SKY     :PK WND
+================================================================================
+1   2   3   4   5  6A  6B    7    8   9   10  11  12  13   14  15   16   17  18
+                                     12Z  AVG MX 2MIN
+DY MAX MIN AVG DEP HDD CDD  WTR  SNW DPTH SPD SPD DIR MIN PSBL S-S WX    SPD DR
+================================================================================
+
+ 1  48  21  35   1  30   0    T  0.0    0  7.8 17 300   M    M   6 1      27 290
+ 2  31  17  24 -10  41   0 0.11  1.0    0  6.4 16  50   M    M   4 1      23  40
+ 3  49  31  40   6  25   0 0.00  0.0    1  3.7 10 220   M    M   2 1      19 220
+ 4  47  30  39   5  26   0 0.00  0.0    0  9.3 22 300   M    M   3        37 310
+ 5  36  26  31  -3  34   0 0.00  0.0    0  6.1 13 300   M    M   3        22 320
+ 6  38  30  34   0  31   0 0.34  0.5    1  6.3 13 250   M    M  10 18     24 130
+ 7  43  30  37   3  28   0 0.00  0.0    0  8.4 21 310   M    M   2 1      36 310
+ 8  35  26  31  -4  34   0 0.61  3.0    0  3.9 13 300   M    M   4 12     18 310
+ 9  36  30  33  -2  32   0 0.06  0.1    3  4.9 14 310   M    M   9 168    28 300
+10  37  29  33  -2  32   0 0.00  0.0    2  5.1 12 300   M    M   3        19 310
+11  35  28  32  -3  33   0 0.12  1.2    1  3.0  9 250   M    M   4 1      16 270
+12  36  31  34  -1  31   0 0.11  0.4    3  8.4 18  60   M    M  10 18     29  50
+13  46  35  41   6  24   0 0.15    T    2  7.5 18 280   M    M   9 1      34 310
+14  36  29  33  -3  32   0 0.00  0.0    T  7.6 18 300   M    M   0        30 330
+15  35  28  32  -4  33   0 0.31  0.5    0  5.1 12  60   M    M   7 1268   21  70
+16  47  33  40   4  25   0 0.77  0.0    0  9.3 22 270   M    M  10 12     40 290
+17  36  26  31  -5  34   0 0.00  0.0    0 14.4 26 280   M    M   5        44 280
+18  27  19  23 -13  42   0 0.00  0.0    0 10.7 21 280   M    M   0        35 270
+19  30  17  24 -13  41   0 0.00  0.0    0  8.9 16 300   M    M   0        25 270
+20  29  18  24 -13  41   0 0.01  0.4    0  7.5 20 300   M    M   5 8      32 300
+21  35  21  28  -9  37   0 0.00  0.0    T 10.8 11 310   M    M   1        35 300
+22  40  21  31  -6  34   0 0.00  0.0    0  5.1 16 310   M    M   0        26 230
+23  46  33  40   3  25   0 0.00  0.0    0  4.6 13 240   M    M   0        21 240
+24  49  35  42   4  23   0 0.00  0.0    0  5.8 12 190   M    M   2        25 190
+25  57  43  50  12  15   0 0.00  0.0    0  3.6 13 280   M    M   2        24 230
+26  56  43  50  12  15   0    T  0.0    0  5.3 15 280   M    M   2        27 300
+27  54  44  49  11  16   0 0.01  0.0    0  5.3 14 280   M    M   8        25 270
+28  51  41  46   8  19   0 0.00  0.0    0  6.7 15 270   M    M   0        28 310
+================================================================================
+SM 1145  815       833   0  2.60  7.1    191.5          M      111
+================================================================================
+AV 40.9 29.1                               6.8 FASTST   M    M   4    MAX(MPH)
+                                 MISC ---->    26 280                 44 280
+================================================================================
+NOTES:
+# LAST OF SEVERAL OCCURRENCES
+
+COLUMN 17 PEAK WIND IN M.P.H.
+
+
+PRELIMINARY LOCAL CLIMATOLOGICAL DATA (WS FORM: F-6) , PAGE 2
+
+                                          STATION:   CENTRAL PARK NY
+                                          MONTH:     FEBRUARY
+                                          YEAR:      2025
+                                          LATITUDE:   40 46 N
+                                          LONGITUDE:  73 58 W
+
+[TEMPERATURE DATA]      [PRECIPITATION DATA]       SYMBOLS USED IN COLUMN 16
+
+AVERAGE MONTHLY: 35.0   TOTAL FOR MONTH:   2.60    1 = FOG OR MIST
+DPTR FM NORMAL:  -0.9   DPTR FM NORMAL:   -0.59    2 = FOG REDUCING VISIBILITY
+HIGHEST:    57 ON 25    GRTST 24HR  0.99 ON 15-16      TO 1/4 MILE OR LESS
+LOWEST:     17 ON 19, 2                             3 = THUNDER
+                        SNOW, ICE PELLETS, HAIL    4 = ICE PELLETS
+                        TOTAL MONTH:   7.1 INCHES  5 = HAIL
+                        GRTST 24HR   3.0 ON  8- 8  6 = FREEZING RAIN OR DRIZZLE
+                        GRTST DEPTH:   3 ON 12, 9  7 = DUSTSTORM OR SANDSTORM:
+                                                       VSBY 1/2 MILE OR LESS
+                                                   8 = SMOKE OR HAZE
+[NO. OF DAYS WITH]      [WEATHER - DAYS WITH]      9 = BLOWING SNOW
+                                                   X = TORNADO
+MAX 32 OR BELOW:   4    0.01 INCH OR MORE:  11
+MAX 90 OR ABOVE:   0    0.10 INCH OR MORE:   8
+MIN 32 OR BELOW:  20    0.50 INCH OR MORE:   2
+MIN  0 OR BELOW:   0    1.00 INCH OR MORE:   0
+
+[HDD (BASE 65) ]
+TOTAL THIS MO.   833    CLEAR  (SCALE 0-3)  13
+DPTR FM NORMAL    17    PTCLDY (SCALE 4-7)   9
+TOTAL FM JUL 1  3261    CLOUDY (SCALE 8-10)  6
+DPTR FM NORMAL  -113
+
+[CDD (BASE 65) ]
+TOTAL THIS MO.     0
+DPTR FM NORMAL     0    [PRESSURE DATA]
+TOTAL FM JAN 1     0    HIGHEST SLP M ON M
+DPTR FM NORMAL     0    LOWEST  SLP 28.99 ON 16
+
+[REMARKS]
+#FINAL-02-25#
+
+https://mesonet.agron.iastate.edu/api/1/nwstext/202503040647-KOKX-CXUS51-CF6NYC?nolimit=true
+014
+CXUS51 KOKX 040647
+CF6NYC
+PRELIMINARY LOCAL CLIMATOLOGICAL DATA (WS FORM: F-6)
+
+                                          STATION:   CENTRAL PARK NY
+                                          MONTH:     MARCH
+                                          YEAR:      2025
+                                          LATITUDE:   40 46 N
+                                          LONGITUDE:  73 58 W
+
+  TEMPERATURE IN F:       :PCPN:    SNOW:  WIND      :SUNSHINE: SKY     :PK WND
+================================================================================
+1   2   3   4   5  6A  6B    7    8   9   10  11  12  13   14  15   16   17  18
+                                     12Z  AVG MX 2MIN
+DY MAX MIN AVG DEP HDD CDD  WTR  SNW DPTH SPD SPD DIR MIN PSBL S-S WX    SPD DR
+================================================================================
+
+ 1  64  27  46   7  19   0 0.00  0.0    0  9.6 22 280   M    M   4        39 270
+ 2  33  20  27 -12  38   0 0.00  0.0    0  9.7 20 310   M    M   1        33 300
+ 3  39  23  31  -8  34   0 0.00  0.0    0  4.5 14 220   M    M   0        21 220
+================================================================================
+SM  136   70        91   0  0.00  0.0     23.8          M        5
+================================================================================
+AV 45.3 23.3                               7.9 FASTST   M    M   2    MAX(MPH)
+                                 MISC ---->    22 280                 39 270
+================================================================================
+NOTES:
+# LAST OF SEVERAL OCCURRENCES
+
+COLUMN 17 PEAK WIND IN M.P.H.
+
+
+PRELIMINARY LOCAL CLIMATOLOGICAL DATA (WS FORM: F-6) , PAGE 2
+
+                                          STATION:   CENTRAL PARK NY
+                                          MONTH:     MARCH
+                                          YEAR:      2025
+                                          LATITUDE:   40 46 N
+                                          LONGITUDE:  73 58 W
+
+[TEMPERATURE DATA]      [PRECIPITATION DATA]       SYMBOLS USED IN COLUMN 16
+
+AVERAGE MONTHLY: 34.3   TOTAL FOR MONTH:   0.00    1 = FOG OR MIST
+DPTR FM NORMAL:  -4.7   DPTR FM NORMAL:   -0.40    2 = FOG REDUCING VISIBILITY
+HIGHEST:    64 ON  1    GRTST 24HR  0.00 ON  1- 1      TO 1/4 MILE OR LESS
+LOWEST:     20 ON  2                               3 = THUNDER
+                        SNOW, ICE PELLETS, HAIL    4 = ICE PELLETS
+                        TOTAL MONTH:   0.0 INCH    5 = HAIL
+                        GRTST 24HR  0.0            6 = FREEZING RAIN OR DRIZZLE
+                        GRTST DEPTH:  0            7 = DUSTSTORM OR SANDSTORM:
+                                                       VSBY 1/2 MILE OR LESS
+                                                   8 = SMOKE OR HAZE
+[NO. OF DAYS WITH]      [WEATHER - DAYS WITH]      9 = BLOWING SNOW
+                                                   X = TORNADO
+MAX 32 OR BELOW:   0    0.01 INCH OR MORE:   0
+MAX 90 OR ABOVE:   0    0.10 INCH OR MORE:   0
+MIN 32 OR BELOW:   3    0.50 INCH OR MORE:   0
+MIN  0 OR BELOW:   0    1.00 INCH OR MORE:   0
+
+[HDD (BASE 65) ]
+TOTAL THIS MO.    91    CLEAR  (SCALE 0-3)   2
+DPTR FM NORMAL    13    PTCLDY (SCALE 4-7)   1
+TOTAL FM JUL 1  3352    CLOUDY (SCALE 8-10)  0
+DPTR FM NORMAL  -100
+
+[CDD (BASE 65) ]
+TOTAL THIS MO.     0
+DPTR FM NORMAL     0    [PRESSURE DATA]
+TOTAL FM JAN 1     0    HIGHEST SLP M ON M
+DPTR FM NORMAL     0    LOWEST  SLP 29.38 ON  1
+
+[REMARKS]
+
+https://mesonet.agron.iastate.edu/api/1/nwstext/202506021239-KVUY-NOUS71-ADMERH
+060
+NOUS71 KVUY 021239
+ADMERH
+
+Alert Administrative Message
+National Weather Service Mount Holly NJ
+839 AM EDT Mon Jun 2 2025
+
+To:      ERH MARFC NERFC PHI BGM ALY BOX
+
+From:    WFO PHI
+
+Subject: WFO PHI providing Service Backup for WFO OKX
+
+WFO PHI has assumed full service backup for WFO OKX due to an
+AWIPS upgrade for the next few days. Please acknowledge via CAVE
+Collaboration message.
+
+$$
+
+Johnson
+
+https://mesonet.agron.iastate.edu/api/1/nwstext/202506030515-KOKX-CXUS41-DSMNYC
+055
+CXUS41 KOKX 030515
+DSMNYC
+KNYC DS 02/06 711607/ 530526// 71/ 53//9910159/00/00/00/00/00/00/00/
+00/00/00/00/00/00/00/00/00/00/00/00/00/00/00/00/00/00/22/22101546/
+24181546/N/NN/N/N/NN/EW
+
+https://mesonet.agron.iastate.edu/api/1/nwstext/202506031325-KOKX-ASUS61-RTPOKX
+150
+ASUS61 KOKX 031327
+RTPOKX
+
+MAX/MIN TEMPERATURE AND PRECIPITATION TABLE FOR
+SOUTHEASTERN NY...NORTHEASTERN NJ AND SOUTHERN CT
+National Weather Service Upton NY
+Issued by National Weather Service Mount Holly NJ
+925 AM EDT Tue Jun 3 2025
+
+Values represent highs yesterday...lows over the last 12 hours
+and precipitation over the last 24 hours
+
+.BR NYC  0603 E DH01/TAIRZX/DH08/TAIRZP/PPDRZZ/SFDRZZ/SDIRZZ
+:
+:                           Max     Min             Snow   Snow
+:Id        Location         Temp    Temp    Pcpn    Fall   Depth
+:
+...Southern Connecticut...
+BDR  : Bridgeport        :   71  /   50  / 0.00
+DXR  : Danbury Airport   :   71  /   44  / 0.00
+GON  : Groton            :   66  /   47  / 0.00
+GULC3: Guilford          :       /       /
+MMK  : Meriden           :   74  /   45  / 0.00
+HVN  : New Haven Airport :   70  /   48  / 0.00
+NRWC3: Norwich Pub Utilit:   68  /   49  / 0.00
+OXC  : Oxford            :   69  /   44  / 0.00
+     :                   :       /       /
+:
+:...Southeast New York...
+MGJ  : Montgomery        :   71  /   40  / 0.00
+SWF  : Newburgh          :   70  /   46  /
+PJRN6: Port Jervis       :   70  /   42  / 0.00
+HPN  : White Plains      :   71  /   49  / 0.00
+:
+:...New York City and Long Island...
+NYC  : NY Central Park   :   71  /   56  / 0.00
+LGA  : NY LaGuardia      :   73  /   58  / 0.00
+JFK  : NY Kennedy        :   72  /   54  / 0.00
+FRG  : Farmingdale       :   70  /   51  / 0.00
+ISP  : Islip Airport     :   71  /   52  / 0.00
+CTPN6: Centerport        :   73  /   51  / 0.00
+HWV  : Shirley           :   70  /   49  / 0.00
+FOK  : Westhampton Beach :   69  /   42  / 0.00
+JPX  : East Hampton      :   67  /   48  / 0.00
+BDGN6: Bridgehampton     :       /       /
+OKXN6: Upton (NWS Office):   69  /   44  / 0.00
+SYON6: Syosset           :   70  /   50  / 0.00
+OSPN6: Orient State Park :   71  /   55  / 0.00
+BTGN6: Baiting Hollow    :   73  /   45  / 0.00
+MTP  : Montauk Point     :   69  /   52  / 0.00
+:
+:...Northeastern New Jersey...
+CDW  : Caldwell          :   74  /   50  / 0.00
+CHAN4: Charlotteburg     :   71  /   45  / 0.00
+HSNN4: Harrison          :   73  /   55  / 0.00
+LDJ  : Linden            :   73  /   54  / 0.00
+EWR  : Newark Liberty    :   75  /   56  / 0.00
+TEB  : Teterboro         :   74  /   52  / 0.00
+.END
+
+These data are preliminary and have not undergone final quality
+control by the National Centers for Environmental Information/NCEI. Therefore...
+these data are subject to revision. Final and certified climate data
+can be accessed at www.ncei.noaa.gov
+
+Cooperative observers report elements (Pcpn, Max/Min Temp, Snow)
+in a twenty-four period from (12Z-12Z) 8am-8am EDT 7am-7am EST.
+
+$$
+
+https://mesonet.agron.iastate.edu/api/1/nwstext/202506042143-KVUY-NOUS71-ADMERH
+039
+NOUS71 KVUY 042143
+ADMERH
+
+Alert Administrative Message
+National Weather Service New York NY
+543 PM EDT Wed Jun 4 2025
+
+To:      ERH BOX PHI ALY BGM ZNY MARFC NERFC
+
+From:    WFO OKX
+
+Subject: WFO OKX is resuming normal operations
+
+WFO OKX has returned to service. Thank you to WFO PHI for
+providing service backup.
+
+$$

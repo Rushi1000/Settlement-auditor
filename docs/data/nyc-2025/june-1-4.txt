@@ -1,0 +1,663 @@
+https://mesonet.agron.iastate.edu/api/1/nwstext/202506010621-KOKX-CDUS41-CLINYC
+154
+CDUS41 KOKX 010621
+CLINYC
+
+CLIMATE REPORT
+NATIONAL WEATHER SERVICE NEW YORK, NY
+221 AM EDT SUN JUN 01 2025
+
+...................................
+
+...THE CENTRAL PARK NY CLIMATE SUMMARY FOR MAY 31 2025...
+
+CLIMATE NORMAL PERIOD 1991 TO 2020
+CLIMATE RECORD PERIOD 1869 TO 2025
+
+
+WEATHER ITEM   OBSERVED TIME   RECORD YEAR NORMAL DEPARTURE LAST
+                VALUE   (LST)  VALUE       VALUE  FROM      YEAR
+                                                  NORMAL
+...................................................................
+TEMPERATURE (F)
+ YESTERDAY
+  MAXIMUM         67    256 PM  96    1895  75     -8       75
+                                      1939
+  MINIMUM         53   1159 PM  46    1924  59     -6       59
+                                      1930
+                                      1938
+  AVERAGE         60                        67     -7       67
+
+PRECIPITATION (IN)
+  YESTERDAY        0.46          3.13 1940   0.14   0.32     0.00
+  MONTH TO DATE    6.58                      3.96   2.62     4.11
+  SINCE MAR 1     15.35                     12.34   3.01    16.64
+  SINCE JAN 1     18.56                     19.17  -0.61    23.97
+
+SNOWFALL (IN)
+  YESTERDAY        0.0           0.0  2001   0.0    0.0      0.0
+                                      2002
+  MONTH TO DATE    0.0                       0.0    0.0      0.0
+  SINCE MAR 1      0.0                       5.4   -5.4       T
+  SINCE JUL 1     12.9                      29.8  -16.9      7.5
+  SNOW DEPTH       0
+
+DEGREE DAYS
+ HEATING
+  YESTERDAY        5                         2      3        0
+  MONTH TO DATE  114                       121     -7       82
+  SINCE MAR 1    971                      1163   -192      891
+  SINCE JUL 1   4232                      4537   -305     3852
+
+ COOLING
+  YESTERDAY        0                         4     -4        2
+  MONTH TO DATE   39                        66    -27       90
+  SINCE MAR 1     57                        81    -24      109
+  SINCE JAN 1     57                        81    -24      109
+...................................................................
+
+
+WIND (MPH)
+  HIGHEST WIND SPEED    18   HIGHEST WIND DIRECTION     W (290)
+  HIGHEST GUST SPEED    36   HIGHEST GUST DIRECTION    NW (300)
+  AVERAGE WIND SPEED     9.0
+
+
+SKY COVER
+  AVERAGE SKY COVER 0.7
+
+
+WEATHER CONDITIONS
+THE FOLLOWING WEATHER WAS RECORDED YESTERDAY.
+  HEAVY RAIN
+  RAIN
+  LIGHT RAIN
+  FOG
+
+
+RELATIVE HUMIDITY (PERCENT)
+ HIGHEST    97           200 AM
+ LOWEST     50           500 PM
+ AVERAGE    74
+
+..........................................................
+
+
+THE CENTRAL PARK NY CLIMATE NORMALS FOR TODAY
+                         NORMAL    RECORD    YEAR
+ MAXIMUM TEMPERATURE (F)   75        96      1895
+ MINIMUM TEMPERATURE (F)   60        44      1945
+
+
+SUNRISE AND SUNSET
+JUNE  1 2025..........SUNRISE   527 AM EDT   SUNSET   821 PM EDT
+JUNE  2 2025..........SUNRISE   526 AM EDT   SUNSET   822 PM EDT
+
+
+-  INDICATES NEGATIVE NUMBERS.
+R  INDICATES RECORD WAS SET OR TIED.
+MM INDICATES DATA IS MISSING.
+T  INDICATES TRACE AMOUNT.
+
+
+
+
+$$
+
+https://mesonet.agron.iastate.edu/api/1/nwstext/202506010910-KOKX-CXUS51-CF6NYC
+630
+CXUS51 KOKX 010910
+CF6NYC
+PRELIMINARY LOCAL CLIMATOLOGICAL DATA (WS FORM: F-6)
+
+                                          STATION:   CENTRAL PARK NY
+                                          MONTH:     MAY
+                                          YEAR:      2025
+                                          LATITUDE:   40 46 N
+                                          LONGITUDE:  73 58 W
+
+  TEMPERATURE IN F:       :PCPN:    SNOW:  WIND      :SUNSHINE: SKY     :PK WND
+================================================================================
+1   2   3   4   5  6A  6B    7    8   9   10  11  12  13   14  15   16   17  18
+                                     12Z  AVG MX 2MIN
+DY MAX MIN AVG DEP HDD CDD  WTR  SNW DPTH SPD SPD DIR MIN PSBL S-S WX    SPD DR
+================================================================================
+
+ 1  71  52  62   3   3   0 0.00  0.0    0  5.3 13 130   M    M   2        21 130
+ 2  84  57  71  11   0   6 0.00  0.0    0  2.3 14 230   M    M   4 18     23 240
+ 3  85  63  74  14   0   9 0.95  0.0    0  2.8 16  60   M    M   2 123    24 220
+ 4  69  60  65   5   0   0 0.15  0.0    0  2.9  9 180   M    M   7 1      20 180
+ 5  61  57  59  -1   6   0 0.74  0.0    0  6.5 15  70   M    M  10 1      22  70
+ 6  64  57  61   0   4   0 0.24  0.0    0  3.6 13 130   M    M   9 1      24 130
+ 7  74  55  65   4   0   0 0.02  0.0    0  1.5  9 220   M    M   4        17 230
+ 8  78  60  69   8   0   4    T  0.0    0  4.7 12  50   M    M   5        20 360
+ 9  60  51  56  -5   9   0 0.69  0.0    0  7.1 16  70   M    M  10 1      24  60
+10  72  50  61  -1   4   0    T  0.0    0  5.5 17 300   M    M   4        33 300
+11  77  58  68   6   0   3 0.00  0.0    0  3.0 13 300   M    M   0        22 290
+12  72  57  65   3   0   0 0.00  0.0    0  2.7  9 110   M    M   0        17 100
+13  69  58  64   2   1   0 0.16  0.0    0  3.2 12 130   M    M   7 1      21 130
+14  62  56  59  -4   6   0 1.22  0.0    0  6.3 13 100   M    M  10 1      21  70
+15  69  59  64   1   1   0 0.00  0.0    0  4.0 10  60   M    M  10 18     13  50
+16  72  61  67   4   0   2 0.11  0.0    0  1.4 13 140   M    M   6 18     22 150
+17  82  63  73  10   0   8    T  0.0    0  4.0 16 300   M    M   4 18     29 290
+18  73  61  67   3   0   2 0.00  0.0    0  9.1 17 280   M    M   6        32 330
+19  69  51  60  -4   5   0 0.00  0.0    0  8.4 17 300   M    M   3        33 270
+20  67  49  58  -6   7   0 0.00  0.0    0  5.9 14  40   M    M   1        23  10
+21  59  49  54 -10  11   0 0.09  0.0    0  5.5 15  70   M    M  10 18     27 100
+22  51  48  50 -15  15   0 0.90  0.0    0  7.9 17  50   M    M  10 1      25  30
+23  63  47  55 -10  10   0 0.26  0.0    0  1.4 13 280   M    M  10 18     21 280
+24  64  48  56  -9   9   0    T  0.0    0  5.9 16 300   M    M   8        29 310
+25  66  52  59  -7   6   0 0.00  0.0    0  5.0 13 270   M    M   6        23 290
+26  73  52  63  -3   2   0 0.00  0.0    0  3.7 12  40   M    M   1        18  50
+27  74  57  66   0   0   1 0.00  0.0    0  2.1  7 220   M    M   0        14 170
+28  65  52  59  -7   6   0 0.49  0.0    0  3.1  9  70   M    M   6 1       M   M
+29  67  55  61  -6   4   0 0.10  0.0    0  3.5 10  60   M    M   3 18     20 200
+30  75  62  69   2   0   4    T  0.0    0  3.6 10 230   M    M   8 18     18 250
+31  67  53  60  -7   5   0 0.46  0.0    0  9.0 18 290   M    M   7 1      36 300
+================================================================================
+SM 2154 1710       114  39  6.58  0.0    140.9          M      173
+================================================================================
+AV 69.5 55.2                               4.5 FASTST   M    M   6    MAX(MPH)
+                                 MISC ---->    18 290                 36 300
+================================================================================
+NOTES:
+# LAST OF SEVERAL OCCURRENCES
+
+COLUMN 17 PEAK WIND IN M.P.H.
+
+
+PRELIMINARY LOCAL CLIMATOLOGICAL DATA (WS FORM: F-6) , PAGE 2
+
+                                          STATION:   CENTRAL PARK NY
+                                          MONTH:     MAY
+                                          YEAR:      2025
+                                          LATITUDE:   40 46 N
+                                          LONGITUDE:  73 58 W
+
+[TEMPERATURE DATA]      [PRECIPITATION DATA]       SYMBOLS USED IN COLUMN 16
+
+AVERAGE MONTHLY: 62.3   TOTAL FOR MONTH:   6.58    1 = FOG OR MIST
+DPTR FM NORMAL:  -0.9   DPTR FM NORMAL:    2.62    2 = FOG REDUCING VISIBILITY
+HIGHEST:    85 ON  3    GRTST 24HR  1.36 ON 13-14      TO 1/4 MILE OR LESS
+LOWEST:     47 ON 23                               3 = THUNDER
+                        SNOW, ICE PELLETS, HAIL    4 = ICE PELLETS
+                        TOTAL MONTH:   0.0 INCH    5 = HAIL
+                        GRTST 24HR  0.0            6 = FREEZING RAIN OR DRIZZLE
+                        GRTST DEPTH:  0            7 = DUSTSTORM OR SANDSTORM:
+                                                       VSBY 1/2 MILE OR LESS
+                                                   8 = SMOKE OR HAZE
+[NO. OF DAYS WITH]      [WEATHER - DAYS WITH]      9 = BLOWING SNOW
+                                                   X = TORNADO
+MAX 32 OR BELOW:   0    0.01 INCH OR MORE:  15
+MAX 90 OR ABOVE:   0    0.10 INCH OR MORE:  13
+MIN 32 OR BELOW:   0    0.50 INCH OR MORE:   5
+MIN  0 OR BELOW:   0    1.00 INCH OR MORE:   1
+
+[HDD (BASE 65) ]
+TOTAL THIS MO.   114    CLEAR  (SCALE 0-3)   8
+DPTR FM NORMAL    -8    PTCLDY (SCALE 4-7)  15
+TOTAL FM JUL 1  4232    CLOUDY (SCALE 8-10)  8
+DPTR FM NORMAL  -305
+
+[CDD (BASE 65) ]
+TOTAL THIS MO.    39
+DPTR FM NORMAL   -27    [PRESSURE DATA]
+TOTAL FM JAN 1    57    HIGHEST SLP M ON M
+DPTR FM NORMAL   -24    LOWEST  SLP 29.12 ON 31
+
+[REMARKS]
+#FINAL-05-25#
+
+https://mesonet.agron.iastate.edu/api/1/nwstext/202506012042-KOKX-CDUS41-CLINYC
+134
+CDUS41 KOKX 012042
+CLINYC
+
+CLIMATE REPORT
+NATIONAL WEATHER SERVICE NEW YORK, NY
+442 PM EDT SUN JUN 01 2025
+
+...................................
+
+...THE CENTRAL PARK NY CLIMATE SUMMARY FOR JUNE 1 2025...
+VALID TODAY AS OF 0400 PM LOCAL TIME.
+
+CLIMATE NORMAL PERIOD 1991 TO 2020
+CLIMATE RECORD PERIOD 1869 TO 2025
+
+
+WEATHER ITEM   OBSERVED TIME   RECORD YEAR NORMAL DEPARTURE LAST
+                VALUE   (LST)  VALUE       VALUE  FROM      YEAR
+                                                  NORMAL
+...................................................................
+TEMPERATURE (F)
+ TODAY
+  MAXIMUM         66    125 PM  96    1895  75     -9       83
+  MINIMUM         50    445 AM  44    1945  60    -10       60
+  AVERAGE         58                        68    -10       72
+
+PRECIPITATION (IN)
+  TODAY            0.00          2.60 1887   0.17  -0.17     0.00
+  MONTH TO DATE    0.00                      0.17  -0.17     0.00
+  SINCE JUN 1      0.00                      0.17  -0.17     0.00
+  SINCE JAN 1     18.56                     19.34  -0.78    23.97
+
+SNOWFALL (IN)
+  TODAY            0.0           0.0  2001   0.0    0.0      0.0
+                                      2002
+  MONTH TO DATE    0.0                       0.0    0.0      0.0
+  SINCE JUN 1      0.0                       0.0    0.0      0.0
+  SINCE JUL 1     12.9                      29.8  -16.9      7.5
+  SNOW DEPTH       0
+
+DEGREE DAYS
+ HEATING
+  TODAY            7                         2      5        0
+  MONTH TO DATE    7                         2      5        0
+  SINCE JUN 1      7                         2      5        0
+  SINCE JUL 1   4239                      4540   -301     3852
+
+ COOLING
+  TODAY            0                         4     -4        7
+  MONTH TO DATE    0                         4     -4        7
+  SINCE JUN 1      0                         4     -4        7
+  SINCE JAN 1     57                        85    -28      116
+...................................................................
+
+
+WIND (MPH)
+  HIGHEST WIND SPEED    15   HIGHEST WIND DIRECTION     W (250)
+  HIGHEST GUST SPEED    26   HIGHEST GUST DIRECTION    SW (230)
+  AVERAGE WIND SPEED     7.7
+
+
+SKY COVER
+  AVERAGE SKY COVER 0.5
+
+
+WEATHER CONDITIONS
+THE FOLLOWING WEATHER WAS RECORDED TODAY.
+  NO SIGNIFICANT WEATHER WAS OBSERVED.
+
+
+RELATIVE HUMIDITY (PERCENT)
+ HIGHEST    68           500 AM
+ LOWEST     34           100 PM
+ AVERAGE    51
+
+..........................................................
+
+
+THE CENTRAL PARK NY CLIMATE NORMALS FOR TOMORROW
+                         NORMAL    RECORD    YEAR
+ MAXIMUM TEMPERATURE (F)   76        96      1895
+ MINIMUM TEMPERATURE (F)   60        48      1929
+                                             1945
+                                             1946
+
+
+SUNRISE AND SUNSET
+JUNE  1 2025..........SUNRISE   527 AM EDT   SUNSET   821 PM EDT
+JUNE  2 2025..........SUNRISE   526 AM EDT   SUNSET   822 PM EDT
+
+
+-  INDICATES NEGATIVE NUMBERS.
+R  INDICATES RECORD WAS SET OR TIED.
+MM INDICATES DATA IS MISSING.
+T  INDICATES TRACE AMOUNT.
+
+
+
+
+$$
+
+https://mesonet.agron.iastate.edu/api/1/nwstext/202506020617-KOKX-CDUS41-CLINYC
+931
+CDUS41 KOKX 020617
+CLINYC
+
+CLIMATE REPORT
+NATIONAL WEATHER SERVICE NEW YORK, NY
+217 AM EDT MON JUN 02 2025
+
+...................................
+
+...THE CENTRAL PARK NY CLIMATE SUMMARY FOR JUNE 1 2025...
+
+CLIMATE NORMAL PERIOD 1991 TO 2020
+CLIMATE RECORD PERIOD 1869 TO 2025
+
+
+WEATHER ITEM   OBSERVED TIME   RECORD YEAR NORMAL DEPARTURE LAST
+                VALUE   (LST)  VALUE       VALUE  FROM      YEAR
+                                                  NORMAL
+...................................................................
+TEMPERATURE (F)
+ YESTERDAY
+  MAXIMUM         66    125 PM  96    1895  75     -9       83
+  MINIMUM         50    445 AM  44    1945  60    -10       60
+  AVERAGE         58                        68    -10       72
+
+PRECIPITATION (IN)
+  YESTERDAY        0.00          2.60 1887   0.17  -0.17     0.00
+  MONTH TO DATE    0.00                      0.17  -0.17     0.00
+  SINCE JUN 1      0.00                      0.17  -0.17     0.00
+  SINCE JAN 1     18.56                     19.34  -0.78    23.97
+
+SNOWFALL (IN)
+  YESTERDAY        0.0           0.0  2001   0.0    0.0      0.0
+                                      2002
+  MONTH TO DATE    0.0                       0.0    0.0      0.0
+  SINCE JUN 1      0.0                       0.0    0.0      0.0
+  SINCE JUL 1     12.9                      29.8  -16.9      7.5
+  SNOW DEPTH       0
+
+DEGREE DAYS
+ HEATING
+  YESTERDAY        7                         2      5        0
+  MONTH TO DATE    7                         2      5        0
+  SINCE JUN 1      7                         2      5        0
+  SINCE JUL 1   4239                      4540   -301     3852
+
+ COOLING
+  YESTERDAY        0                         4     -4        7
+  MONTH TO DATE    0                         4     -4        7
+  SINCE JUN 1      0                         4     -4        7
+  SINCE JAN 1     57                        85    -28      116
+...................................................................
+
+
+WIND (MPH)
+  HIGHEST WIND SPEED    15   HIGHEST WIND DIRECTION     W (250)
+  HIGHEST GUST SPEED    26   HIGHEST GUST DIRECTION    SW (230)
+  AVERAGE WIND SPEED     6.6
+
+
+SKY COVER
+  AVERAGE SKY COVER 0.6
+
+
+WEATHER CONDITIONS
+THE FOLLOWING WEATHER WAS RECORDED YESTERDAY.
+  NO SIGNIFICANT WEATHER WAS OBSERVED.
+
+
+RELATIVE HUMIDITY (PERCENT)
+ HIGHEST    68           500 AM
+ LOWEST     34           100 PM
+ AVERAGE    51
+
+..........................................................
+
+
+THE CENTRAL PARK NY CLIMATE NORMALS FOR TODAY
+                         NORMAL    RECORD    YEAR
+ MAXIMUM TEMPERATURE (F)   76        96      1895
+ MINIMUM TEMPERATURE (F)   60        48      1929
+                                             1945
+                                             1946
+
+
+SUNRISE AND SUNSET
+JUNE  2 2025..........SUNRISE   526 AM EDT   SUNSET   822 PM EDT
+JUNE  3 2025..........SUNRISE   526 AM EDT   SUNSET   823 PM EDT
+
+
+-  INDICATES NEGATIVE NUMBERS.
+R  INDICATES RECORD WAS SET OR TIED.
+MM INDICATES DATA IS MISSING.
+T  INDICATES TRACE AMOUNT.
+
+
+
+
+$$
+
+https://mesonet.agron.iastate.edu/api/1/nwstext/202506020910-KOKX-CXUS51-CF6NYC
+709
+CXUS51 KOKX 020910
+CF6NYC
+PRELIMINARY LOCAL CLIMATOLOGICAL DATA (WS FORM: F-6)
+
+                                          STATION:   CENTRAL PARK NY
+                                          MONTH:     JUNE
+                                          YEAR:      2025
+                                          LATITUDE:   40 46 N
+                                          LONGITUDE:  73 58 W
+
+  TEMPERATURE IN F:       :PCPN:    SNOW:  WIND      :SUNSHINE: SKY     :PK WND
+================================================================================
+1   2   3   4   5  6A  6B    7    8   9   10  11  12  13   14  15   16   17  18
+                                     12Z  AVG MX 2MIN
+DY MAX MIN AVG DEP HDD CDD  WTR  SNW DPTH SPD SPD DIR MIN PSBL S-S WX    SPD DR
+================================================================================
+
+ 1  66  50  58 -10   7   0 0.00  0.0    0  6.6 15 250   M    M   6        26 230
+================================================================================
+SM   66   50         7   0  0.00  0.0      6.6          M        6
+================================================================================
+AV 66.0 50.0                               6.6 FASTST   M    M   6    MAX(MPH)
+                                 MISC ---->    15 250                 26 230
+================================================================================
+NOTES:
+# LAST OF SEVERAL OCCURRENCES
+
+COLUMN 17 PEAK WIND IN M.P.H.
+
+
+PRELIMINARY LOCAL CLIMATOLOGICAL DATA (WS FORM: F-6) , PAGE 2
+
+                                          STATION:   CENTRAL PARK NY
+                                          MONTH:     JUNE
+                                          YEAR:      2025
+                                          LATITUDE:   40 46 N
+                                          LONGITUDE:  73 58 W
+
+[TEMPERATURE DATA]      [PRECIPITATION DATA]       SYMBOLS USED IN COLUMN 16
+
+AVERAGE MONTHLY: 58.0   TOTAL FOR MONTH:   0.00    1 = FOG OR MIST
+DPTR FM NORMAL: -10.0   DPTR FM NORMAL:   -0.17    2 = FOG REDUCING VISIBILITY
+HIGHEST:    66 ON  1    GRTST 24HR  0.00 ON  1- 1      TO 1/4 MILE OR LESS
+LOWEST:     50 ON  1                               3 = THUNDER
+                        SNOW, ICE PELLETS, HAIL    4 = ICE PELLETS
+                        TOTAL MONTH:   0.0 INCH    5 = HAIL
+                        GRTST 24HR  0.0            6 = FREEZING RAIN OR DRIZZLE
+                        GRTST DEPTH:  0            7 = DUSTSTORM OR SANDSTORM:
+                                                       VSBY 1/2 MILE OR LESS
+                                                   8 = SMOKE OR HAZE
+[NO. OF DAYS WITH]      [WEATHER - DAYS WITH]      9 = BLOWING SNOW
+                                                   X = TORNADO
+MAX 32 OR BELOW:   0    0.01 INCH OR MORE:   0
+MAX 90 OR ABOVE:   0    0.10 INCH OR MORE:   0
+MIN 32 OR BELOW:   0    0.50 INCH OR MORE:   0
+MIN  0 OR BELOW:   0    1.00 INCH OR MORE:   0
+
+[HDD (BASE 65) ]
+TOTAL THIS MO.     7    CLEAR  (SCALE 0-3)   0
+DPTR FM NORMAL     5    PTCLDY (SCALE 4-7)   1
+TOTAL FM JUL 1  4239    CLOUDY (SCALE 8-10)  0
+DPTR FM NORMAL  -301
+
+[CDD (BASE 65) ]
+TOTAL THIS MO.     0
+DPTR FM NORMAL    -4    [PRESSURE DATA]
+TOTAL FM JAN 1    57    HIGHEST SLP M ON M
+DPTR FM NORMAL   -28    LOWEST  SLP 29.54 ON  1
+
+[REMARKS]
+
+https://mesonet.agron.iastate.edu/api/1/nwstext/202506042035-KOKX-CDUS41-CLINYC
+407
+CDUS41 KOKX 042035
+CLINYC
+
+CLIMATE REPORT
+NATIONAL WEATHER SERVICE NEW YORK, NY
+435 PM EDT WED JUN 04 2025
+
+...................................
+
+...THE CENTRAL PARK NY CLIMATE SUMMARY FOR JUNE 4 2025...
+VALID TODAY AS OF 0400 PM LOCAL TIME.
+
+CLIMATE NORMAL PERIOD 1991 TO 2020
+CLIMATE RECORD PERIOD 1869 TO 2025
+
+
+WEATHER ITEM   OBSERVED TIME   RECORD YEAR NORMAL DEPARTURE LAST
+                VALUE   (LST)  VALUE       VALUE  FROM      YEAR
+                                                  NORMAL
+...................................................................
+TEMPERATURE (F)
+ TODAY
+  MAXIMUM         83    103 PM  99    1925  76      7       79
+  MINIMUM         62    537 AM  48    1926  61      1       65
+  AVERAGE         73                        68      5       72
+
+PRECIPITATION (IN)
+  TODAY            0.00          2.75 2003   0.16  -0.16     0.00
+  MONTH TO DATE    0.00                      0.65  -0.65      T
+  SINCE JUN 1      0.00                      0.65  -0.65      T
+  SINCE JAN 1     18.56                     19.82  -1.26    23.97
+
+SNOWFALL (IN)
+  TODAY            0.0           0.0  2001   0.0    0.0      0.0
+                                      2002
+  MONTH TO DATE    0.0                       0.0    0.0      0.0
+  SINCE JUN 1      0.0                       0.0    0.0      0.0
+  SINCE JUL 1     12.9                      29.8  -16.9      7.5
+  SNOW DEPTH       0
+
+DEGREE DAYS
+ HEATING
+  TODAY            0                         1     -1        0
+  MONTH TO DATE    7                         6      1        0
+  SINCE JUN 1      7                         6      1        0
+  SINCE JUL 1   4239                      4544   -305     3852
+
+ COOLING
+  TODAY            8                         5      3        7
+  MONTH TO DATE    8                        18    -10       37
+  SINCE JUN 1      8                        18    -10       37
+  SINCE JAN 1     65                        99    -34      146
+...................................................................
+
+
+WIND (MPH)
+  HIGHEST WIND SPEED    10   HIGHEST WIND DIRECTION    SE (140)
+  HIGHEST GUST SPEED    19   HIGHEST GUST DIRECTION     E (110)
+  AVERAGE WIND SPEED     8.1
+
+
+SKY COVER
+  AVERAGE SKY COVER 0.0
+
+
+WEATHER CONDITIONS
+THE FOLLOWING WEATHER WAS RECORDED TODAY.
+  NO SIGNIFICANT WEATHER WAS OBSERVED.
+
+
+RELATIVE HUMIDITY (PERCENT)
+ HIGHEST    47           300 PM
+ LOWEST     44           200 PM
+ AVERAGE    46
+
+..........................................................
+
+
+THE CENTRAL PARK NY CLIMATE NORMALS FOR TOMORROW
+                         NORMAL    RECORD    YEAR
+ MAXIMUM TEMPERATURE (F)   77        99      1925
+ MINIMUM TEMPERATURE (F)   61        47      1945
+
+
+SUNRISE AND SUNSET
+JUNE  4 2025..........SUNRISE   525 AM EDT   SUNSET   823 PM EDT
+JUNE  5 2025..........SUNRISE   525 AM EDT   SUNSET   824 PM EDT
+
+
+-  INDICATES NEGATIVE NUMBERS.
+R  INDICATES RECORD WAS SET OR TIED.
+MM INDICATES DATA IS MISSING.
+T  INDICATES TRACE AMOUNT.
+
+
+
+
+$$
+
+https://mesonet.agron.iastate.edu/api/1/nwstext/202506042328-KOKX-CXUS51-CF6NYC
+822
+CXUS51 KOKX 042328
+CF6NYC
+PRELIMINARY LOCAL CLIMATOLOGICAL DATA (WS FORM: F-6)
+
+                                          STATION:   CENTRAL PARK NY
+                                          MONTH:     JUNE
+                                          YEAR:      2025
+                                          LATITUDE:   40 46 N
+                                          LONGITUDE:  73 58 W
+
+  TEMPERATURE IN F:       :PCPN:    SNOW:  WIND      :SUNSHINE: SKY     :PK WND
+================================================================================
+1   2   3   4   5  6A  6B    7    8   9   10  11  12  13   14  15   16   17  18
+                                     12Z  AVG MX 2MIN
+DY MAX MIN AVG DEP HDD CDD  WTR  SNW DPTH SPD SPD DIR MIN PSBL S-S WX    SPD DR
+================================================================================
+
+ 1  66  50  58 -10   7   0 0.00  0.0    0  6.6 15 250   M    M   6        26 230
+ 2  71  53  62  -6   3   0 0.00  0.0    0  2.2 10 220   M    M   M        18 240
+ 3  79  56  68   0   0   3 0.00  0.0    0  1.8  8 220   M    M   M        17 130
+================================================================================
+SM  216  159        10   3  0.00  0.0     10.6          M        6
+================================================================================
+AV 72.0 53.0                               3.5 FASTST   M    M   6    MAX(MPH)
+                                 MISC ---->    15 250                 26 230
+================================================================================
+NOTES:
+# LAST OF SEVERAL OCCURRENCES
+
+COLUMN 17 PEAK WIND IN M.P.H.
+
+
+PRELIMINARY LOCAL CLIMATOLOGICAL DATA (WS FORM: F-6) , PAGE 2
+
+                                          STATION:   CENTRAL PARK NY
+                                          MONTH:     JUNE
+                                          YEAR:      2025
+                                          LATITUDE:   40 46 N
+                                          LONGITUDE:  73 58 W
+
+[TEMPERATURE DATA]      [PRECIPITATION DATA]       SYMBOLS USED IN COLUMN 16
+
+AVERAGE MONTHLY: 62.5   TOTAL FOR MONTH:   0.00    1 = FOG OR MIST
+DPTR FM NORMAL:  -5.5   DPTR FM NORMAL:   -0.49    2 = FOG REDUCING VISIBILITY
+HIGHEST:    79 ON  3    GRTST 24HR  0.00 ON  1- 1      TO 1/4 MILE OR LESS
+LOWEST:     50 ON  1                               3 = THUNDER
+                        SNOW, ICE PELLETS, HAIL    4 = ICE PELLETS
+                        TOTAL MONTH:   0.0 INCH    5 = HAIL
+                        GRTST 24HR  0.0            6 = FREEZING RAIN OR DRIZZLE
+                        GRTST DEPTH:  0            7 = DUSTSTORM OR SANDSTORM:
+                                                       VSBY 1/2 MILE OR LESS
+                                                   8 = SMOKE OR HAZE
+[NO. OF DAYS WITH]      [WEATHER - DAYS WITH]      9 = BLOWING SNOW
+                                                   X = TORNADO
+MAX 32 OR BELOW:   0    0.01 INCH OR MORE:   0
+MAX 90 OR ABOVE:   0    0.10 INCH OR MORE:   0
+MIN 32 OR BELOW:   0    0.50 INCH OR MORE:   0
+MIN  0 OR BELOW:   0    1.00 INCH OR MORE:   0
+
+[HDD (BASE 65) ]
+TOTAL THIS MO.    10    CLEAR  (SCALE 0-3)   0
+DPTR FM NORMAL     5    PTCLDY (SCALE 4-7)   1
+TOTAL FM JUL 1  4242    CLOUDY (SCALE 8-10)  2
+DPTR FM NORMAL  -301
+
+[CDD (BASE 65) ]
+TOTAL THIS MO.     3
+DPTR FM NORMAL   -10    [PRESSURE DATA]
+TOTAL FM JAN 1    60    HIGHEST SLP M ON M
+DPTR FM NORMAL   -34    LOWEST  SLP 29.54 ON  1
+
+[REMARKS]

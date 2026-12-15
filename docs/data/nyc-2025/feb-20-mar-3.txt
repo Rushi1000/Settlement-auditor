@@ -1,0 +1,2515 @@
+https://mesonet.agron.iastate.edu/api/1/nwstext/202502202142-KOKX-CDUS41-CLINYC
+490
+CDUS41 KOKX 202142
+CLINYC
+
+CLIMATE REPORT
+NATIONAL WEATHER SERVICE NEW YORK, NY
+442 PM EST THU FEB 20 2025
+
+...................................
+
+...THE CENTRAL PARK NY CLIMATE SUMMARY FOR FEBRUARY 20 2025...
+VALID TODAY AS OF 0400 PM LOCAL TIME.
+
+CLIMATE NORMAL PERIOD 1991 TO 2020
+CLIMATE RECORD PERIOD 1869 TO 2025
+
+
+WEATHER ITEM   OBSERVED TIME   RECORD YEAR NORMAL DEPARTURE LAST
+                VALUE   (LST)  VALUE       VALUE  FROM      YEAR
+                                                  NORMAL
+...................................................................
+TEMPERATURE (F)
+ TODAY
+  MAXIMUM         29    309 PM  69    1930  43    -14       40
+                                      1939
+  MINIMUM         18    725 AM   2    2015  30    -12       26
+  AVERAGE         24                        37    -13       33
+
+PRECIPITATION (IN)
+  TODAY            T             3.07 1898   0.11  -0.11     0.00
+  MONTH TO DATE    2.58                      2.22   0.36     1.27
+  SINCE DEC 1      7.72                     10.24  -2.52    13.26
+  SINCE JAN 1      3.19                      5.86  -2.67     6.55
+
+SNOWFALL (IN)
+  TODAY            T            12.5  1921   0.4   -0.4      0.0
+  MONTH TO DATE    6.7                       7.6   -0.9      5.2
+  SINCE DEC 1     12.5                      21.3   -8.8      7.5
+  SINCE JUL 1     12.5                      21.9   -9.4      7.5
+  SNOW DEPTH       0
+
+DEGREE DAYS
+ HEATING
+  TODAY           41                        28     13       32
+  MONTH TO DATE  649                       598     51      504
+  SINCE DEC 1   2513                      2372    141     1990
+  SINCE JUL 1   3077                      3156    -79     2749
+
+ COOLING
+  TODAY            0                         0      0        0
+  MONTH TO DATE    0                         0      0        0
+  SINCE DEC 1      0                         0      0        0
+  SINCE JAN 1      0                         0      0        0
+...................................................................
+
+
+WIND (MPH)
+  HIGHEST WIND SPEED    13   HIGHEST WIND DIRECTION    NW (310)
+  HIGHEST GUST SPEED    21   HIGHEST GUST DIRECTION     W (290)
+  AVERAGE WIND SPEED     6.3
+
+
+SKY COVER
+  AVERAGE SKY COVER 0.2
+
+
+WEATHER CONDITIONS
+THE FOLLOWING WEATHER WAS RECORDED TODAY.
+  LIGHT SNOW
+
+
+RELATIVE HUMIDITY (PERCENT)
+ HIGHEST    59           700 AM
+ LOWEST     40           200 PM
+ AVERAGE    50
+
+..........................................................
+
+
+THE CENTRAL PARK NY CLIMATE NORMALS FOR TOMORROW
+                         NORMAL    RECORD    YEAR
+ MAXIMUM TEMPERATURE (F)   43        78      2018
+ MINIMUM TEMPERATURE (F)   31         5      1916
+                                             1968
+
+
+SUNRISE AND SUNSET
+FEBRUARY 20 2025......SUNRISE   643 AM EST   SUNSET   537 PM EST
+FEBRUARY 21 2025......SUNRISE   641 AM EST   SUNSET   538 PM EST
+
+
+-  INDICATES NEGATIVE NUMBERS.
+R  INDICATES RECORD WAS SET OR TIED.
+MM INDICATES DATA IS MISSING.
+T  INDICATES TRACE AMOUNT.
+
+
+
+
+$$
+
+https://mesonet.agron.iastate.edu/api/1/nwstext/202502210620-KOKX-CDUS41-CLINYC
+972
+CDUS41 KOKX 210620
+CLINYC
+
+CLIMATE REPORT
+NATIONAL WEATHER SERVICE NEW YORK, NY
+120 AM EST FRI FEB 21 2025
+
+...................................
+
+...THE CENTRAL PARK NY CLIMATE SUMMARY FOR FEBRUARY 20 2025...
+
+CLIMATE NORMAL PERIOD 1991 TO 2020
+CLIMATE RECORD PERIOD 1869 TO 2025
+
+
+WEATHER ITEM   OBSERVED TIME   RECORD YEAR NORMAL DEPARTURE LAST
+                VALUE   (LST)  VALUE       VALUE  FROM      YEAR
+                                                  NORMAL
+...................................................................
+TEMPERATURE (F)
+ YESTERDAY
+  MAXIMUM         29    309 PM  69    1930  43    -14       40
+                                      1939
+  MINIMUM         18    725 AM   2    2015  30    -12       26
+  AVERAGE         24                        37    -13       33
+
+PRECIPITATION (IN)
+  YESTERDAY        0.01          3.07 1898   0.11  -0.10     0.00
+  MONTH TO DATE    2.59                      2.22   0.37     1.27
+  SINCE DEC 1      7.73                     10.24  -2.51    13.26
+  SINCE JAN 1      3.20                      5.86  -2.66     6.55
+
+SNOWFALL (IN)
+  YESTERDAY        0.4          12.5  1921   0.4    0.0      0.0
+  MONTH TO DATE    7.1                       7.6   -0.5      5.2
+  SINCE DEC 1     12.9                      21.3   -8.4      7.5
+  SINCE JUL 1     12.9                      21.9   -9.0      7.5
+  SNOW DEPTH       0
+
+DEGREE DAYS
+ HEATING
+  YESTERDAY       41                        28     13       32
+  MONTH TO DATE  649                       598     51      504
+  SINCE DEC 1   2513                      2372    141     1990
+  SINCE JUL 1   3077                      3156    -79     2749
+
+ COOLING
+  YESTERDAY        0                         0      0        0
+  MONTH TO DATE    0                         0      0        0
+  SINCE DEC 1      0                         0      0        0
+  SINCE JAN 1      0                         0      0        0
+...................................................................
+
+
+WIND (MPH)
+  HIGHEST WIND SPEED    20   HIGHEST WIND DIRECTION    NW (300)
+  HIGHEST GUST SPEED    32   HIGHEST GUST DIRECTION    NW (300)
+  AVERAGE WIND SPEED     7.5
+
+
+SKY COVER
+  AVERAGE SKY COVER 0.5
+
+
+WEATHER CONDITIONS
+THE FOLLOWING WEATHER WAS RECORDED YESTERDAY.
+  LIGHT SNOW
+  HAZE
+
+
+RELATIVE HUMIDITY (PERCENT)
+ HIGHEST    78           600 PM
+ LOWEST     40           200 PM
+ AVERAGE    59
+
+..........................................................
+
+
+THE CENTRAL PARK NY CLIMATE NORMALS FOR TODAY
+                         NORMAL    RECORD    YEAR
+ MAXIMUM TEMPERATURE (F)   43        78      2018
+ MINIMUM TEMPERATURE (F)   31         5      1916
+                                             1968
+
+
+SUNRISE AND SUNSET
+FEBRUARY 21 2025......SUNRISE   641 AM EST   SUNSET   538 PM EST
+FEBRUARY 22 2025......SUNRISE   640 AM EST   SUNSET   539 PM EST
+
+
+-  INDICATES NEGATIVE NUMBERS.
+R  INDICATES RECORD WAS SET OR TIED.
+MM INDICATES DATA IS MISSING.
+T  INDICATES TRACE AMOUNT.
+
+
+
+
+$$
+
+https://mesonet.agron.iastate.edu/api/1/nwstext/202502212143-KOKX-CDUS41-CLINYC
+867
+CDUS41 KOKX 212143
+CLINYC
+
+CLIMATE REPORT
+NATIONAL WEATHER SERVICE NEW YORK, NY
+443 PM EST FRI FEB 21 2025
+
+...................................
+
+...THE CENTRAL PARK NY CLIMATE SUMMARY FOR FEBRUARY 21 2025...
+VALID TODAY AS OF 0400 PM LOCAL TIME.
+
+CLIMATE NORMAL PERIOD 1991 TO 2020
+CLIMATE RECORD PERIOD 1869 TO 2025
+
+
+WEATHER ITEM   OBSERVED TIME   RECORD YEAR NORMAL DEPARTURE LAST
+                VALUE   (LST)  VALUE       VALUE  FROM      YEAR
+                                                  NORMAL
+...................................................................
+TEMPERATURE (F)
+ TODAY
+  MAXIMUM         32    100 PM  78    2018  43    -11       43
+  MINIMUM         21    700 AM   5    1916  31    -10       30
+                                      1968
+  AVERAGE         27                        37    -10       37
+
+PRECIPITATION (IN)
+  TODAY            0.00          1.86 1902   0.12  -0.12     0.00
+  MONTH TO DATE    2.59                      2.34   0.25     1.27
+  SINCE DEC 1      7.73                     10.36  -2.63    13.26
+  SINCE JAN 1      3.20                      5.98  -2.78     6.55
+
+SNOWFALL (IN)
+  TODAY            0.0           8.0  1929   0.3   -0.3      0.0
+  MONTH TO DATE    7.1                       7.9   -0.8      5.2
+  SINCE DEC 1     12.9                      21.6   -8.7      7.5
+  SINCE JUL 1     12.9                      22.2   -9.3      7.5
+  SNOW DEPTH       T
+
+DEGREE DAYS
+ HEATING
+  TODAY           38                        28     10       28
+  MONTH TO DATE  687                       626     61      532
+  SINCE DEC 1   2551                      2400    151     2018
+  SINCE JUL 1   3115                      3184    -69     2777
+
+ COOLING
+  TODAY            0                         0      0        0
+  MONTH TO DATE    0                         0      0        0
+  SINCE DEC 1      0                         0      0        0
+  SINCE JAN 1      0                         0      0        0
+...................................................................
+
+
+WIND (MPH)
+  HIGHEST WIND SPEED    16   HIGHEST WIND DIRECTION    NW (320)
+  HIGHEST GUST SPEED    31   HIGHEST GUST DIRECTION    NW (320)
+  AVERAGE WIND SPEED    16.1
+
+
+SKY COVER
+  AVERAGE SKY COVER 0.1
+
+
+WEATHER CONDITIONS
+THE FOLLOWING WEATHER WAS RECORDED TODAY.
+  NO SIGNIFICANT WEATHER WAS OBSERVED.
+
+
+RELATIVE HUMIDITY (PERCENT)
+ HIGHEST    52          1200 AM
+ LOWEST     52          1200 AM
+ AVERAGE    52
+
+..........................................................
+
+
+THE CENTRAL PARK NY CLIMATE NORMALS FOR TOMORROW
+                         NORMAL    RECORD    YEAR
+ MAXIMUM TEMPERATURE (F)   44        69      1997
+ MINIMUM TEMPERATURE (F)   31         8      1918
+                                             1963
+
+
+SUNRISE AND SUNSET
+FEBRUARY 21 2025......SUNRISE   641 AM EST   SUNSET   538 PM EST
+FEBRUARY 22 2025......SUNRISE   640 AM EST   SUNSET   539 PM EST
+
+
+-  INDICATES NEGATIVE NUMBERS.
+R  INDICATES RECORD WAS SET OR TIED.
+MM INDICATES DATA IS MISSING.
+T  INDICATES TRACE AMOUNT.
+
+
+
+
+$$
+
+https://mesonet.agron.iastate.edu/api/1/nwstext/202502220629-KOKX-CDUS41-CLINYC
+099
+CDUS41 KOKX 220629
+CLINYC
+
+CLIMATE REPORT
+NATIONAL WEATHER SERVICE NEW YORK, NY
+129 AM EST SAT FEB 22 2025
+
+...................................
+
+...THE CENTRAL PARK NY CLIMATE SUMMARY FOR FEBRUARY 21 2025...
+
+CLIMATE NORMAL PERIOD 1991 TO 2020
+CLIMATE RECORD PERIOD 1869 TO 2025
+
+
+WEATHER ITEM   OBSERVED TIME   RECORD YEAR NORMAL DEPARTURE LAST
+                VALUE   (LST)  VALUE       VALUE  FROM      YEAR
+                                                  NORMAL
+...................................................................
+TEMPERATURE (F)
+ YESTERDAY
+  MAXIMUM         MM        MM  78    2018  43     MM       43
+  MINIMUM         MM        MM   5    1916  31     MM       30
+                                      1968
+  AVERAGE         MM                        37     MM       37
+
+PRECIPITATION (IN)
+  YESTERDAY        0.00          1.86 1902   0.12  -0.12     0.00
+  MONTH TO DATE    2.59                      2.34   0.25     1.27
+  SINCE DEC 1      7.73                     10.36  -2.63    13.26
+  SINCE JAN 1      3.20                      5.98  -2.78     6.55
+
+SNOWFALL (IN)
+  YESTERDAY        0.0           8.0  1929   0.3   -0.3      0.0
+  MONTH TO DATE    7.1                       7.9   -0.8      5.2
+  SINCE DEC 1     12.9                      21.6   -8.7      7.5
+  SINCE JUL 1     12.9                      22.2   -9.3      7.5
+  SNOW DEPTH       T
+
+DEGREE DAYS
+ HEATING
+  YESTERDAY       MM                        28     MM       28
+  MONTH TO DATE  649                       626     23      532
+  SINCE DEC 1   2513                      2400    113     2018
+  SINCE JUL 1   3077                      3184   -107     2777
+
+ COOLING
+  YESTERDAY       MM                         0     MM        0
+  MONTH TO DATE    0                         0      0        0
+  SINCE DEC 1      0                         0      0        0
+  SINCE JAN 1      0                         0      0        0
+...................................................................
+
+
+WIND (MPH)
+  HIGHEST WIND SPEED    MM   HIGHEST WIND DIRECTION    MM
+  HIGHEST GUST SPEED    MM   HIGHEST GUST DIRECTION    MM
+  AVERAGE WIND SPEED    MM
+
+
+SKY COVER
+  AVERAGE SKY COVER 0.1
+
+
+WEATHER CONDITIONS
+THE FOLLOWING WEATHER WAS RECORDED YESTERDAY.
+  NO SIGNIFICANT WEATHER WAS OBSERVED.
+
+
+RELATIVE HUMIDITY (PERCENT)
+ HIGHEST    MM
+ LOWEST     MM
+ AVERAGE    MM
+
+..........................................................
+
+
+THE CENTRAL PARK NY CLIMATE NORMALS FOR TODAY
+                         NORMAL    RECORD    YEAR
+ MAXIMUM TEMPERATURE (F)   44        69      1997
+ MINIMUM TEMPERATURE (F)   31         8      1918
+                                             1963
+
+
+SUNRISE AND SUNSET
+FEBRUARY 22 2025......SUNRISE   640 AM EST   SUNSET   539 PM EST
+FEBRUARY 23 2025......SUNRISE   638 AM EST   SUNSET   540 PM EST
+
+
+-  INDICATES NEGATIVE NUMBERS.
+R  INDICATES RECORD WAS SET OR TIED.
+MM INDICATES DATA IS MISSING.
+T  INDICATES TRACE AMOUNT.
+
+
+
+
+$$
+
+https://mesonet.agron.iastate.edu/api/1/nwstext/202502221033-KOKX-CDUS41-CLINYC
+446
+CDUS41 KOKX 221033
+CLINYC
+
+CLIMATE REPORT
+NATIONAL WEATHER SERVICE NEW YORK, NY
+533 AM EST SAT FEB 22 2025
+
+...................................
+
+...THE CENTRAL PARK NY CLIMATE SUMMARY FOR FEBRUARY 21 2025...
+
+CLIMATE NORMAL PERIOD 1991 TO 2020
+CLIMATE RECORD PERIOD 1869 TO 2025
+
+
+WEATHER ITEM   OBSERVED TIME   RECORD YEAR NORMAL DEPARTURE LAST
+                VALUE   (LST)  VALUE       VALUE  FROM      YEAR
+                                                  NORMAL
+...................................................................
+TEMPERATURE (F)
+ YESTERDAY
+  MAXIMUM         36        MM  78    2018  43     -7       43
+  MINIMUM         22        MM   5    1916  31     -9       30
+                                      1968
+  AVERAGE         29                        37     -8       37
+
+PRECIPITATION (IN)
+  YESTERDAY        0.00          1.86 1902   0.12  -0.12     0.00
+  MONTH TO DATE    2.59                      2.34   0.25     1.27
+  SINCE DEC 1      7.73                     10.36  -2.63    13.26
+  SINCE JAN 1      3.20                      5.98  -2.78     6.55
+
+SNOWFALL (IN)
+  YESTERDAY        0.0           8.0  1929   0.3   -0.3      0.0
+  MONTH TO DATE    7.1                       7.9   -0.8      5.2
+  SINCE DEC 1     12.9                      21.6   -8.7      7.5
+  SINCE JUL 1     12.9                      22.2   -9.3      7.5
+  SNOW DEPTH       T
+
+DEGREE DAYS
+ HEATING
+  YESTERDAY       36                        28      8       28
+  MONTH TO DATE  685                       626     59      532
+  SINCE DEC 1   2549                      2400    149     2018
+  SINCE JUL 1   3113                      3184    -71     2777
+
+ COOLING
+  YESTERDAY        0                         0      0        0
+  MONTH TO DATE    0                         0      0        0
+  SINCE DEC 1      0                         0      0        0
+  SINCE JAN 1      0                         0      0        0
+...................................................................
+
+
+WIND (MPH)
+  HIGHEST WIND SPEED    99   HIGHEST WIND DIRECTION     E (99)
+  HIGHEST GUST SPEED    99   HIGHEST GUST DIRECTION     E (99)
+  AVERAGE WIND SPEED    99.0
+
+
+SKY COVER
+  AVERAGE SKY COVER 0.1
+
+
+WEATHER CONDITIONS
+THE FOLLOWING WEATHER WAS RECORDED YESTERDAY.
+  NO SIGNIFICANT WEATHER WAS OBSERVED.
+
+
+RELATIVE HUMIDITY (PERCENT)
+ HIGHEST    99          1200 AM
+ LOWEST     99          1200 AM
+ AVERAGE    99
+
+..........................................................
+
+
+THE CENTRAL PARK NY CLIMATE NORMALS FOR TODAY
+                         NORMAL    RECORD    YEAR
+ MAXIMUM TEMPERATURE (F)   44        69      1997
+ MINIMUM TEMPERATURE (F)   31         8      1918
+                                             1963
+
+
+SUNRISE AND SUNSET
+FEBRUARY 22 2025......SUNRISE   640 AM EST   SUNSET   539 PM EST
+FEBRUARY 23 2025......SUNRISE   638 AM EST   SUNSET   540 PM EST
+
+
+-  INDICATES NEGATIVE NUMBERS.
+R  INDICATES RECORD WAS SET OR TIED.
+MM INDICATES DATA IS MISSING.
+T  INDICATES TRACE AMOUNT.
+
+
+
+
+$$
+
+https://mesonet.agron.iastate.edu/api/1/nwstext/202502222132-KOKX-CDUS41-CLINYC
+387
+CDUS41 KOKX 222132
+CLINYC
+
+CLIMATE REPORT
+NATIONAL WEATHER SERVICE NEW YORK, NY
+432 PM EST SAT FEB 22 2025
+
+...................................
+
+...THE CENTRAL PARK NY CLIMATE SUMMARY FOR FEBRUARY 22 2025...
+VALID TODAY AS OF 0400 PM LOCAL TIME.
+
+CLIMATE NORMAL PERIOD 1991 TO 2020
+CLIMATE RECORD PERIOD 1869 TO 2025
+
+
+WEATHER ITEM   OBSERVED TIME   RECORD YEAR NORMAL DEPARTURE LAST
+                VALUE   (LST)  VALUE       VALUE  FROM      YEAR
+                                                  NORMAL
+...................................................................
+TEMPERATURE (F)
+ TODAY
+  MAXIMUM         39    400 PM  69    1997  44     -5       45
+  MINIMUM         21    100 AM   8    1918  31    -10       35
+                                      1963
+  AVERAGE         30                        37     -7       40
+
+PRECIPITATION (IN)
+  TODAY            0.00          2.39 1878   0.12  -0.12     0.04
+  MONTH TO DATE    2.59                      2.46   0.13     1.31
+  SINCE DEC 1      7.73                     10.48  -2.75    13.30
+  SINCE JAN 1      3.20                      6.10  -2.90     6.59
+
+SNOWFALL (IN)
+  TODAY            0.0           6.0  2008   0.4   -0.4      0.0
+  MONTH TO DATE    7.1                       8.3   -1.2      5.2
+  SINCE DEC 1     12.9                      22.0   -9.1      7.5
+  SINCE JUL 1     12.9                      22.6   -9.7      7.5
+  SNOW DEPTH       0
+
+DEGREE DAYS
+ HEATING
+  TODAY           35                        28      7       25
+  MONTH TO DATE  720                       654     66      557
+  SINCE DEC 1   2584                      2428    156     2043
+  SINCE JUL 1   3148                      3212    -64     2802
+
+ COOLING
+  TODAY            0                         0      0        0
+  MONTH TO DATE    0                         0      0        0
+  SINCE DEC 1      0                         0      0        0
+  SINCE JAN 1      0                         0      0        0
+...................................................................
+
+
+WIND (MPH)
+  HIGHEST WIND SPEED    17   HIGHEST WIND DIRECTION    NW (310)
+  HIGHEST GUST SPEED    MM   HIGHEST GUST DIRECTION    MM
+  AVERAGE WIND SPEED     5.9
+
+
+SKY COVER
+  AVERAGE SKY COVER 0.0
+
+
+WEATHER CONDITIONS
+THE FOLLOWING WEATHER WAS RECORDED TODAY.
+  NO SIGNIFICANT WEATHER WAS OBSERVED.
+
+
+RELATIVE HUMIDITY (PERCENT)
+ HIGHEST    MM
+ LOWEST     MM
+ AVERAGE    MM
+
+..........................................................
+
+
+THE CENTRAL PARK NY CLIMATE NORMALS FOR TOMORROW
+                         NORMAL    RECORD    YEAR
+ MAXIMUM TEMPERATURE (F)   44        72      1874
+ MINIMUM TEMPERATURE (F)   31         5      1889
+
+
+SUNRISE AND SUNSET
+FEBRUARY 22 2025......SUNRISE   640 AM EST   SUNSET   539 PM EST
+FEBRUARY 23 2025......SUNRISE   638 AM EST   SUNSET   540 PM EST
+
+
+-  INDICATES NEGATIVE NUMBERS.
+R  INDICATES RECORD WAS SET OR TIED.
+MM INDICATES DATA IS MISSING.
+T  INDICATES TRACE AMOUNT.
+
+
+
+
+$$
+
+https://mesonet.agron.iastate.edu/api/1/nwstext/202502230618-KOKX-CDUS41-CLINYC
+461
+CDUS41 KOKX 230618
+CLINYC
+
+CLIMATE REPORT
+NATIONAL WEATHER SERVICE NEW YORK, NY
+118 AM EST SUN FEB 23 2025
+
+...................................
+
+...THE CENTRAL PARK NY CLIMATE SUMMARY FOR FEBRUARY 22 2025...
+
+CLIMATE NORMAL PERIOD 1991 TO 2020
+CLIMATE RECORD PERIOD 1869 TO 2025
+
+
+WEATHER ITEM   OBSERVED TIME   RECORD YEAR NORMAL DEPARTURE LAST
+                VALUE   (LST)  VALUE       VALUE  FROM      YEAR
+                                                  NORMAL
+...................................................................
+TEMPERATURE (F)
+ YESTERDAY
+  MAXIMUM         39    400 PM  69    1997  44     -5       45
+  MINIMUM         21    100 AM   8    1918  31    -10       35
+                                      1963
+  AVERAGE         30                        37     -7       40
+
+PRECIPITATION (IN)
+  YESTERDAY        0.00          2.39 1878   0.12  -0.12     0.04
+  MONTH TO DATE    2.59                      2.46   0.13     1.31
+  SINCE DEC 1      7.73                     10.48  -2.75    13.30
+  SINCE JAN 1      3.20                      6.10  -2.90     6.59
+
+SNOWFALL (IN)
+  YESTERDAY        0.0           6.0  2008   0.4   -0.4      0.0
+  MONTH TO DATE    7.1                       8.3   -1.2      5.2
+  SINCE DEC 1     12.9                      22.0   -9.1      7.5
+  SINCE JUL 1     12.9                      22.6   -9.7      7.5
+  SNOW DEPTH       0
+
+DEGREE DAYS
+ HEATING
+  YESTERDAY       35                        28      7       25
+  MONTH TO DATE  720                       654     66      557
+  SINCE DEC 1   2584                      2428    156     2043
+  SINCE JUL 1   3148                      3212    -64     2802
+
+ COOLING
+  YESTERDAY        0                         0      0        0
+  MONTH TO DATE    0                         0      0        0
+  SINCE DEC 1      0                         0      0        0
+  SINCE JAN 1      0                         0      0        0
+...................................................................
+
+
+WIND (MPH)
+  HIGHEST WIND SPEED    17   HIGHEST WIND DIRECTION    NW (310)
+  HIGHEST GUST SPEED    20   HIGHEST GUST DIRECTION     E (99)
+  AVERAGE WIND SPEED     6.3
+
+
+SKY COVER
+  AVERAGE SKY COVER 0.0
+
+
+WEATHER CONDITIONS
+THE FOLLOWING WEATHER WAS RECORDED YESTERDAY.
+  NO SIGNIFICANT WEATHER WAS OBSERVED.
+
+
+RELATIVE HUMIDITY (PERCENT)
+ HIGHEST    MM
+ LOWEST     MM
+ AVERAGE    MM
+
+..........................................................
+
+
+THE CENTRAL PARK NY CLIMATE NORMALS FOR TODAY
+                         NORMAL    RECORD    YEAR
+ MAXIMUM TEMPERATURE (F)   44        72      1874
+ MINIMUM TEMPERATURE (F)   31         5      1889
+
+
+SUNRISE AND SUNSET
+FEBRUARY 23 2025......SUNRISE   638 AM EST   SUNSET   540 PM EST
+FEBRUARY 24 2025......SUNRISE   637 AM EST   SUNSET   542 PM EST
+
+
+-  INDICATES NEGATIVE NUMBERS.
+R  INDICATES RECORD WAS SET OR TIED.
+MM INDICATES DATA IS MISSING.
+T  INDICATES TRACE AMOUNT.
+
+
+
+
+$$
+
+https://mesonet.agron.iastate.edu/api/1/nwstext/202502232134-KOKX-CDUS41-CLINYC
+001
+CDUS41 KOKX 232134
+CLINYC
+
+CLIMATE REPORT
+NATIONAL WEATHER SERVICE NEW YORK, NY
+434 PM EST SUN FEB 23 2025
+
+...................................
+
+...THE CENTRAL PARK NY CLIMATE SUMMARY FOR FEBRUARY 23 2025...
+VALID TODAY AS OF 0400 PM LOCAL TIME.
+
+CLIMATE NORMAL PERIOD 1991 TO 2020
+CLIMATE RECORD PERIOD 1869 TO 2025
+
+
+WEATHER ITEM   OBSERVED TIME   RECORD YEAR NORMAL DEPARTURE LAST
+                VALUE   (LST)  VALUE       VALUE  FROM      YEAR
+                                                  NORMAL
+...................................................................
+TEMPERATURE (F)
+ TODAY
+  MAXIMUM         46    400 PM  72    1874  44      2       47
+  MINIMUM         34    100 AM   5    1889  31      3       42
+  AVERAGE         40                        37      3       45
+
+PRECIPITATION (IN)
+  TODAY            0.00          1.38 1928   0.12  -0.12     0.04
+  MONTH TO DATE    2.59                      2.58   0.01     1.35
+  SINCE DEC 1      7.73                     10.60  -2.87    13.34
+  SINCE JAN 1      3.20                      6.22  -3.02     6.63
+
+SNOWFALL (IN)
+  TODAY            0.0           4.8  1972   0.3   -0.3      0.0
+  MONTH TO DATE    7.1                       8.6   -1.5      5.2
+  SINCE DEC 1     12.9                      22.3   -9.4      7.5
+  SINCE JUL 1     12.9                      22.9  -10.0      7.5
+  SNOW DEPTH       0
+
+DEGREE DAYS
+ HEATING
+  TODAY           25                        28     -3       20
+  MONTH TO DATE  745                       682     63      577
+  SINCE DEC 1   2609                      2456    153     2063
+  SINCE JUL 1   3173                      3240    -67     2822
+
+ COOLING
+  TODAY            0                         0      0        0
+  MONTH TO DATE    0                         0      0        0
+  SINCE DEC 1      0                         0      0        0
+  SINCE JAN 1      0                         0      0        0
+...................................................................
+
+
+WIND (MPH)
+  HIGHEST WIND SPEED    10   HIGHEST WIND DIRECTION     W (270)
+  HIGHEST GUST SPEED    21   HIGHEST GUST DIRECTION     W (260)
+  AVERAGE WIND SPEED     5.7
+
+
+SKY COVER
+  AVERAGE SKY COVER 0.0
+
+
+WEATHER CONDITIONS
+THE FOLLOWING WEATHER WAS RECORDED TODAY.
+  NO SIGNIFICANT WEATHER WAS OBSERVED.
+
+
+RELATIVE HUMIDITY (PERCENT)
+ HIGHEST    MM
+ LOWEST     MM
+ AVERAGE    MM
+
+..........................................................
+
+
+THE CENTRAL PARK NY CLIMATE NORMALS FOR TOMORROW
+                         NORMAL    RECORD    YEAR
+ MAXIMUM TEMPERATURE (F)   44        75      1985
+ MINIMUM TEMPERATURE (F)   31        -1      1873
+
+
+SUNRISE AND SUNSET
+FEBRUARY 23 2025......SUNRISE   638 AM EST   SUNSET   540 PM EST
+FEBRUARY 24 2025......SUNRISE   637 AM EST   SUNSET   542 PM EST
+
+
+-  INDICATES NEGATIVE NUMBERS.
+R  INDICATES RECORD WAS SET OR TIED.
+MM INDICATES DATA IS MISSING.
+T  INDICATES TRACE AMOUNT.
+
+
+
+
+$$
+
+https://mesonet.agron.iastate.edu/api/1/nwstext/202502240617-KOKX-CDUS41-CLINYC
+788
+CDUS41 KOKX 240617
+CLINYC
+
+CLIMATE REPORT
+NATIONAL WEATHER SERVICE NEW YORK, NY
+117 AM EST MON FEB 24 2025
+
+...................................
+
+...THE CENTRAL PARK NY CLIMATE SUMMARY FOR FEBRUARY 23 2025...
+
+CLIMATE NORMAL PERIOD 1991 TO 2020
+CLIMATE RECORD PERIOD 1869 TO 2025
+
+
+WEATHER ITEM   OBSERVED TIME   RECORD YEAR NORMAL DEPARTURE LAST
+                VALUE   (LST)  VALUE       VALUE  FROM      YEAR
+                                                  NORMAL
+...................................................................
+TEMPERATURE (F)
+ YESTERDAY
+  MAXIMUM         46    500 PM  72    1874  44      2       47
+  MINIMUM         34    100 AM   5    1889  31      3       42
+  AVERAGE         40                        37      3       45
+
+PRECIPITATION (IN)
+  YESTERDAY        0.00          1.38 1928   0.12  -0.12     0.04
+  MONTH TO DATE    2.59                      2.58   0.01     1.35
+  SINCE DEC 1      7.73                     10.60  -2.87    13.34
+  SINCE JAN 1      3.20                      6.22  -3.02     6.63
+
+SNOWFALL (IN)
+  YESTERDAY        0.0           4.8  1972   0.3   -0.3      0.0
+  MONTH TO DATE    7.1                       8.6   -1.5      5.2
+  SINCE DEC 1     12.9                      22.3   -9.4      7.5
+  SINCE JUL 1     12.9                      22.9  -10.0      7.5
+  SNOW DEPTH       0
+
+DEGREE DAYS
+ HEATING
+  YESTERDAY       25                        28     -3       20
+  MONTH TO DATE  745                       682     63      577
+  SINCE DEC 1   2609                      2456    153     2063
+  SINCE JUL 1   3173                      3240    -67     2822
+
+ COOLING
+  YESTERDAY        0                         0      0        0
+  MONTH TO DATE    0                         0      0        0
+  SINCE DEC 1      0                         0      0        0
+  SINCE JAN 1      0                         0      0        0
+...................................................................
+
+
+WIND (MPH)
+  HIGHEST WIND SPEED    10   HIGHEST WIND DIRECTION     W (270)
+  HIGHEST GUST SPEED    21   HIGHEST GUST DIRECTION     W (260)
+  AVERAGE WIND SPEED     5.2
+
+
+SKY COVER
+  AVERAGE SKY COVER 0.0
+
+
+WEATHER CONDITIONS
+THE FOLLOWING WEATHER WAS RECORDED YESTERDAY.
+  NO SIGNIFICANT WEATHER WAS OBSERVED.
+
+
+RELATIVE HUMIDITY (PERCENT)
+ HIGHEST    MM
+ LOWEST     MM
+ AVERAGE    MM
+
+..........................................................
+
+
+THE CENTRAL PARK NY CLIMATE NORMALS FOR TODAY
+                         NORMAL    RECORD    YEAR
+ MAXIMUM TEMPERATURE (F)   44        75      1985
+ MINIMUM TEMPERATURE (F)   31        -1      1873
+
+
+SUNRISE AND SUNSET
+FEBRUARY 24 2025......SUNRISE   637 AM EST   SUNSET   542 PM EST
+FEBRUARY 25 2025......SUNRISE   635 AM EST   SUNSET   543 PM EST
+
+
+-  INDICATES NEGATIVE NUMBERS.
+R  INDICATES RECORD WAS SET OR TIED.
+MM INDICATES DATA IS MISSING.
+T  INDICATES TRACE AMOUNT.
+
+
+
+
+$$
+
+https://mesonet.agron.iastate.edu/api/1/nwstext/202502242152-KOKX-CDUS41-CLINYC
+329
+CDUS41 KOKX 242152
+CLINYC
+
+CLIMATE REPORT
+NATIONAL WEATHER SERVICE NEW YORK, NY
+452 PM EST MON FEB 24 2025
+
+...................................
+
+...THE CENTRAL PARK NY CLIMATE SUMMARY FOR FEBRUARY 24 2025...
+VALID TODAY AS OF 0400 PM LOCAL TIME.
+
+CLIMATE NORMAL PERIOD 1991 TO 2020
+CLIMATE RECORD PERIOD 1869 TO 2025
+
+
+WEATHER ITEM   OBSERVED TIME   RECORD YEAR NORMAL DEPARTURE LAST
+                VALUE   (LST)  VALUE       VALUE  FROM      YEAR
+                                                  NORMAL
+...................................................................
+TEMPERATURE (F)
+ TODAY
+  MAXIMUM         48    400 PM  75    1985  44      4       44
+  MINIMUM         36    700 AM  -1    1873  31      5       28
+  AVERAGE         42                        38      4       36
+
+PRECIPITATION (IN)
+  TODAY            0.00          1.69 1977   0.12  -0.12     0.00
+  MONTH TO DATE    2.59                      2.70  -0.11     1.35
+  SINCE DEC 1      7.73                     10.72  -2.99    13.34
+  SINCE JAN 1      3.20                      6.34  -3.14     6.63
+
+SNOWFALL (IN)
+  TODAY            0.0           6.0  1907   0.3   -0.3      0.0
+  MONTH TO DATE    7.1                       8.9   -1.8      5.2
+  SINCE DEC 1     12.9                      22.6   -9.7      7.5
+  SINCE JUL 1     12.9                      23.2  -10.3      7.5
+  SNOW DEPTH       0
+
+DEGREE DAYS
+ HEATING
+  TODAY           23                        27     -4       29
+  MONTH TO DATE  768                       709     59      606
+  SINCE DEC 1   2632                      2483    149     2092
+  SINCE JUL 1   3196                      3267    -71     2851
+
+ COOLING
+  TODAY            0                         0      0        0
+  MONTH TO DATE    0                         0      0        0
+  SINCE DEC 1      0                         0      0        0
+  SINCE JAN 1      0                         0      0        0
+...................................................................
+
+
+WIND (MPH)
+  HIGHEST WIND SPEED     8   HIGHEST WIND DIRECTION     E (110)
+  HIGHEST GUST SPEED    MM   HIGHEST GUST DIRECTION    MM
+  AVERAGE WIND SPEED     5.0
+
+
+SKY COVER
+  AVERAGE SKY COVER 0.1
+
+
+WEATHER CONDITIONS
+THE FOLLOWING WEATHER WAS RECORDED TODAY.
+  NO SIGNIFICANT WEATHER WAS OBSERVED.
+
+
+RELATIVE HUMIDITY (PERCENT)
+ HIGHEST    MM
+ LOWEST     MM
+ AVERAGE    MM
+
+..........................................................
+
+
+THE CENTRAL PARK NY CLIMATE NORMALS FOR TOMORROW
+                         NORMAL    RECORD    YEAR
+ MAXIMUM TEMPERATURE (F)   44        75      1930
+ MINIMUM TEMPERATURE (F)   31         1      1894
+                                             1914
+
+
+SUNRISE AND SUNSET
+FEBRUARY 24 2025......SUNRISE   637 AM EST   SUNSET   542 PM EST
+FEBRUARY 25 2025......SUNRISE   635 AM EST   SUNSET   543 PM EST
+
+
+-  INDICATES NEGATIVE NUMBERS.
+R  INDICATES RECORD WAS SET OR TIED.
+MM INDICATES DATA IS MISSING.
+T  INDICATES TRACE AMOUNT.
+
+
+
+
+$$
+
+https://mesonet.agron.iastate.edu/api/1/nwstext/202502250618-KOKX-CDUS41-CLINYC
+316
+CDUS41 KOKX 250618
+CLINYC
+
+CLIMATE REPORT
+NATIONAL WEATHER SERVICE NEW YORK, NY
+118 AM EST TUE FEB 25 2025
+
+...................................
+
+...THE CENTRAL PARK NY CLIMATE SUMMARY FOR FEBRUARY 24 2025...
+
+CLIMATE NORMAL PERIOD 1991 TO 2020
+CLIMATE RECORD PERIOD 1869 TO 2025
+
+
+WEATHER ITEM   OBSERVED TIME   RECORD YEAR NORMAL DEPARTURE LAST
+                VALUE   (LST)  VALUE       VALUE  FROM      YEAR
+                                                  NORMAL
+...................................................................
+TEMPERATURE (F)
+ YESTERDAY
+  MAXIMUM         48    400 PM  75    1985  44      4       44
+  MINIMUM         36    700 AM  -1    1873  31      5       28
+  AVERAGE         42                        38      4       36
+
+PRECIPITATION (IN)
+  YESTERDAY        0.00          1.69 1977   0.12  -0.12     0.00
+  MONTH TO DATE    2.59                      2.70  -0.11     1.35
+  SINCE DEC 1      7.73                     10.72  -2.99    13.34
+  SINCE JAN 1      3.20                      6.34  -3.14     6.63
+
+SNOWFALL (IN)
+  YESTERDAY        0.0           6.0  1907   0.3   -0.3      0.0
+  MONTH TO DATE    7.1                       8.9   -1.8      5.2
+  SINCE DEC 1     12.9                      22.6   -9.7      7.5
+  SINCE JUL 1     12.9                      23.2  -10.3      7.5
+  SNOW DEPTH       0
+
+DEGREE DAYS
+ HEATING
+  YESTERDAY       23                        27     -4       29
+  MONTH TO DATE  768                       709     59      606
+  SINCE DEC 1   2632                      2483    149     2092
+  SINCE JUL 1   3196                      3267    -71     2851
+
+ COOLING
+  YESTERDAY        0                         0      0        0
+  MONTH TO DATE    0                         0      0        0
+  SINCE DEC 1      0                         0      0        0
+  SINCE JAN 1      0                         0      0        0
+...................................................................
+
+
+WIND (MPH)
+  HIGHEST WIND SPEED     8   HIGHEST WIND DIRECTION    SW (220)
+  HIGHEST GUST SPEED    20   HIGHEST GUST DIRECTION     E (99)
+  AVERAGE WIND SPEED     5.6
+
+
+SKY COVER
+  AVERAGE SKY COVER 0.2
+
+
+WEATHER CONDITIONS
+THE FOLLOWING WEATHER WAS RECORDED YESTERDAY.
+  NO SIGNIFICANT WEATHER WAS OBSERVED.
+
+
+RELATIVE HUMIDITY (PERCENT)
+ HIGHEST    MM
+ LOWEST     MM
+ AVERAGE    MM
+
+..........................................................
+
+
+THE CENTRAL PARK NY CLIMATE NORMALS FOR TODAY
+                         NORMAL    RECORD    YEAR
+ MAXIMUM TEMPERATURE (F)   44        75      1930
+ MINIMUM TEMPERATURE (F)   31         1      1894
+                                             1914
+
+
+SUNRISE AND SUNSET
+FEBRUARY 25 2025......SUNRISE   635 AM EST   SUNSET   543 PM EST
+FEBRUARY 26 2025......SUNRISE   634 AM EST   SUNSET   544 PM EST
+
+
+-  INDICATES NEGATIVE NUMBERS.
+R  INDICATES RECORD WAS SET OR TIED.
+MM INDICATES DATA IS MISSING.
+T  INDICATES TRACE AMOUNT.
+
+
+
+
+$$
+
+https://mesonet.agron.iastate.edu/api/1/nwstext/202502252132-KOKX-CDUS41-CLINYC
+967
+CDUS41 KOKX 252132
+CLINYC
+
+CLIMATE REPORT
+NATIONAL WEATHER SERVICE NEW YORK, NY
+432 PM EST TUE FEB 25 2025
+
+...................................
+
+...THE CENTRAL PARK NY CLIMATE SUMMARY FOR FEBRUARY 25 2025...
+VALID TODAY AS OF 0400 PM LOCAL TIME.
+
+CLIMATE NORMAL PERIOD 1991 TO 2020
+CLIMATE RECORD PERIOD 1869 TO 2025
+
+
+WEATHER ITEM   OBSERVED TIME   RECORD YEAR NORMAL DEPARTURE LAST
+                VALUE   (LST)  VALUE       VALUE  FROM      YEAR
+                                                  NORMAL
+...................................................................
+TEMPERATURE (F)
+ TODAY
+  MAXIMUM         57    100 PM  75    1930  44     13       41
+  MINIMUM         43    400 AM   1    1894  31     12       23
+                                      1914
+  AVERAGE         50                        38     12       32
+
+PRECIPITATION (IN)
+  TODAY            0.00          2.11 1916   0.12  -0.12     0.00
+  MONTH TO DATE    2.59                      2.82  -0.23     1.35
+  SINCE DEC 1      7.73                     10.84  -3.11    13.34
+  SINCE JAN 1      3.20                      6.46  -3.26     6.63
+
+SNOWFALL (IN)
+  TODAY            0.0           9.4  2010   0.4   -0.4      0.0
+  MONTH TO DATE    7.1                       9.3   -2.2      5.2
+  SINCE DEC 1     12.9                      23.0  -10.1      7.5
+  SINCE JUL 1     12.9                      23.6  -10.7      7.5
+  SNOW DEPTH       0
+
+DEGREE DAYS
+ HEATING
+  TODAY           15                        27    -12       33
+  MONTH TO DATE  783                       736     47      639
+  SINCE DEC 1   2647                      2510    137     2125
+  SINCE JUL 1   3211                      3294    -83     2884
+
+ COOLING
+  TODAY            0                         0      0        0
+  MONTH TO DATE    0                         0      0        0
+  SINCE DEC 1      0                         0      0        0
+  SINCE JAN 1      0                         0      0        0
+...................................................................
+
+
+WIND (MPH)
+  HIGHEST WIND SPEED     7   HIGHEST WIND DIRECTION     E (99)
+  HIGHEST GUST SPEED    MM   HIGHEST GUST DIRECTION    MM
+  AVERAGE WIND SPEED     2.7
+
+
+SKY COVER
+  AVERAGE SKY COVER 0.1
+
+
+WEATHER CONDITIONS
+THE FOLLOWING WEATHER WAS RECORDED TODAY.
+  NO SIGNIFICANT WEATHER WAS OBSERVED.
+
+
+RELATIVE HUMIDITY (PERCENT)
+ HIGHEST    MM
+ LOWEST     MM
+ AVERAGE    MM
+
+..........................................................
+
+
+THE CENTRAL PARK NY CLIMATE NORMALS FOR TOMORROW
+                         NORMAL    RECORD    YEAR
+ MAXIMUM TEMPERATURE (F)   45        65      1890
+ MINIMUM TEMPERATURE (F)   32         7      1928
+                                             1990
+
+
+SUNRISE AND SUNSET
+FEBRUARY 25 2025......SUNRISE   635 AM EST   SUNSET   543 PM EST
+FEBRUARY 26 2025......SUNRISE   634 AM EST   SUNSET   544 PM EST
+
+
+-  INDICATES NEGATIVE NUMBERS.
+R  INDICATES RECORD WAS SET OR TIED.
+MM INDICATES DATA IS MISSING.
+T  INDICATES TRACE AMOUNT.
+
+
+
+
+$$
+
+https://mesonet.agron.iastate.edu/api/1/nwstext/202502260627-KOKX-CDUS41-CLINYC
+765
+CDUS41 KOKX 260627
+CLINYC
+
+CLIMATE REPORT
+NATIONAL WEATHER SERVICE NEW YORK, NY
+127 AM EST WED FEB 26 2025
+
+...................................
+
+...THE CENTRAL PARK NY CLIMATE SUMMARY FOR FEBRUARY 25 2025...
+
+CLIMATE NORMAL PERIOD 1991 TO 2020
+CLIMATE RECORD PERIOD 1869 TO 2025
+
+
+WEATHER ITEM   OBSERVED TIME   RECORD YEAR NORMAL DEPARTURE LAST
+                VALUE   (LST)  VALUE       VALUE  FROM      YEAR
+                                                  NORMAL
+...................................................................
+TEMPERATURE (F)
+ YESTERDAY
+  MAXIMUM         57    100 PM  75    1930  44     13       41
+  MINIMUM         43    400 AM   1    1894  31     12       23
+                                      1914
+  AVERAGE         50                        38     12       32
+
+PRECIPITATION (IN)
+  YESTERDAY        0.00          2.11 1916   0.12  -0.12     0.00
+  MONTH TO DATE    2.59                      2.82  -0.23     1.35
+  SINCE DEC 1      7.73                     10.84  -3.11    13.34
+  SINCE JAN 1      3.20                      6.46  -3.26     6.63
+
+SNOWFALL (IN)
+  YESTERDAY        0.0           9.4  2010   0.4   -0.4      0.0
+  MONTH TO DATE    7.1                       9.3   -2.2      5.2
+  SINCE DEC 1     12.9                      23.0  -10.1      7.5
+  SINCE JUL 1     12.9                      23.6  -10.7      7.5
+  SNOW DEPTH       0
+
+DEGREE DAYS
+ HEATING
+  YESTERDAY       15                        27    -12       33
+  MONTH TO DATE  783                       736     47      639
+  SINCE DEC 1   2647                      2510    137     2125
+  SINCE JUL 1   3211                      3294    -83     2884
+
+ COOLING
+  YESTERDAY        0                         0      0        0
+  MONTH TO DATE    0                         0      0        0
+  SINCE DEC 1      0                         0      0        0
+  SINCE JAN 1      0                         0      0        0
+...................................................................
+
+
+WIND (MPH)
+  HIGHEST WIND SPEED    MM   HIGHEST WIND DIRECTION    MM
+  HIGHEST GUST SPEED    MM   HIGHEST GUST DIRECTION    MM
+  AVERAGE WIND SPEED    MM
+
+
+SKY COVER
+  AVERAGE SKY COVER 0.2
+
+
+WEATHER CONDITIONS
+THE FOLLOWING WEATHER WAS RECORDED YESTERDAY.
+  NO SIGNIFICANT WEATHER WAS OBSERVED.
+
+
+RELATIVE HUMIDITY (PERCENT)
+ HIGHEST    MM
+ LOWEST     MM
+ AVERAGE    MM
+
+..........................................................
+
+
+THE CENTRAL PARK NY CLIMATE NORMALS FOR TODAY
+                         NORMAL    RECORD    YEAR
+ MAXIMUM TEMPERATURE (F)   45        65      1890
+ MINIMUM TEMPERATURE (F)   32         7      1928
+                                             1990
+
+
+SUNRISE AND SUNSET
+FEBRUARY 26 2025......SUNRISE   634 AM EST   SUNSET   544 PM EST
+FEBRUARY 27 2025......SUNRISE   632 AM EST   SUNSET   545 PM EST
+
+
+-  INDICATES NEGATIVE NUMBERS.
+R  INDICATES RECORD WAS SET OR TIED.
+MM INDICATES DATA IS MISSING.
+T  INDICATES TRACE AMOUNT.
+
+
+
+
+$$
+
+https://mesonet.agron.iastate.edu/api/1/nwstext/202502262132-KOKX-CDUS41-CLINYC
+633
+CDUS41 KOKX 262132
+CLINYC
+
+CLIMATE REPORT
+NATIONAL WEATHER SERVICE NEW YORK, NY
+432 PM EST WED FEB 26 2025
+
+...................................
+
+...THE CENTRAL PARK NY CLIMATE SUMMARY FOR FEBRUARY 26 2025...
+VALID TODAY AS OF 0400 PM LOCAL TIME.
+
+CLIMATE NORMAL PERIOD 1991 TO 2020
+CLIMATE RECORD PERIOD 1869 TO 2025
+
+
+WEATHER ITEM   OBSERVED TIME   RECORD YEAR NORMAL DEPARTURE LAST
+                VALUE   (LST)  VALUE       VALUE  FROM      YEAR
+                                                  NORMAL
+...................................................................
+TEMPERATURE (F)
+ TODAY
+  MAXIMUM         56    245 PM  65    1890  45     11       55
+  MINIMUM         43    700 AM   7    1928  32     11       35
+                                      1990
+  AVERAGE         50                        38     12       45
+
+PRECIPITATION (IN)
+  TODAY            0.00          1.87 1929   0.12  -0.12     0.01
+  MONTH TO DATE    2.59                      2.94  -0.35     1.36
+  SINCE DEC 1      7.73                     10.96  -3.23    13.35
+  SINCE JAN 1      3.20                      6.58  -3.38     6.64
+
+SNOWFALL (IN)
+  TODAY            0.0          11.5  2010   0.3   -0.3      0.0
+  MONTH TO DATE    7.1                       9.6   -2.5      5.2
+  SINCE DEC 1     12.9                      23.3  -10.4      7.5
+  SINCE JUL 1     12.9                      23.9  -11.0      7.5
+  SNOW DEPTH       0
+
+DEGREE DAYS
+ HEATING
+  TODAY           15                        27    -12       20
+  MONTH TO DATE  798                       763     35      659
+  SINCE DEC 1   2662                      2537    125     2145
+  SINCE JUL 1   3226                      3321    -95     2904
+
+ COOLING
+  TODAY            0                         0      0        0
+  MONTH TO DATE    0                         0      0        0
+  SINCE DEC 1      0                         0      0        0
+  SINCE JAN 1      0                         0      0        0
+...................................................................
+
+
+WIND (MPH)
+  HIGHEST WIND SPEED    14   HIGHEST WIND DIRECTION     W (290)
+  HIGHEST GUST SPEED    17   HIGHEST GUST DIRECTION    NW (300)
+  AVERAGE WIND SPEED     6.9
+
+
+SKY COVER
+  AVERAGE SKY COVER 0.0
+
+
+WEATHER CONDITIONS
+THE FOLLOWING WEATHER WAS RECORDED TODAY.
+  NO SIGNIFICANT WEATHER WAS OBSERVED.
+
+
+RELATIVE HUMIDITY (PERCENT)
+ HIGHEST    MM
+ LOWEST     MM
+ AVERAGE    MM
+
+..........................................................
+
+
+THE CENTRAL PARK NY CLIMATE NORMALS FOR TOMORROW
+                         NORMAL    RECORD    YEAR
+ MAXIMUM TEMPERATURE (F)   45        72      1997
+ MINIMUM TEMPERATURE (F)   32         5      1900
+
+
+SUNRISE AND SUNSET
+FEBRUARY 26 2025......SUNRISE   634 AM EST   SUNSET   544 PM EST
+FEBRUARY 27 2025......SUNRISE   632 AM EST   SUNSET   545 PM EST
+
+
+-  INDICATES NEGATIVE NUMBERS.
+R  INDICATES RECORD WAS SET OR TIED.
+MM INDICATES DATA IS MISSING.
+T  INDICATES TRACE AMOUNT.
+
+
+
+
+$$
+
+https://mesonet.agron.iastate.edu/api/1/nwstext/202502270653-KOKX-CDUS41-CLINYC
+255
+CDUS41 KOKX 270653
+CLINYC
+
+CLIMATE REPORT
+NATIONAL WEATHER SERVICE NEW YORK, NY
+153 AM EST THU FEB 27 2025
+
+...................................
+
+...THE CENTRAL PARK NY CLIMATE SUMMARY FOR FEBRUARY 26 2025...
+
+CLIMATE NORMAL PERIOD 1991 TO 2020
+CLIMATE RECORD PERIOD 1869 TO 2025
+
+
+WEATHER ITEM   OBSERVED TIME   RECORD YEAR NORMAL DEPARTURE LAST
+                VALUE   (LST)  VALUE       VALUE  FROM      YEAR
+                                                  NORMAL
+...................................................................
+TEMPERATURE (F)
+ YESTERDAY
+  MAXIMUM         56    230 PM  65    1890  45     11       55
+  MINIMUM         42    645 AM   7    1928  32     10       35
+                                      1990
+  AVERAGE         49                        38     11       45
+
+PRECIPITATION (IN)
+  YESTERDAY        0.00          1.87 1929   0.12  -0.12     0.01
+  MONTH TO DATE    2.59                      2.94  -0.35     1.36
+  SINCE DEC 1      7.73                     10.96  -3.23    13.35
+  SINCE JAN 1      3.20                      6.58  -3.38     6.64
+
+SNOWFALL (IN)
+  YESTERDAY        0.0          11.5  2010   0.3   -0.3      0.0
+  MONTH TO DATE    7.1                       9.6   -2.5      5.2
+  SINCE DEC 1     12.9                      23.3  -10.4      7.5
+  SINCE JUL 1     12.9                      23.9  -11.0      7.5
+  SNOW DEPTH       0
+
+DEGREE DAYS
+ HEATING
+  YESTERDAY       16                        27    -11       20
+  MONTH TO DATE  799                       763     36      659
+  SINCE DEC 1   2663                      2537    126     2145
+  SINCE JUL 1   3227                      3321    -94     2904
+
+ COOLING
+  YESTERDAY        0                         0      0        0
+  MONTH TO DATE    0                         0      0        0
+  SINCE DEC 1      0                         0      0        0
+  SINCE JAN 1      0                         0      0        0
+...................................................................
+
+
+WIND (MPH)
+  HIGHEST WIND SPEED    MM   HIGHEST WIND DIRECTION    MM
+  HIGHEST GUST SPEED    MM   HIGHEST GUST DIRECTION    MM
+  AVERAGE WIND SPEED    MM
+
+
+SKY COVER
+  AVERAGE SKY COVER 0.2
+
+
+WEATHER CONDITIONS
+THE FOLLOWING WEATHER WAS RECORDED YESTERDAY.
+  NO SIGNIFICANT WEATHER WAS OBSERVED.
+
+
+RELATIVE HUMIDITY (PERCENT)
+ HIGHEST    MM
+ LOWEST     MM
+ AVERAGE    MM
+
+..........................................................
+
+
+THE CENTRAL PARK NY CLIMATE NORMALS FOR TODAY
+                         NORMAL    RECORD    YEAR
+ MAXIMUM TEMPERATURE (F)   45        72      1997
+ MINIMUM TEMPERATURE (F)   32         5      1900
+
+
+SUNRISE AND SUNSET
+FEBRUARY 27 2025......SUNRISE   632 AM EST   SUNSET   545 PM EST
+FEBRUARY 28 2025......SUNRISE   631 AM EST   SUNSET   546 PM EST
+
+
+-  INDICATES NEGATIVE NUMBERS.
+R  INDICATES RECORD WAS SET OR TIED.
+MM INDICATES DATA IS MISSING.
+T  INDICATES TRACE AMOUNT.
+
+
+
+
+$$
+
+https://mesonet.agron.iastate.edu/api/1/nwstext/202502272143-KOKX-CDUS41-CLINYC
+431
+CDUS41 KOKX 272143
+CLINYC
+
+CLIMATE REPORT
+NATIONAL WEATHER SERVICE NEW YORK, NY
+443 PM EST THU FEB 27 2025
+
+...................................
+
+...THE CENTRAL PARK NY CLIMATE SUMMARY FOR FEBRUARY 27 2025...
+VALID TODAY AS OF 0400 PM LOCAL TIME.
+
+CLIMATE NORMAL PERIOD 1991 TO 2020
+CLIMATE RECORD PERIOD 1869 TO 2025
+
+
+WEATHER ITEM   OBSERVED TIME   RECORD YEAR NORMAL DEPARTURE LAST
+                VALUE   (LST)  VALUE       VALUE  FROM      YEAR
+                                                  NORMAL
+...................................................................
+TEMPERATURE (F)
+ TODAY
+  MAXIMUM         54    400 PM  72    1997  45      9       55
+  MINIMUM         45    900 AM   5    1900  32     13       40
+  AVERAGE         50                        38     12       48
+
+PRECIPITATION (IN)
+  TODAY           MM             1.56 2013   0.13  MM        0.52
+  MONTH TO DATE    2.59                      3.07  -0.48     1.88
+  SINCE DEC 1      7.73                     11.09  -3.36    13.87
+  SINCE JAN 1      3.20                      6.71  -3.51     7.16
+
+SNOWFALL (IN)
+  TODAY            0.0           4.0  1873   0.2   -0.2      0.0
+  MONTH TO DATE    7.1                       9.8   -2.7      5.2
+  SINCE DEC 1     12.9                      23.5  -10.6      7.5
+  SINCE JUL 1     12.9                      24.1  -11.2      7.5
+  SNOW DEPTH       0
+
+DEGREE DAYS
+ HEATING
+  TODAY           15                        27    -12       17
+  MONTH TO DATE  814                       790     24      676
+  SINCE DEC 1   2678                      2564    114     2162
+  SINCE JUL 1   3242                      3348   -106     2921
+
+ COOLING
+  TODAY            0                         0      0        0
+  MONTH TO DATE    0                         0      0        0
+  SINCE DEC 1      0                         0      0        0
+  SINCE JAN 1      0                         0      0        0
+...................................................................
+
+
+WIND (MPH)
+  HIGHEST WIND SPEED     7   HIGHEST WIND DIRECTION     W (260)
+  HIGHEST GUST SPEED    MM   HIGHEST GUST DIRECTION    MM
+  AVERAGE WIND SPEED     4.5
+
+
+SKY COVER
+  AVERAGE SKY COVER 0.9
+
+
+WEATHER CONDITIONS
+THE FOLLOWING WEATHER WAS RECORDED TODAY.
+  LIGHT RAIN
+
+
+RELATIVE HUMIDITY (PERCENT)
+ HIGHEST    MM
+ LOWEST     MM
+ AVERAGE    MM
+
+..........................................................
+
+
+THE CENTRAL PARK NY CLIMATE NORMALS FOR TOMORROW
+                         NORMAL    RECORD    YEAR
+ MAXIMUM TEMPERATURE (F)   45        67      1976
+ MINIMUM TEMPERATURE (F)   32         5      1934
+
+
+SUNRISE AND SUNSET
+FEBRUARY 27 2025......SUNRISE   632 AM EST   SUNSET   545 PM EST
+FEBRUARY 28 2025......SUNRISE   631 AM EST   SUNSET   546 PM EST
+
+
+-  INDICATES NEGATIVE NUMBERS.
+R  INDICATES RECORD WAS SET OR TIED.
+MM INDICATES DATA IS MISSING.
+T  INDICATES TRACE AMOUNT.
+
+
+
+
+$$
+
+https://mesonet.agron.iastate.edu/api/1/nwstext/202502280645-KOKX-CDUS41-CLINYC
+412
+CDUS41 KOKX 280645
+CLINYC
+
+CLIMATE REPORT
+NATIONAL WEATHER SERVICE NEW YORK, NY
+145 AM EST FRI FEB 28 2025
+
+...................................
+
+...THE CENTRAL PARK NY CLIMATE SUMMARY FOR FEBRUARY 27 2025...
+
+CLIMATE NORMAL PERIOD 1991 TO 2020
+CLIMATE RECORD PERIOD 1869 TO 2025
+
+
+WEATHER ITEM   OBSERVED TIME   RECORD YEAR NORMAL DEPARTURE LAST
+                VALUE   (LST)  VALUE       VALUE  FROM      YEAR
+                                                  NORMAL
+...................................................................
+TEMPERATURE (F)
+ YESTERDAY
+  MAXIMUM         54    700 PM  72    1997  45      9       55
+  MINIMUM         45    900 AM   5    1900  32     13       40
+  AVERAGE         50                        38     12       48
+
+PRECIPITATION (IN)
+  YESTERDAY       MM             1.56 2013   0.13  MM        0.52
+  MONTH TO DATE    2.59                      3.07  -0.48     1.88
+  SINCE DEC 1      7.73                     11.09  -3.36    13.87
+  SINCE JAN 1      3.20                      6.71  -3.51     7.16
+
+SNOWFALL (IN)
+  YESTERDAY        0.0           4.0  1873   0.2   -0.2      0.0
+  MONTH TO DATE    7.1                       9.8   -2.7      5.2
+  SINCE DEC 1     12.9                      23.5  -10.6      7.5
+  SINCE JUL 1     12.9                      24.1  -11.2      7.5
+  SNOW DEPTH       0
+
+DEGREE DAYS
+ HEATING
+  YESTERDAY       15                        27    -12       17
+  MONTH TO DATE  814                       790     24      676
+  SINCE DEC 1   2678                      2564    114     2162
+  SINCE JUL 1   3242                      3348   -106     2921
+
+ COOLING
+  YESTERDAY        0                         0      0        0
+  MONTH TO DATE    0                         0      0        0
+  SINCE DEC 1      0                         0      0        0
+  SINCE JAN 1      0                         0      0        0
+...................................................................
+
+
+WIND (MPH)
+  HIGHEST WIND SPEED    10   HIGHEST WIND DIRECTION    NW (300)
+  HIGHEST GUST SPEED    22   HIGHEST GUST DIRECTION     W (290)
+  AVERAGE WIND SPEED     5.1
+
+
+SKY COVER
+  AVERAGE SKY COVER 0.8
+
+
+WEATHER CONDITIONS
+THE FOLLOWING WEATHER WAS RECORDED YESTERDAY.
+  LIGHT RAIN
+
+
+RELATIVE HUMIDITY (PERCENT)
+ HIGHEST    81           900 AM
+ LOWEST     43           200 AM
+ AVERAGE    62
+
+..........................................................
+
+
+THE CENTRAL PARK NY CLIMATE NORMALS FOR TODAY
+                         NORMAL    RECORD    YEAR
+ MAXIMUM TEMPERATURE (F)   45        67      1976
+ MINIMUM TEMPERATURE (F)   32         5      1934
+
+
+SUNRISE AND SUNSET
+FEBRUARY 28 2025......SUNRISE   631 AM EST   SUNSET   546 PM EST
+MARCH  1 2025.........SUNRISE   629 AM EST   SUNSET   547 PM EST
+
+
+-  INDICATES NEGATIVE NUMBERS.
+R  INDICATES RECORD WAS SET OR TIED.
+MM INDICATES DATA IS MISSING.
+T  INDICATES TRACE AMOUNT.
+
+
+
+
+$$
+
+https://mesonet.agron.iastate.edu/api/1/nwstext/202502282135-KOKX-CDUS41-CLINYC
+387
+CDUS41 KOKX 282135
+CLINYC
+
+CLIMATE REPORT
+NATIONAL WEATHER SERVICE NEW YORK, NY
+435 PM EST FRI FEB 28 2025
+
+...................................
+
+...THE CENTRAL PARK NY CLIMATE SUMMARY FOR FEBRUARY 28 2025...
+VALID TODAY AS OF 0400 PM LOCAL TIME.
+
+CLIMATE NORMAL PERIOD 1991 TO 2020
+CLIMATE RECORD PERIOD 1869 TO 2025
+
+
+WEATHER ITEM   OBSERVED TIME   RECORD YEAR NORMAL DEPARTURE LAST
+                VALUE   (LST)  VALUE       VALUE  FROM      YEAR
+                                                  NORMAL
+...................................................................
+TEMPERATURE (F)
+ TODAY
+  MAXIMUM         50    400 PM  67    1976  45      5       62
+  MINIMUM         43    900 AM   5    1934  32     11       44
+  AVERAGE         47                        38      9       53
+
+PRECIPITATION (IN)
+  TODAY            0.00          1.21 1910   0.12  -0.12     0.17
+  MONTH TO DATE    2.59                      3.19  -0.60     2.05
+  SINCE DEC 1      7.73                     11.21  -3.48    14.04
+  SINCE JAN 1      3.20                      6.83  -3.63     7.33
+
+SNOWFALL (IN)
+  TODAY            0.0           9.0  1949   0.3   -0.3      0.0
+  MONTH TO DATE    7.1                      10.1   -3.0      5.2
+  SINCE DEC 1     12.9                      23.8  -10.9      7.5
+  SINCE JUL 1     12.9                      24.4  -11.5      7.5
+  SNOW DEPTH       0
+
+DEGREE DAYS
+ HEATING
+  TODAY           18                        26     -8       12
+  MONTH TO DATE  832                       816     16      688
+  SINCE DEC 1   2696                      2590    106     2174
+  SINCE JUL 1   3260                      3374   -114     2933
+
+ COOLING
+  TODAY            0                         0      0        0
+  MONTH TO DATE    0                         0      0        0
+  SINCE DEC 1      0                         0      0        0
+  SINCE JAN 1      0                         0      0        0
+...................................................................
+
+
+WIND (MPH)
+  HIGHEST WIND SPEED    13   HIGHEST WIND DIRECTION     W (290)
+  HIGHEST GUST SPEED    23   HIGHEST GUST DIRECTION    NW (300)
+  AVERAGE WIND SPEED     6.7
+
+
+SKY COVER
+  AVERAGE SKY COVER 0.1
+
+
+WEATHER CONDITIONS
+THE FOLLOWING WEATHER WAS RECORDED TODAY.
+  NO SIGNIFICANT WEATHER WAS OBSERVED.
+
+
+RELATIVE HUMIDITY (PERCENT)
+ HIGHEST    MM
+ LOWEST     MM
+ AVERAGE    MM
+
+..........................................................
+
+
+THE CENTRAL PARK NY CLIMATE NORMALS FOR TOMORROW
+                         NORMAL    RECORD    YEAR
+ MAXIMUM TEMPERATURE (F)   45        73      1972
+ MINIMUM TEMPERATURE (F)   32         4      1869
+
+
+SUNRISE AND SUNSET
+FEBRUARY 28 2025......SUNRISE   631 AM EST   SUNSET   546 PM EST
+MARCH  1 2025.........SUNRISE   629 AM EST   SUNSET   547 PM EST
+
+
+-  INDICATES NEGATIVE NUMBERS.
+R  INDICATES RECORD WAS SET OR TIED.
+MM INDICATES DATA IS MISSING.
+T  INDICATES TRACE AMOUNT.
+
+
+
+
+$$
+
+https://mesonet.agron.iastate.edu/api/1/nwstext/202503010658-KOKX-CDUS41-CLINYC
+016
+CDUS41 KOKX 010658
+CLINYC
+
+CLIMATE REPORT
+NATIONAL WEATHER SERVICE NEW YORK, NY
+158 AM EST SAT MAR 01 2025
+
+...................................
+
+...THE CENTRAL PARK NY CLIMATE SUMMARY FOR FEBRUARY 28 2025...
+
+CLIMATE NORMAL PERIOD 1991 TO 2020
+CLIMATE RECORD PERIOD 1869 TO 2025
+
+
+WEATHER ITEM   OBSERVED TIME   RECORD YEAR NORMAL DEPARTURE LAST
+                VALUE   (LST)  VALUE       VALUE  FROM      YEAR
+                                                  NORMAL
+...................................................................
+TEMPERATURE (F)
+ YESTERDAY
+  MAXIMUM         50    400 PM  67    1976  45      5       62
+  MINIMUM         43    900 AM   5    1934  32     11       44
+  AVERAGE         47                        38      9       53
+
+PRECIPITATION (IN)
+  YESTERDAY       MM             1.21 1910   0.12  MM        0.17
+  MONTH TO DATE    2.59                      3.19  -0.60     2.05
+  SINCE DEC 1      7.73                     11.21  -3.48    14.04
+  SINCE JAN 1      3.20                      6.83  -3.63     7.33
+
+SNOWFALL (IN)
+  YESTERDAY        0.0           9.0  1949   0.3   -0.3      0.0
+  MONTH TO DATE    7.1                      10.1   -3.0      5.2
+  SINCE DEC 1     12.9                      23.8  -10.9      7.5
+  SINCE JUL 1     12.9                      24.4  -11.5      7.5
+  SNOW DEPTH       0
+
+DEGREE DAYS
+ HEATING
+  YESTERDAY       18                        26     -8       12
+  MONTH TO DATE  832                       816     16      688
+  SINCE DEC 1   2696                      2590    106     2174
+  SINCE JUL 1   3260                      3374   -114     2933
+
+ COOLING
+  YESTERDAY        0                         0      0        0
+  MONTH TO DATE    0                         0      0        0
+  SINCE DEC 1      0                         0      0        0
+  SINCE JAN 1      0                         0      0        0
+...................................................................
+
+
+WIND (MPH)
+  HIGHEST WIND SPEED    13   HIGHEST WIND DIRECTION     W (290)
+  HIGHEST GUST SPEED    23   HIGHEST GUST DIRECTION    NW (300)
+  AVERAGE WIND SPEED     6.6
+
+
+SKY COVER
+  AVERAGE SKY COVER 0.0
+
+
+WEATHER CONDITIONS
+THE FOLLOWING WEATHER WAS RECORDED YESTERDAY.
+  NO SIGNIFICANT WEATHER WAS OBSERVED.
+
+
+RELATIVE HUMIDITY (PERCENT)
+ HIGHEST    61           400 AM
+ LOWEST     23           100 PM
+ AVERAGE    42
+
+..........................................................
+
+
+THE CENTRAL PARK NY CLIMATE NORMALS FOR TODAY
+                         NORMAL    RECORD    YEAR
+ MAXIMUM TEMPERATURE (F)   45        73      1972
+ MINIMUM TEMPERATURE (F)   32         4      1869
+
+
+SUNRISE AND SUNSET
+MARCH  1 2025.........SUNRISE   629 AM EST   SUNSET   547 PM EST
+MARCH  2 2025.........SUNRISE   628 AM EST   SUNSET   549 PM EST
+
+
+-  INDICATES NEGATIVE NUMBERS.
+R  INDICATES RECORD WAS SET OR TIED.
+MM INDICATES DATA IS MISSING.
+T  INDICATES TRACE AMOUNT.
+
+
+
+
+$$
+
+https://mesonet.agron.iastate.edu/api/1/nwstext/202503012138-KOKX-CDUS41-CLINYC
+034
+CDUS41 KOKX 012138
+CLINYC
+
+CLIMATE REPORT
+NATIONAL WEATHER SERVICE NEW YORK, NY
+438 PM EST SAT MAR 01 2025
+
+...................................
+
+...THE CENTRAL PARK NY CLIMATE SUMMARY FOR MARCH 1 2025...
+VALID TODAY AS OF 0400 PM LOCAL TIME.
+
+CLIMATE NORMAL PERIOD 1991 TO 2020
+CLIMATE RECORD PERIOD 1869 TO 2025
+
+
+WEATHER ITEM   OBSERVED TIME   RECORD YEAR NORMAL DEPARTURE LAST
+                VALUE   (LST)  VALUE       VALUE  FROM      YEAR
+                                                  NORMAL
+...................................................................
+TEMPERATURE (F)
+ TODAY
+  MAXIMUM         64    100 PM  73    1972  45     19       48
+  MINIMUM         45    500 AM   4    1869  32     13       30
+  AVERAGE         55                        39     16       39
+
+PRECIPITATION (IN)
+  TODAY           MM             2.95 1914   0.13  MM        0.00
+  MONTH TO DATE   MM                         0.13  MM        0.00
+  SINCE MAR 1     MM                         0.13  MM        0.00
+  SINCE JAN 1      3.20                      6.96  -3.76     7.33
+
+SNOWFALL (IN)
+  TODAY            0.0          13.5  1914   0.3   -0.3      0.0
+  MONTH TO DATE    0.0                       0.3   -0.3      0.0
+  SINCE MAR 1      0.0                       0.3   -0.3      0.0
+  SINCE JUL 1     12.9                      24.7  -11.8      7.5
+  SNOW DEPTH       0
+
+DEGREE DAYS
+ HEATING
+  TODAY           10                        26    -16       26
+  MONTH TO DATE   10                        26    -16       26
+  SINCE MAR 1     10                        26    -16       26
+  SINCE JUL 1   3270                      3400   -130     2987
+
+ COOLING
+  TODAY            0                         0      0        0
+  MONTH TO DATE    0                         0      0        0
+  SINCE MAR 1      0                         0      0        0
+  SINCE JAN 1      0                         0      0        0
+...................................................................
+
+
+WIND (MPH)
+  HIGHEST WIND SPEED    18   HIGHEST WIND DIRECTION    NW (320)
+  HIGHEST GUST SPEED    37   HIGHEST GUST DIRECTION    NW (320)
+  AVERAGE WIND SPEED     7.7
+
+
+SKY COVER
+  AVERAGE SKY COVER 0.5
+
+
+WEATHER CONDITIONS
+THE FOLLOWING WEATHER WAS RECORDED TODAY.
+  NO SIGNIFICANT WEATHER WAS OBSERVED.
+
+
+RELATIVE HUMIDITY (PERCENT)
+ HIGHEST    MM
+ LOWEST     MM
+ AVERAGE    MM
+
+..........................................................
+
+
+THE CENTRAL PARK NY CLIMATE NORMALS FOR TOMORROW
+                         NORMAL    RECORD    YEAR
+ MAXIMUM TEMPERATURE (F)   46        72      1972
+ MINIMUM TEMPERATURE (F)   32         9      1891
+
+
+SUNRISE AND SUNSET
+MARCH  1 2025.........SUNRISE   629 AM EST   SUNSET   547 PM EST
+MARCH  2 2025.........SUNRISE   628 AM EST   SUNSET   549 PM EST
+
+
+-  INDICATES NEGATIVE NUMBERS.
+R  INDICATES RECORD WAS SET OR TIED.
+MM INDICATES DATA IS MISSING.
+T  INDICATES TRACE AMOUNT.
+
+
+
+
+$$
+
+https://mesonet.agron.iastate.edu/api/1/nwstext/202503020716-KOKX-CDUS41-CLINYC
+301
+CDUS41 KOKX 020716
+CLINYC
+
+CLIMATE REPORT
+NATIONAL WEATHER SERVICE NEW YORK, NY
+216 AM EST SUN MAR 02 2025
+
+...................................
+
+...THE CENTRAL PARK NY CLIMATE SUMMARY FOR MARCH 1 2025...
+
+CLIMATE NORMAL PERIOD 1991 TO 2020
+CLIMATE RECORD PERIOD 1869 TO 2025
+
+
+WEATHER ITEM   OBSERVED TIME   RECORD YEAR NORMAL DEPARTURE LAST
+                VALUE   (LST)  VALUE       VALUE  FROM      YEAR
+                                                  NORMAL
+...................................................................
+TEMPERATURE (F)
+ YESTERDAY
+  MAXIMUM         64    100 PM  73    1972  45     19       48
+  MINIMUM         28   1100 PM   4    1869  32     -4       30
+  AVERAGE         46                        39      7       39
+
+PRECIPITATION (IN)
+  YESTERDAY        0.00          2.95 1914   0.13  -0.13     0.00
+  MONTH TO DATE    0.00                      0.13  -0.13     0.00
+  SINCE MAR 1      0.00                      0.13  -0.13     0.00
+  SINCE JAN 1      3.20                      6.96  -3.76     7.33
+
+SNOWFALL (IN)
+  YESTERDAY        0.0          13.5  1914   0.3   -0.3      0.0
+  MONTH TO DATE    0.0                       0.3   -0.3      0.0
+  SINCE MAR 1      0.0                       0.3   -0.3      0.0
+  SINCE JUL 1     12.9                      24.7  -11.8      7.5
+  SNOW DEPTH       0
+
+DEGREE DAYS
+ HEATING
+  YESTERDAY       19                        26     -7       26
+  MONTH TO DATE   19                        26     -7       26
+  SINCE MAR 1     19                        26     -7       26
+  SINCE JUL 1   3279                      3400   -121     2987
+
+ COOLING
+  YESTERDAY        0                         0      0        0
+  MONTH TO DATE    0                         0      0        0
+  SINCE MAR 1      0                         0      0        0
+  SINCE JAN 1      0                         0      0        0
+...................................................................
+
+
+WIND (MPH)
+  HIGHEST WIND SPEED    22   HIGHEST WIND DIRECTION    NW (300)
+  HIGHEST GUST SPEED    37   HIGHEST GUST DIRECTION    NW (320)
+  AVERAGE WIND SPEED     9.6
+
+
+SKY COVER
+  AVERAGE SKY COVER 0.4
+
+
+WEATHER CONDITIONS
+THE FOLLOWING WEATHER WAS RECORDED YESTERDAY.
+  NO SIGNIFICANT WEATHER WAS OBSERVED.
+
+
+RELATIVE HUMIDITY (PERCENT)
+ HIGHEST    24           100 PM
+ LOWEST     57           500 AM
+ AVERAGE    41
+
+..........................................................
+
+
+THE CENTRAL PARK NY CLIMATE NORMALS FOR TODAY
+                         NORMAL    RECORD    YEAR
+ MAXIMUM TEMPERATURE (F)   46        72      1972
+ MINIMUM TEMPERATURE (F)   32         9      1891
+
+
+SUNRISE AND SUNSET
+MARCH  2 2025.........SUNRISE   628 AM EST   SUNSET   549 PM EST
+MARCH  3 2025.........SUNRISE   626 AM EST   SUNSET   550 PM EST
+
+
+-  INDICATES NEGATIVE NUMBERS.
+R  INDICATES RECORD WAS SET OR TIED.
+MM INDICATES DATA IS MISSING.
+T  INDICATES TRACE AMOUNT.
+
+
+
+
+$$
+
+https://mesonet.agron.iastate.edu/api/1/nwstext/202503022136-KOKX-CDUS41-CLINYC
+162
+CDUS41 KOKX 022136
+CLINYC
+
+CLIMATE REPORT
+NATIONAL WEATHER SERVICE NEW YORK, NY
+436 PM EST SUN MAR 02 2025
+
+...................................
+
+...THE CENTRAL PARK NY CLIMATE SUMMARY FOR MARCH 2 2025...
+VALID TODAY AS OF 0400 PM LOCAL TIME.
+
+CLIMATE NORMAL PERIOD 1991 TO 2020
+CLIMATE RECORD PERIOD 1869 TO 2025
+
+
+WEATHER ITEM   OBSERVED TIME   RECORD YEAR NORMAL DEPARTURE LAST
+                VALUE   (LST)  VALUE       VALUE  FROM      YEAR
+                                                  NORMAL
+...................................................................
+TEMPERATURE (F)
+ TODAY
+  MAXIMUM         34    300 PM  72    1972  46    -12       55
+  MINIMUM         19    700 AM   9    1891  32    -13       42
+  AVERAGE         27                        39    -12       49
+
+PRECIPITATION (IN)
+  TODAY            0.00          2.41 2007   0.13  -0.13     1.27
+  MONTH TO DATE    0.00                      0.26  -0.26     1.27
+  SINCE MAR 1      0.00                      0.26  -0.26     1.27
+  SINCE JAN 1      3.20                      7.09  -3.89     8.60
+
+SNOWFALL (IN)
+  TODAY            0.0          10.0  1896   0.2   -0.2      0.0
+  MONTH TO DATE    0.0                       0.5   -0.5      0.0
+  SINCE MAR 1      0.0                       0.5   -0.5      0.0
+  SINCE JUL 1     12.9                      24.9  -12.0      7.5
+  SNOW DEPTH       0
+
+DEGREE DAYS
+ HEATING
+  TODAY           38                        26     12       16
+  MONTH TO DATE   57                        52      5       42
+  SINCE MAR 1     57                        52      5       42
+  SINCE JUL 1   3317                      3426   -109     3003
+
+ COOLING
+  TODAY            0                         0      0        0
+  MONTH TO DATE    0                         0      0        0
+  SINCE MAR 1      0                         0      0        0
+  SINCE JAN 1      0                         0      0        0
+...................................................................
+
+
+WIND (MPH)
+  HIGHEST WIND SPEED    14   HIGHEST WIND DIRECTION    NW (310)
+  HIGHEST GUST SPEED    33   HIGHEST GUST DIRECTION    NW (320)
+  AVERAGE WIND SPEED     9.1
+
+
+SKY COVER
+  AVERAGE SKY COVER 0.1
+
+
+WEATHER CONDITIONS
+THE FOLLOWING WEATHER WAS RECORDED TODAY.
+  NO SIGNIFICANT WEATHER WAS OBSERVED.
+
+
+RELATIVE HUMIDITY (PERCENT)
+ HIGHEST    MM
+ LOWEST     MM
+ AVERAGE    MM
+
+..........................................................
+
+
+THE CENTRAL PARK NY CLIMATE NORMALS FOR TOMORROW
+                         NORMAL    RECORD    YEAR
+ MAXIMUM TEMPERATURE (F)   46        68      2024
+ MINIMUM TEMPERATURE (F)   33        11      1950
+                                             1962
+                                             2003
+
+
+SUNRISE AND SUNSET
+MARCH  2 2025.........SUNRISE   628 AM EST   SUNSET   549 PM EST
+MARCH  3 2025.........SUNRISE   626 AM EST   SUNSET   550 PM EST
+
+
+-  INDICATES NEGATIVE NUMBERS.
+R  INDICATES RECORD WAS SET OR TIED.
+MM INDICATES DATA IS MISSING.
+T  INDICATES TRACE AMOUNT.
+
+
+
+
+$$
+
+https://mesonet.agron.iastate.edu/api/1/nwstext/202503030617-KOKX-CDUS41-CLINYC
+904
+CDUS41 KOKX 030617
+CLINYC
+
+CLIMATE REPORT
+NATIONAL WEATHER SERVICE NEW YORK, NY
+117 AM EST MON MAR 03 2025
+
+...................................
+
+...THE CENTRAL PARK NY CLIMATE SUMMARY FOR MARCH 2 2025...
+
+CLIMATE NORMAL PERIOD 1991 TO 2020
+CLIMATE RECORD PERIOD 1869 TO 2025
+
+
+WEATHER ITEM   OBSERVED TIME   RECORD YEAR NORMAL DEPARTURE LAST
+                VALUE   (LST)  VALUE       VALUE  FROM      YEAR
+                                                  NORMAL
+...................................................................
+TEMPERATURE (F)
+ YESTERDAY
+  MAXIMUM         34    500 PM  72    1972  46    -12       55
+  MINIMUM         19    700 AM   9    1891  32    -13       42
+  AVERAGE         27                        39    -12       49
+
+PRECIPITATION (IN)
+  YESTERDAY        0.00          2.41 2007   0.13  -0.13     1.27
+  MONTH TO DATE    0.00                      0.26  -0.26     1.27
+  SINCE MAR 1      0.00                      0.26  -0.26     1.27
+  SINCE JAN 1      3.20                      7.09  -3.89     8.60
+
+SNOWFALL (IN)
+  YESTERDAY        0.0          10.0  1896   0.2   -0.2      0.0
+  MONTH TO DATE    0.0                       0.5   -0.5      0.0
+  SINCE MAR 1      0.0                       0.5   -0.5      0.0
+  SINCE JUL 1     12.9                      24.9  -12.0      7.5
+  SNOW DEPTH      MM
+
+DEGREE DAYS
+ HEATING
+  YESTERDAY       38                        26     12       16
+  MONTH TO DATE   57                        52      5       42
+  SINCE MAR 1     57                        52      5       42
+  SINCE JUL 1   3317                      3426   -109     3003
+
+ COOLING
+  YESTERDAY        0                         0      0        0
+  MONTH TO DATE    0                         0      0        0
+  SINCE MAR 1      0                         0      0        0
+  SINCE JAN 1      0                         0      0        0
+...................................................................
+
+
+WIND (MPH)
+  HIGHEST WIND SPEED    14   HIGHEST WIND DIRECTION    NW (310)
+  HIGHEST GUST SPEED    33   HIGHEST GUST DIRECTION    NW (320)
+  AVERAGE WIND SPEED     8.4
+
+
+SKY COVER
+  AVERAGE SKY COVER 0.1
+
+
+WEATHER CONDITIONS
+THE FOLLOWING WEATHER WAS RECORDED YESTERDAY.
+  NO SIGNIFICANT WEATHER WAS OBSERVED.
+
+
+RELATIVE HUMIDITY (PERCENT)
+ HIGHEST    MM
+ LOWEST     MM
+ AVERAGE    MM
+
+..........................................................
+
+
+THE CENTRAL PARK NY CLIMATE NORMALS FOR TODAY
+                         NORMAL    RECORD    YEAR
+ MAXIMUM TEMPERATURE (F)   46        68      2024
+ MINIMUM TEMPERATURE (F)   33        11      1950
+                                             1962
+                                             2003
+
+
+SUNRISE AND SUNSET
+MARCH  3 2025.........SUNRISE   626 AM EST   SUNSET   550 PM EST
+MARCH  4 2025.........SUNRISE   625 AM EST   SUNSET   551 PM EST
+
+
+-  INDICATES NEGATIVE NUMBERS.
+R  INDICATES RECORD WAS SET OR TIED.
+MM INDICATES DATA IS MISSING.
+T  INDICATES TRACE AMOUNT.
+
+
+
+
+$$
+
+https://mesonet.agron.iastate.edu/api/1/nwstext/202503032142-KOKX-CDUS41-CLINYC
+432
+CDUS41 KOKX 032142
+CLINYC
+
+CLIMATE REPORT
+NATIONAL WEATHER SERVICE NEW YORK, NY
+442 PM EST MON MAR 03 2025
+
+...................................
+
+...THE CENTRAL PARK NY CLIMATE SUMMARY FOR MARCH 3 2025...
+VALID TODAY AS OF 0400 PM LOCAL TIME.
+
+CLIMATE NORMAL PERIOD 1991 TO 2020
+CLIMATE RECORD PERIOD 1869 TO 2025
+
+
+WEATHER ITEM   OBSERVED TIME   RECORD YEAR NORMAL DEPARTURE LAST
+                VALUE   (LST)  VALUE       VALUE  FROM      YEAR
+                                                  NORMAL
+...................................................................
+TEMPERATURE (F)
+ TODAY
+  MAXIMUM         39    359 PM  68    2024  46     -7       68
+  MINIMUM         23    703 AM  11    1950  33    -10       48
+                                      1962
+                                      2003
+  AVERAGE         31                        39     -8       58
+
+PRECIPITATION (IN)
+  TODAY            0.00          2.25 1906   0.14  -0.14     0.00
+  MONTH TO DATE    0.00                      0.40  -0.40     1.27
+  SINCE MAR 1      0.00                      0.40  -0.40     1.27
+  SINCE JAN 1      3.20                      7.23  -4.03     8.60
+
+SNOWFALL (IN)
+  TODAY            0.0          12.5  1960   0.3   -0.3      0.0
+  MONTH TO DATE    0.0                       0.8   -0.8      0.0
+  SINCE MAR 1      0.0                       0.8   -0.8      0.0
+  SINCE JUL 1     12.9                      25.2  -12.3      7.5
+  SNOW DEPTH       0
+
+DEGREE DAYS
+ HEATING
+  TODAY           34                        26      8        7
+  MONTH TO DATE   91                        78     13       49
+  SINCE MAR 1     91                        78     13       49
+  SINCE JUL 1   3351                      3452   -101     3010
+
+ COOLING
+  TODAY            0                         0      0        0
+  MONTH TO DATE    0                         0      0        0
+  SINCE MAR 1      0                         0      0        0
+  SINCE JAN 1      0                         0      0        0
+...................................................................
+
+
+WIND (MPH)
+  HIGHEST WIND SPEED    12   HIGHEST WIND DIRECTION     W (270)
+  HIGHEST GUST SPEED    19   HIGHEST GUST DIRECTION    NW (310)
+  AVERAGE WIND SPEED     5.6
+
+
+SKY COVER
+  AVERAGE SKY COVER 0.0
+
+
+WEATHER CONDITIONS
+THE FOLLOWING WEATHER WAS RECORDED TODAY.
+  NO SIGNIFICANT WEATHER WAS OBSERVED.
+
+
+RELATIVE HUMIDITY (PERCENT)
+ HIGHEST    23           300 PM
+ LOWEST     23           400 PM
+ AVERAGE    23
+
+..........................................................
+
+
+THE CENTRAL PARK NY CLIMATE NORMALS FOR TOMORROW
+                         NORMAL    RECORD    YEAR
+ MAXIMUM TEMPERATURE (F)   46        70      1974
+ MINIMUM TEMPERATURE (F)   33         6      1872
+
+
+SUNRISE AND SUNSET
+MARCH  3 2025.........SUNRISE   626 AM EST   SUNSET   550 PM EST
+MARCH  4 2025.........SUNRISE   625 AM EST   SUNSET   551 PM EST
+
+
+-  INDICATES NEGATIVE NUMBERS.
+R  INDICATES RECORD WAS SET OR TIED.
+MM INDICATES DATA IS MISSING.
+T  INDICATES TRACE AMOUNT.
+
+
+
+
+$$
+
+https://mesonet.agron.iastate.edu/api/1/nwstext/202503040618-KOKX-CDUS41-CLINYC
+204
+CDUS41 KOKX 040618
+CLINYC
+
+CLIMATE REPORT
+NATIONAL WEATHER SERVICE NEW YORK, NY
+118 AM EST TUE MAR 04 2025
+
+...................................
+
+...THE CENTRAL PARK NY CLIMATE SUMMARY FOR MARCH 3 2025...
+
+CLIMATE NORMAL PERIOD 1991 TO 2020
+CLIMATE RECORD PERIOD 1869 TO 2025
+
+
+WEATHER ITEM   OBSERVED TIME   RECORD YEAR NORMAL DEPARTURE LAST
+                VALUE   (LST)  VALUE       VALUE  FROM      YEAR
+                                                  NORMAL
+...................................................................
+TEMPERATURE (F)
+ YESTERDAY
+  MAXIMUM         39    424 PM  68    2024  46     -7       68
+  MINIMUM         23    703 AM  11    1950  33    -10       48
+                                      1962
+                                      2003
+  AVERAGE         31                        39     -8       58
+
+PRECIPITATION (IN)
+  YESTERDAY        0.00          2.25 1906   0.14  -0.14     0.00
+  MONTH TO DATE    0.00                      0.40  -0.40     1.27
+  SINCE MAR 1      0.00                      0.40  -0.40     1.27
+  SINCE JAN 1      3.20                      7.23  -4.03     8.60
+
+SNOWFALL (IN)
+  YESTERDAY        0.0          12.5  1960   0.3   -0.3      0.0
+  MONTH TO DATE    0.0                       0.8   -0.8      0.0
+  SINCE MAR 1      0.0                       0.8   -0.8      0.0
+  SINCE JUL 1     12.9                      25.2  -12.3      7.5
+  SNOW DEPTH       0
+
+DEGREE DAYS
+ HEATING
+  YESTERDAY       34                        26      8        7
+  MONTH TO DATE   91                        78     13       49
+  SINCE MAR 1     91                        78     13       49
+  SINCE JUL 1   3351                      3452   -101     3010
+
+ COOLING
+  YESTERDAY        0                         0      0        0
+  MONTH TO DATE    0                         0      0        0
+  SINCE MAR 1      0                         0      0        0
+  SINCE JAN 1      0                         0      0        0
+...................................................................
+
+
+WIND (MPH)
+  HIGHEST WIND SPEED    14   HIGHEST WIND DIRECTION    SW (220)
+  HIGHEST GUST SPEED    21   HIGHEST GUST DIRECTION    SW (220)
+  AVERAGE WIND SPEED     4.5
+
+
+SKY COVER
+  AVERAGE SKY COVER 0.0
+
+
+WEATHER CONDITIONS
+THE FOLLOWING WEATHER WAS RECORDED YESTERDAY.
+  NO SIGNIFICANT WEATHER WAS OBSERVED.
+
+
+RELATIVE HUMIDITY (PERCENT)
+ HIGHEST    47           800 PM
+ LOWEST     23           400 PM
+ AVERAGE    35
+
+..........................................................
+
+
+THE CENTRAL PARK NY CLIMATE NORMALS FOR TODAY
+                         NORMAL    RECORD    YEAR
+ MAXIMUM TEMPERATURE (F)   46        70      1974
+ MINIMUM TEMPERATURE (F)   33         6      1872
+
+
+SUNRISE AND SUNSET
+MARCH  4 2025.........SUNRISE   625 AM EST   SUNSET   551 PM EST
+MARCH  5 2025.........SUNRISE   623 AM EST   SUNSET   552 PM EST
+
+
+-  INDICATES NEGATIVE NUMBERS.
+R  INDICATES RECORD WAS SET OR TIED.
+MM INDICATES DATA IS MISSING.
+T  INDICATES TRACE AMOUNT.
+
+
+
+
+$$
