@@ -8,7 +8,26 @@
 - Observations: `/stations/{id}/observations` and `/stations/{id}/observations/latest`.
 - Source: https://www.weather.gov/documentation/services-web-api
 
-## What Kalshi daily temperature markets settle on (checked 2026-12-15)
+## CORRECTION (2026-12-15, later): Kalshi settles on The Weather Company
+Since Aug 14, 2026, Kalshi daily high/low temperature markets settle on The
+Weather Company (TWC) data, not the NWS Daily Climate Report, under a Kalshi–TWC
+data partnership. The station is still named by its NWS climate code (e.g.
+`New York City (CLINYC)`, `Chicago (CLIMDW)`); only the reporting authority
+changed. Live rules text captured in `tests/fixtures/kalshi_rules.json` reads
+"...according to The Weather Company". Polymarket US daily temperature markets
+still settle on the NWS CLI. Precipitation/snow on Kalshi still use NWS.
+
+Impact on the project:
+- The settlement number now comes from a proprietary feed the public cannot
+  query directly. That makes an independent audit more valuable, not less.
+- New core check: compare each settled Kalshi market's final value (from the
+  public API, field to verify: `expiration_value`) with the NWS CLI high for the
+  same station and day. Disagreements = "settlement source divergence".
+- Cross-venue check: same city/day on Polymarket US (NWS CLI) vs Kalshi (TWC).
+- Sources: https://nextpredict.io/prediction-markets/weather/kalshi-weather-markets/ ,
+  https://arxiv.org/html/2609.23969v1
+
+## (Superseded) What Kalshi daily temperature markets settled on before Aug 14, 2026
 - Settlement source is the NWS Daily Climate Report (CLI) for the station named
   in each market's rules; hourly-temperature markets use The Weather Company
   instead (out of scope).
