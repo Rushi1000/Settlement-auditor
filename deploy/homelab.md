@@ -22,3 +22,13 @@ chrony (containers share the host clock).
   When moved: add `host auditor auditor 10.0.50.0/24 scram-sha-256` to pg_hba.
 - DHCP reservations for both containers.
 - Nightly `pg_dump` + Parquet export to tank/backups.
+
+## Running the collectors 24/7 (systemd)
+On the Dell-EMC host, write the DB URL into the collectors container without
+typing the password, then install:
+```
+pct exec 200 -- mkdir -p /etc/settlement-auditor
+pct exec 200 -- sh -c "echo AUDITOR_DB_URL=postgresql://auditor:$(pct exec 201 -- cat /root/auditor-db-password)@10.0.20.104/auditor > /etc/settlement-auditor/env"
+pct exec 200 -- sh -c "cd /opt/settlement-auditor && git pull && .venv/bin/pip -q install . && sh deploy/systemd/install.sh"
+```
+Logs: `pct exec 200 -- journalctl -u sa-nws_observer -u sa-kalshi_poller -f`
