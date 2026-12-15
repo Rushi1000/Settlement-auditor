@@ -1,0 +1,376 @@
+name: Verify public settlement history
+on:
+  push:
+    branches: [weather-settlement-history]
+    paths: [.github/workflows/check-weather-history.yml]
+permissions: {}
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Check public weather history
+        run: |
+          mkdir -p collectors/kalshi_poller engine/rulebook_parser
+          cat > collectors/common.py <<'PY'
+          """Synchronous polling with one shared request budget per service."""
+          
+          import logging
+          import os
+          import random
+          import re
+          import time
+          from datetime import UTC, datetime
+          from decimal import Decimal
+          from email.utils import parsedate_to_datetime
+          
+          USER_AGENT = "SettlementAuditor/0.1 (https://github.com/Rushi1000/settlement-auditor)"
+          
+          
+          def error_message(exc):
+              """Keep public API diagnostics, suppress database connection details."""
+              name = type(exc).__name__
+              if any(cls.__module__.split(".")[0] == "psycopg" for cls in type(exc).__mro__):
+                  state = getattr(exc, "sqlstate", None)
+                  return f"{name} (SQLSTATE {state})" if state else name
+              message = str(exc)
+              dsn = os.environ.get("AUDITOR_DB_URL")
+              if dsn:
+                  message = message.replace(dsn, "[redacted]")
+              if re.search(r"postgres(?:ql)?://|(?:password|passfile|dsn)\s*=", message, re.I):
+                  return f"{name}: [redacted connection details]"
+              return f"{name}: {message}"
+          
+          
+          def utc(value):
+              stamp = datetime.fromisoformat(value)
+              if stamp.tzinfo is None:
+                  raise ValueError("missing time zone")
+              return stamp.astimezone(UTC)
+          
+          
+          def number(value):
+              if value is None:
+                  return None
+              result = Decimal(str(value))
+              if not result.is_finite():
+                  raise ValueError("non-finite number")
+              return result
+          
+          
+          def retry_after(value):
+              if not value:
+                  return 0
+              try:
+                  if value.isdecimal():
+                      return int(value)
+                  return (parsedate_to_datetime(value) - datetime.now(UTC)).total_seconds()
+              except (ValueError, TypeError, OverflowError):
+                  return 0
+          
+          
+          class PublicAPI:
+              def __init__(self, client, spacing, transport_error=TimeoutError):
+                  self.client = client
+                  self.spacing = spacing
+                  self.transport_error = transport_error
+                  self.next_start = 0.0
+                  self.failures = 0
+          
+              def get(self, path, **params):
+                  for _ in range(3):
+                      time.sleep(max(0, self.next_start - time.monotonic()))
+                      self.next_start = time.monotonic() + self.spacing
+                      retry = 0
+                      try:
+                          response = self.client.get(path, params=params)
+                          received = datetime.now(UTC)
+                          limits = {k: v for k, v in response.headers.items()
+                                    if "ratelimit" in k.lower().replace("-", "")
+                                    or k.lower() == "retry-after"}
+                          if limits:
+                              logging.info("%s rate headers %s", path, limits)
+                          code = response.status_code
+                          if code == 200:
+                              data = response.json()
+                              self.failures = 0
+                              return data, received
+                          if code != 429 and code < 500:
+                              raise ValueError(f"unexpected HTTP {code}")
+                          reason = f"HTTP {code}"
+                          retry = retry_after(response.headers.get("retry-after"))
+                      except self.transport_error as exc:
+                          reason = error_message(exc)
+          
+                      # Carry the cooldown across pages, stations and exhausted retries.
+                      delay = self.spacing * 2 ** min(self.failures, 5)
+                      self.failures += 1
+                      wait = max(retry, delay + random.uniform(0, delay / 2))
+                      self.next_start = time.monotonic() + wait
+                      logging.warning("%s %s, waiting %.2fs", path, reason, wait)
+                  raise RuntimeError("retry budget exhausted")
+          
+          
+          def poll(api, db, targets, interval, collect):
+              while True:
+                  start = time.monotonic()
+                  for target in targets:
+                      try:
+                          collect(api, db, target)
+                      except Exception as exc:
+                          # Isolate a bad response and keep connection details out of logs.
+                          logging.warning("Skipping %s (%s)", target, error_message(exc))
+                          if db.closed:
+                              raise SystemExit("Database disconnected")
+                  time.sleep(max(0, start + interval - time.monotonic()))
+          
+          
+          def run(url, spacing, targets, interval, collect):
+              logging.basicConfig(level=logging.INFO)
+              dsn = os.environ.get("AUDITOR_DB_URL")
+              if not dsn:
+                  raise SystemExit("Set AUDITOR_DB_URL before starting the collector")
+          
+              import httpx
+              import psycopg
+          
+              try:
+                  with psycopg.connect(dsn, autocommit=True) as db, httpx.Client(
+                      base_url=url, headers={"User-Agent": USER_AGENT}, timeout=10
+                  ) as client:
+                      poll(PublicAPI(client, spacing, httpx.RequestError),
+                           db, targets, interval, collect)
+              except KeyboardInterrupt:
+                  logging.info("Collector stopped")
+              except psycopg.Error as exc:
+                  raise SystemExit(f"Database connection failed ({error_message(exc)})") from None
+          PY
+          cat > collectors/kalshi_poller/__main__.py <<'PY'
+          """https://docs.kalshi.com/api-reference/market/get-markets"""
+          
+          import logging
+          from decimal import InvalidOperation
+          
+          from collectors.common import error_message, number, run, utc
+          from engine.rulebook_parser import settlement_station
+          
+          BASE = "https://external-api.kalshi.com/trade-api/v2"
+          SERIES = ("KXHIGHNY", "KXHIGHCHI")
+          _reported_tickers: set[str] = set()
+          FIELDS = ("yes_bid_dollars", "yes_ask_dollars", "last_price_dollars")
+          
+          
+          def parse(market):
+              ticker = market["ticker"]
+              if not isinstance(ticker, str) or not ticker.strip():
+                  raise ValueError("missing ticker")
+              quotes = tuple(number(market.get(field)) for field in FIELDS)
+              if any(q is not None and not 0 <= q <= 1 for q in quotes):
+                  raise ValueError("invalid dollar quote")
+              return ticker, utc(market["close_time"]), quotes
+          
+          
+          def collect(api, db, series):
+              params = {"series_ticker": series, "status": "open", "limit": 1000}
+              cursors = set()
+              seen = set()
+              while True:
+                  page, received = api.get("/markets", **params)
+                  rows = []
+                  for market in page["markets"]:
+                      try:
+                          ticker, close, quotes = parse(market)
+                      except (KeyError, TypeError, ValueError, InvalidOperation, OverflowError) as exc:
+                          logging.warning("Skipping invalid market in %s (%s)", series, error_message(exc))
+                          continue
+                      if ticker not in seen:
+                          seen.add(ticker)
+                          try:
+                              station = settlement_station(market)
+                          except ValueError as exc:
+                              if ticker not in _reported_tickers:
+                                  logging.error("Unverified station for %s (%s)", ticker, error_message(exc))
+                                  _reported_tickers.add(ticker)
+                              station = None
+                          rows.append((ticker, close, station, quotes))
+          
+                  # Never hold a transaction open while waiting for another page.
+                  if rows:
+                      with db.transaction(), db.cursor() as cursor:
+                          cursor.executemany(
+                              """INSERT INTO markets (ticker, venue, close_time, station_id)
+                                 VALUES (%s, 'kalshi', %s, %s)
+                                 ON CONFLICT (ticker) DO UPDATE
+                                 SET close_time = EXCLUDED.close_time,
+                                     station_id = COALESCE(EXCLUDED.station_id, markets.station_id)
+                                 WHERE markets.close_time IS DISTINCT FROM EXCLUDED.close_time
+                                    OR (EXCLUDED.station_id IS NOT NULL
+                                        AND markets.station_id IS DISTINCT FROM EXCLUDED.station_id)""",
+                              [(ticker, close, station) for ticker, close, station, _ in rows],
+                          )
+                          cursor.executemany(
+                              """INSERT INTO prices (ts, ticker, yes_bid, yes_ask, last_price)
+                                 VALUES (%s, %s, %s, %s, %s)""",
+                              [(received, ticker, *quotes) for ticker, _, _, quotes in rows],
+                          )
+                  token = page.get("cursor")
+                  if not token:
+                      return
+                  if not isinstance(token, str) or token in cursors:
+                      raise ValueError("invalid pagination cursor")
+                  cursors.add(token)
+                  params["cursor"] = token
+          
+          
+          if __name__ == "__main__":
+              run(BASE, 2, SERIES, 5, collect)
+          PY
+          cat > engine/rulebook_parser/__init__.py <<'PY'
+          """Extract explicit station identifiers from Kalshi temperature rules."""
+          
+          import re
+          
+          # Candidate stations from docs/findings.md are checks, never defaults.
+          EXPECTED = {
+              "KXHIGHNY": "KNYC",
+              "KXHIGHCHI": "KMDW",
+              "KXHIGHHOU": "KHOU",
+              "KXHIGHMIA": "KMIA",
+              "KXHIGHLAX": "KLAX",
+          }
+          IDENTIFIER = re.compile(r"\b(?:CLI([A-Z]{3})|(K[A-Z]{3}))\b")
+          
+          
+          def settlement_station(market):
+              series = market["ticker"].partition("-")[0]
+              expected = EXPECTED.get(series)
+              if not expected:
+                  raise ValueError(f"unverified series {series}")
+          
+              stations = set()
+              for field in ("rules_primary", "rules_secondary"):
+                  text = market.get(field)
+                  if text is None:
+                      continue
+                  if not isinstance(text, str):
+                      raise ValueError(f"invalid {field}")
+                  for climate, icao in IDENTIFIER.findall(text):
+                      # Only accept the CLI suffix convention for the checked US stations.
+                      stations.add(icao or "K" + climate)
+          
+              if not stations:
+                  raise ValueError("no station identifier in market rules")
+              if len(stations) > 1:
+                  raise ValueError(f"conflicting station identifiers: {sorted(stations)}")
+              station = stations.pop()
+              if station != expected:
+                  raise ValueError(f"rules specify {station}, expected {expected}")
+              return station
+          PY
+          cat > collectors/kalshi_poller/settlements.py <<'PY'
+          """Export daily highs from public Kalshi markets and historical/markets."""
+          
+          import csv
+          import logging
+          import sys
+          from collections import defaultdict
+          from datetime import UTC, date, datetime, timedelta
+          from decimal import InvalidOperation
+          
+          from collectors.common import PublicAPI, USER_AGENT, number
+          from collectors.kalshi_poller.__main__ import BASE, SERIES
+          
+          START = date(2026, 8, 14)
+          MONTHS = "JAN FEB MAR APR MAY JUN JUL AUG SEP OCT NOV DEC".split()
+          
+          
+          def settled(api, series):
+              # Only the recent endpoint supports a status filter.
+              for path in ("/markets", "/historical/markets"):
+                  params = {"series_ticker": series, "limit": 1000}
+                  if path == "/markets":
+                      params["status"] = "settled"
+                  cursors = set()
+                  while True:
+                      page, _ = api.get(path, **params)
+                      for market in page["markets"]:
+                          if market["status"] == "finalized":
+                              yield market
+                      cursor = page.get("cursor")
+                      if not cursor:
+                          break
+                      if cursor in cursors:
+                          raise ValueError(f"repeated cursor for {series} on {path}")
+                      cursors.add(cursor)
+                      params["cursor"] = cursor
+          
+          
+          def daily(api, through):
+              groups = defaultdict(dict)
+              for series in SERIES:
+                  for market in settled(api, series):
+                      prefix, code = market["event_ticker"].split("-")
+                      ticker = market["ticker"]
+                      if prefix != series or not ticker.startswith(f"{prefix}-{code}-"):
+                          raise ValueError(f"unexpected market {ticker}")
+                      day = date(2000 + int(code[:2]), MONTHS.index(code[2:5]) + 1, int(code[5:]))
+                      if START <= day <= through:
+                          group = groups[day, series]
+                          record = (market.get("expiration_value"), market["result"])
+                          if group.setdefault(ticker, record) != record:
+                              raise ValueError(f"conflicting copies of {ticker}")
+          
+              for offset in range((through - START).days + 1):
+                  day = START + timedelta(days=offset)
+                  for series in SERIES:
+                      group = groups[day, series]
+                      winners = [t for t, (_, result) in group.items() if result == "yes"]
+                      values = set()
+                      issues = set()
+                      for raw, _ in group.values():
+                          try:
+                              if raw in (None, ""):
+                                  issues.add("missing_value")
+                              else:
+                                  values.add(number(raw))
+                          except (ValueError, InvalidOperation):
+                              issues.add("invalid_value")
+                      if not group:
+                          issues.add("no_settled_markets")
+                      elif len(winners) != 1:
+                          issues.add("winner_count")
+                      if len(values) > 1:
+                          issues.add("conflict")
+                      high = next(iter(values)) if len(values) == 1 else ""
+                      yield day, series, high, len(group), "|".join(sorted(winners)), "|".join(sorted(issues)) or "ok"
+          
+          
+          def main():
+              import httpx
+          
+              logging.basicConfig(level=logging.INFO)
+              with httpx.Client(base_url=BASE, headers={"User-Agent": USER_AGENT}, timeout=30) as client:
+                  api = PublicAPI(client, 2, httpx.RequestError)
+                  rows = list(daily(api, datetime.now(UTC).date() - timedelta(days=1)))
+              out = csv.writer(sys.stdout, lineterminator="\n")
+              out.writerow(("event_date", "series", "high_f", "markets", "winning_ticker", "status"))
+              out.writerows(rows)
+          
+          
+          if __name__ == "__main__":
+              main()
+          PY
+          python -m pip install -q httpx==0.28.1
+          python - <<'PY'
+          import json
+          from collectors.kalshi_poller import settlements as s
+          get = s.PublicAPI.get
+          def trace(self,path,**params):
+              page,received=get(self,path,**params)
+              print('PAGE',path,params['series_ticker'],len(page['markets']),bool(page.get('cursor')),received)
+              for m in page["markets"][:1]:
+                  print("SAMPLE",json.dumps({k:m.get(k) for k in ("ticker","event_ticker","status","result","expiration_value","settlement_value_dollars","settlement_ts")}))
+              return page,received
+          s.PublicAPI.get=trace
+          s.main()
+          PY
