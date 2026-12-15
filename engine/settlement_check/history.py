@@ -3,6 +3,7 @@
 import csv
 import json
 import sys
+import re
 from collections import defaultdict
 from datetime import date, timedelta
 from decimal import InvalidOperation
@@ -32,10 +33,21 @@ def group(markets, series):
     groups = defaultdict(dict)
     for market in markets:
         ticker = market["ticker"]
-        prefix, code, _ = ticker.split("-", 2)
+        prefix, _, suffix = ticker.partition("-")
         if prefix not in (series, series[2:]):
-            raise ValueError(f"unexpected ticker {ticker}")
-        day = date(2000 + int(code[:2]), MONTHS.index(code[2:5]) + 1, int(code[5:]))
+            print("UNPARSED", ticker, file=sys.stderr)
+            continue
+        match = re.match(r"(?:20)?([0-9]{2})-?([A-Z]{3}|[0-9]{2})-?([0-9]{2})-", suffix)
+        if not match:
+            print("UNPARSED", ticker, market.get("event_ticker"), file=sys.stderr)
+            continue
+        year, month, day_num = match.groups()
+        try:
+            month_num = int(month) if month.isdigit() else MONTHS.index(month) + 1
+            day = date(2000 + int(year), month_num, int(day_num))
+        except ValueError:
+            print("UNPARSED", ticker, market.get("event_ticker"), file=sys.stderr)
+            continue
         if START <= day <= history.END:
             # Recent and archived copies can differ in unrelated metadata.
             fields = ("result", "expiration_value", "strike_type", "floor_strike", "cap_strike")
