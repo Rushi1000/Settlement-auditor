@@ -12,4 +12,4 @@ dev = ["pytest==9.2.0"]
 testpaths = ["tests"]
 
 [tool.setuptools.packages.find]
-include = ["collectors*"]
+include = ["collectors*", "engine*"]

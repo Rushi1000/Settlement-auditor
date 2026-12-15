@@ -6,42 +6,48 @@
       "close_time": "2026-12-16T04:59:00Z",
       "yes_bid_dollars": "0.0000",
       "yes_ask_dollars": "0.0100",
-      "last_price_dollars": "0.0100"
+      "last_price_dollars": "0.0100",
+      "rules_primary": "New York City (CLINYC)"
     },
     {
       "ticker": "KXHIGHNY-26DEC15-T64",
       "close_time": "2026-12-16T04:59:00Z",
       "yes_bid_dollars": "0.0000",
       "yes_ask_dollars": "0.0100",
-      "last_price_dollars": "0.0100"
+      "last_price_dollars": "0.0100",
+      "rules_primary": "New York City (CLINYC)"
     },
     {
       "ticker": "KXHIGHNY-26DEC15-B70.5",
       "close_time": "2026-12-16T04:59:00Z",
       "yes_bid_dollars": "0.0000",
       "yes_ask_dollars": "0.0100",
-      "last_price_dollars": "0.0100"
+      "last_price_dollars": "0.0100",
+      "rules_primary": "New York City (CLINYC)"
     },
     {
       "ticker": "KXHIGHNY-26DEC15-B68.5",
       "close_time": "2026-12-16T04:59:00Z",
       "yes_bid_dollars": "0.0000",
       "yes_ask_dollars": "0.0100",
-      "last_price_dollars": "0.0100"
+      "last_price_dollars": "0.0100",
+      "rules_primary": "New York City (CLINYC)"
     },
     {
       "ticker": "KXHIGHNY-26DEC15-B66.5",
       "close_time": "2026-12-16T04:59:00Z",
       "yes_bid_dollars": "0.0800",
       "yes_ask_dollars": "0.0900",
-      "last_price_dollars": "0.0900"
+      "last_price_dollars": "0.0900",
+      "rules_primary": "New York City (CLINYC)"
     },
     {
       "ticker": "KXHIGHNY-26DEC15-B64.5",
       "close_time": "2026-12-16T04:59:00Z",
       "yes_bid_dollars": "0.8800",
       "yes_ask_dollars": "0.9000",
-      "last_price_dollars": "0.8800"
+      "last_price_dollars": "0.8800",
+      "rules_primary": "New York City (CLINYC)"
     }
   ]
 }
