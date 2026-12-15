@@ -3,12 +3,28 @@
 import logging
 import os
 import random
+import re
 import time
 from datetime import UTC, datetime
 from decimal import Decimal
 from email.utils import parsedate_to_datetime
 
 USER_AGENT = "SettlementAuditor/0.1 (https://github.com/Rushi1000/settlement-auditor)"
+
+
+def error_message(exc):
+    """Keep public API diagnostics, suppress database connection details."""
+    name = type(exc).__name__
+    if any(cls.__module__.split(".")[0] == "psycopg" for cls in type(exc).__mro__):
+        state = getattr(exc, "sqlstate", None)
+        return f"{name} (SQLSTATE {state})" if state else name
+    message = str(exc)
+    dsn = os.environ.get("AUDITOR_DB_URL")
+    if dsn:
+        message = message.replace(dsn, "[redacted]")
+    if re.search(r"postgres(?:ql)?://|(?:password|passfile|dsn)\s*=", message, re.I):
+        return f"{name}: [redacted connection details]"
+    return f"{name}: {message}"
 
 
 def utc(value):
@@ -69,7 +85,7 @@ class PublicAPI:
                 reason = f"HTTP {code}"
                 retry = retry_after(response.headers.get("retry-after"))
             except self.transport_error as exc:
-                reason = type(exc).__name__
+                reason = error_message(exc)
 
             # Carry the cooldown across pages, stations and exhausted retries.
             delay = self.spacing * 2 ** min(self.failures, 5)
@@ -88,7 +104,7 @@ def poll(api, db, targets, interval, collect):
                 collect(api, db, target)
             except Exception as exc:
                 # Isolate a bad response and keep connection details out of logs.
-                logging.warning("Skipping %s (%s)", target, type(exc).__name__)
+                logging.warning("Skipping %s (%s)", target, error_message(exc))
                 if db.closed:
                     raise SystemExit("Database disconnected")
         time.sleep(max(0, start + interval - time.monotonic()))
@@ -111,5 +127,5 @@ def run(url, spacing, targets, interval, collect):
                  db, targets, interval, collect)
     except KeyboardInterrupt:
         logging.info("Collector stopped")
-    except psycopg.Error:
-        raise SystemExit("Database connection failed") from None
+    except psycopg.Error as exc:
+        raise SystemExit(f"Database connection failed ({error_message(exc)})") from None
