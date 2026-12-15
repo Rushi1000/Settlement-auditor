@@ -37,6 +37,9 @@ def group(markets, series):
         if prefix not in (series, series[2:]):
             print("UNPARSED", ticker, file=sys.stderr)
             continue
+        # Chicago issued two separate events on February 28, 2024.
+        if prefix == "HIGHCHI" and suffix.startswith("2-24FEB28-"):
+            suffix = suffix[2:]
         match = re.match(r"(?:20)?([0-9]{2})-?([A-Z]{3}|[0-9]{2})-?([0-9]{2})-", suffix)
         if not match:
             print("UNPARSED", ticker, market.get("event_ticker"), file=sys.stderr)
@@ -53,6 +56,7 @@ def group(markets, series):
             fields = ("result", "expiration_value", "strike_type", "floor_strike", "cap_strike")
             record = {k: market.get(k) for k in fields}
             record["ticker"] = ticker
+            record["yes_sub_title"] = market.get("yes_sub_title")
             previous = groups[day].setdefault(ticker, record)
             if previous != record:
                 previous["conflict"] = True
@@ -96,10 +100,35 @@ def check(markets, weather):
         issues.append("no_noaa")
     diff = high - nws if high is not None and nws is not None else None
     winner = changed = None
-    if len(winners) == 1:
+    if len(winners) == 2 and len({w["ticker"].rsplit("-", 1)[0] for w in winners}) == 2:
+        winner = "|".join(sorted(w["ticker"] for w in winners))
+        issues.append("two_events")
+        if nws is not None:
+            matches = [contains(w, nws) for w in winners]
+            if None not in matches:
+                changed = not all(matches)
+    elif len(winners) == 1:
         win = winners[0]
         winner = win["ticker"]
         match = contains(win, nws) if nws is not None else None
+        # For discrepancies with no structured strikes, verify explicit
+        # inclusive labels on all legacy binary contracts, including No.
+        if match is None and diff:
+            decisions = []
+            for contract in markets:
+                label = contract.get("yes_sub_title") or ""
+                bound = re.fullmatch(r"(-?\d+)° or (higher|lower)", label)
+                if not bound or contract["result"] not in ("yes", "no"):
+                    break
+                limit = int(bound[1])
+                def agrees(value):
+                    yes = value >= limit if bound[2] == "higher" else value <= limit
+                    return yes == (contract["result"] == "yes")
+                decisions.append(agrees(nws))
+                if not agrees(high):
+                    issues.append("result_value_conflict")
+            else:
+                match = all(decisions)
         if match is not None:
             changed = not match
         elif nws is not None:
