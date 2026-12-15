@@ -105,3 +105,47 @@ Replay offline from the repository root with
 To refresh, run `python -m collectors.nws_climate.history > climate.json`
 then `python -m engine.settlement_check climate.json`. The live CF6 fallback
 requires December 2026 reports. Missing coverage stops the export.
+
+## Historical comparison · January 1, 2021 through December 14, 2026
+
+**One confirmed bracket change** among 2,858 checkable city-days. On
+February 22, 2025, Central Park's archived 39°F put the winner at 38–39°F
+(`KXHIGHNY-25FEB22-B38.5`). NOAA's 40°F puts it at 40–41°F
+(`KXHIGHNY-25FEB22-B40.5`). The largest difference, 5°F on June 2, 2025,
+left both values below 72°F. All differences predate the TWC switch.
+A later climate record may differ from the report available at settlement.
+This comparison cannot establish that an original settlement was wrong.
+
+[Daily results](data/settlement-vs-nws-2021-2026.csv) use the same stations,
+units and date convention as above. The first returned events were August 6,
+2021 in New York and August 19 in Chicago. Of 4,348 city-days, 455 had no
+returned markets and 132 more lacked numeric expiration values. Of 3,761
+comparable highs, 11 differed (0.29%). Blank bracket results are unverified,
+including older binary events without a unique Yes winner or strike metadata.
+
+| Date | City | Kalshi °F | NOAA °F | Difference °F | Winner changed |
+|---|---|---:|---:|---:|---|
+| 2021-10-01 | Chicago | 84 | 86 | -2 | No, archive conflict |
+| 2022-04-02 | Chicago | 47 | 45 | 2 | No, archive conflict |
+| 2023-01-04 | Chicago | 46 | 45 | 1 | No |
+| 2023-03-02 | Chicago | 39 | 38 | 1 | No |
+| 2025-02-21 | New York | 36 | 35 | 1 | No |
+| 2025-02-22 | New York | 39 | 40 | -1 | Yes |
+| 2025-02-24 | New York | 48 | 49 | -1 | No |
+| 2025-02-28 | New York | 50 | 51 | -1 | No |
+| 2025-03-02 | New York | 34 | 33 | 1 | No |
+| 2025-06-02 | New York | 66 | 71 | -5 | No |
+| 2026-01-04 | Chicago | 33 | 34 | -1 | No |
+
+On October 1, 2021, Chicago's over-84 contract settled Yes despite an
+archived value of 84. On April 2, 2022, over-45 settled No despite a value
+of 47. NOAA agrees with the outcomes in both cases. On February 28, 2024,
+Chicago had two events and both winners agree with 53°F.
+
+[Public archive run](https://github.com/Rushi1000/Settlement-auditor/actions/runs/49584636075) and
+[event checks](https://github.com/Rushi1000/Settlement-auditor/actions/runs/49585097662)
+cover the legacy HIGHNY/HIGHCHI series and current KX tickers. The second
+check supplied the extra Chicago event and historical threshold labels.
+Run `python -m engine.settlement_check.history > history.csv` to refresh.
+The historical export retains the prior NOAA capture for missing recent
+dates, including 16 preliminary CF6 highs in this run.
