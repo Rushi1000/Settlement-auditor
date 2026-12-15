@@ -1,0 +1,499 @@
+{
+  "uid": "settlement-live",
+  "title": "Settlement Auditor: live",
+  "tags": [
+    "settlement-auditor"
+  ],
+  "timezone": "browser",
+  "refresh": "30s",
+  "schemaVersion": 39,
+  "editable": false,
+  "graphTooltip": 1,
+  "time": {
+    "from": "now/d",
+    "to": "now"
+  },
+  "timepicker": {
+    "refresh_intervals": [
+      "10s",
+      "30s",
+      "1m",
+      "5m"
+    ]
+  },
+  "templating": {
+    "list": [
+      {
+        "name": "city",
+        "label": "City",
+        "type": "custom",
+        "query": "New York : KXHIGHNY,Chicago : KXHIGHCHI",
+        "current": {
+          "text": "New York",
+          "value": "KXHIGHNY"
+        },
+        "options": [
+          {
+            "text": "New York",
+            "value": "KXHIGHNY",
+            "selected": true
+          },
+          {
+            "text": "Chicago",
+            "value": "KXHIGHCHI",
+            "selected": false
+          }
+        ]
+      }
+    ]
+  },
+  "panels": [
+    {
+      "id": 1,
+      "type": "stat",
+      "title": "High so far today",
+      "description": "Highest NWS reading at the settlement station since local midnight.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "auditor"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 6,
+        "h": 4
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "auditor"
+          },
+          "rawQuery": true,
+          "editorMode": "code",
+          "format": "table",
+          "rawSql": "WITH c AS (\n  SELECT CASE '${city}' WHEN 'KXHIGHCHI' THEN 'KMDW' ELSE 'KNYC' END AS st,\n         CASE '${city}' WHEN 'KXHIGHCHI' THEN 'America/Chicago' ELSE 'America/New_York' END AS tz\n)\nSELECT max(o.temp_f) AS \"High so far\"\nFROM observations o, c\nWHERE o.station_id = c.st AND o.product = 'hourly'\n  AND o.ts >= (date_trunc('day', now() AT TIME ZONE c.tz) AT TIME ZONE c.tz)"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "fahrenheit",
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "text",
+                "value": null
+              }
+            ]
+          },
+          "decimals": 1
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "values": false,
+          "fields": ""
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "value",
+        "justifyMode": "center"
+      }
+    },
+    {
+      "id": 2,
+      "type": "stat",
+      "title": "Last market update",
+      "description": "Seconds since the Kalshi poller last stored a price.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "auditor"
+      },
+      "gridPos": {
+        "x": 6,
+        "y": 0,
+        "w": 6,
+        "h": 4
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "auditor"
+          },
+          "rawQuery": true,
+          "editorMode": "code",
+          "format": "table",
+          "rawSql": "SELECT extract(epoch FROM now() - max(ts)) AS \"Age\"\nFROM prices WHERE ts > now() - interval '1 day'"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s",
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": 120
+              },
+              {
+                "color": "red",
+                "value": 600
+              }
+            ]
+          },
+          "decimals": 0
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "values": false,
+          "fields": ""
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "value",
+        "justifyMode": "center"
+      }
+    },
+    {
+      "id": 3,
+      "type": "stat",
+      "title": "Age of latest NWS reading",
+      "description": "NWS's latest observations usually lag about an hour.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "auditor"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 0,
+        "w": 6,
+        "h": 4
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "auditor"
+          },
+          "rawQuery": true,
+          "editorMode": "code",
+          "format": "table",
+          "rawSql": "WITH c AS (\n  SELECT CASE '${city}' WHEN 'KXHIGHCHI' THEN 'KMDW' ELSE 'KNYC' END AS st,\n         CASE '${city}' WHEN 'KXHIGHCHI' THEN 'America/Chicago' ELSE 'America/New_York' END AS tz\n)\nSELECT extract(epoch FROM now() - max(o.ts)) AS \"Age\"\nFROM observations o, c\nWHERE o.station_id = c.st AND o.product = 'hourly' AND o.ts > now() - interval '1 day'"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s",
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": 5400
+              },
+              {
+                "color": "red",
+                "value": 10800
+              }
+            ]
+          },
+          "decimals": 0
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "values": false,
+          "fields": ""
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "value",
+        "justifyMode": "center"
+      }
+    },
+    {
+      "id": 4,
+      "type": "stat",
+      "title": "Price snapshots stored",
+      "description": "All markets, all days (approximate).",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "auditor"
+      },
+      "gridPos": {
+        "x": 18,
+        "y": 0,
+        "w": 6,
+        "h": 4
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "auditor"
+          },
+          "rawQuery": true,
+          "editorMode": "code",
+          "format": "table",
+          "rawSql": "SELECT approximate_row_count('prices') AS \"Snapshots\""
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "text",
+                "value": null
+              }
+            ]
+          },
+          "decimals": 0
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "values": false,
+          "fields": ""
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "value",
+        "justifyMode": "center"
+      }
+    },
+    {
+      "id": 5,
+      "type": "timeseries",
+      "title": "Market odds by bracket, today",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "auditor"
+      },
+      "description": "Midpoint of Kalshi's best yes bid and ask, as a percentage, one-minute averages.",
+      "gridPos": {
+        "x": 0,
+        "y": 4,
+        "w": 16,
+        "h": 13
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "auditor"
+          },
+          "rawQuery": true,
+          "editorMode": "code",
+          "format": "time_series",
+          "rawSql": "WITH c AS (\n  SELECT CASE '${city}' WHEN 'KXHIGHCHI' THEN 'America/Chicago' ELSE 'America/New_York' END AS tz\n), m AS (\n  SELECT ticker,\n         substr(split_part(ticker, '-', 3), 1, 1) AS kind,\n         substr(split_part(ticker, '-', 3), 2)::numeric AS k\n  FROM markets, c\n  WHERE ticker LIKE '${city}-' || upper(to_char(now() AT TIME ZONE c.tz, 'YYMONDD')) || '-%'\n), b AS (\n  SELECT ticker, k,\n         CASE WHEN kind = 'B' THEN (k - 0.5)::int || '–' || (k + 0.5)::int || '°F'\n              WHEN k < (SELECT min(k) FROM m WHERE kind = 'B') THEN 'below ' || k::int || '°F'\n              ELSE 'above ' || k::int || '°F' END AS bracket\n  FROM m\n)\nSELECT $__timeGroupAlias(p.ts, '1m'), b.bracket AS metric, avg((coalesce(p.yes_bid, 0) + coalesce(p.yes_ask, 1)) / 2 * 100) AS value\nFROM prices p JOIN b USING (ticker)\nWHERE $__timeFilter(p.ts)\nGROUP BY 1, 2\nORDER BY 1"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "min": 0,
+          "max": 100,
+          "decimals": 0,
+          "custom": {
+            "lineWidth": 2,
+            "fillOpacity": 0,
+            "showPoints": "never",
+            "spanNulls": true
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "right",
+          "calcs": [
+            "lastNotNull"
+          ],
+          "sortBy": "Last *",
+          "sortDesc": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      }
+    },
+    {
+      "id": 6,
+      "type": "bargauge",
+      "title": "Odds right now",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "auditor"
+      },
+      "gridPos": {
+        "x": 16,
+        "y": 4,
+        "w": 8,
+        "h": 13
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "auditor"
+          },
+          "rawQuery": true,
+          "editorMode": "code",
+          "format": "table",
+          "rawSql": "WITH c AS (\n  SELECT CASE '${city}' WHEN 'KXHIGHCHI' THEN 'America/Chicago' ELSE 'America/New_York' END AS tz\n), m AS (\n  SELECT ticker,\n         substr(split_part(ticker, '-', 3), 1, 1) AS kind,\n         substr(split_part(ticker, '-', 3), 2)::numeric AS k\n  FROM markets, c\n  WHERE ticker LIKE '${city}-' || upper(to_char(now() AT TIME ZONE c.tz, 'YYMONDD')) || '-%'\n), b AS (\n  SELECT ticker, k,\n         CASE WHEN kind = 'B' THEN (k - 0.5)::int || '–' || (k + 0.5)::int || '°F'\n              WHEN k < (SELECT min(k) FROM m WHERE kind = 'B') THEN 'below ' || k::int || '°F'\n              ELSE 'above ' || k::int || '°F' END AS bracket\n  FROM m\n)\nSELECT b.bracket AS \"Bracket\", round((coalesce(p.yes_bid, 0) + coalesce(p.yes_ask, 1)) / 2 * 100, 1) AS \"Chance\"\nFROM b JOIN LATERAL (\n  SELECT yes_bid, yes_ask FROM prices WHERE ticker = b.ticker ORDER BY ts DESC LIMIT 1\n) p ON true\nORDER BY b.k"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "min": 0,
+          "max": 100,
+          "decimals": 0,
+          "color": {
+            "mode": "continuous-BlYlRd"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "orientation": "horizontal",
+        "displayMode": "basic",
+        "showUnfilled": true,
+        "reduceOptions": {
+          "calcs": [],
+          "values": true,
+          "fields": "/^Chance$/"
+        }
+      }
+    },
+    {
+      "id": 7,
+      "type": "timeseries",
+      "title": "Temperature at the settlement station (NWS)",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "auditor"
+      },
+      "description": "Central Park (KNYC) or Midway (KMDW), the stations these markets settle on.",
+      "gridPos": {
+        "x": 0,
+        "y": 17,
+        "w": 24,
+        "h": 9
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "auditor"
+          },
+          "rawQuery": true,
+          "editorMode": "code",
+          "format": "table",
+          "rawSql": "WITH c AS (\n  SELECT CASE '${city}' WHEN 'KXHIGHCHI' THEN 'KMDW' ELSE 'KNYC' END AS st,\n         CASE '${city}' WHEN 'KXHIGHCHI' THEN 'America/Chicago' ELSE 'America/New_York' END AS tz\n)\nSELECT o.ts AS time,\n       o.temp_f AS \"Observed\",\n       max(o.temp_f) OVER (PARTITION BY (o.ts AT TIME ZONE c.tz)::date ORDER BY o.ts) AS \"High so far\"\nFROM observations o, c\nWHERE o.station_id = c.st AND o.product = 'hourly' AND $__timeFilter(o.ts)\nORDER BY 1"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "fahrenheit",
+          "decimals": 1,
+          "custom": {
+            "lineWidth": 2,
+            "showPoints": "always",
+            "pointSize": 5,
+            "spanNulls": true
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "High so far"
+            },
+            "properties": [
+              {
+                "id": "custom.lineStyle",
+                "value": {
+                  "fill": "dash",
+                  "dash": [
+                    10,
+                    10
+                  ]
+                }
+              },
+              {
+                "id": "custom.lineInterpolation",
+                "value": "stepAfter"
+              },
+              {
+                "id": "custom.showPoints",
+                "value": "never"
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      }
+    }
+  ]
+}

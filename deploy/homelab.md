@@ -4,6 +4,7 @@
 |---|---|---|---|---|---|
 | collectors | 200 | Dell-EMC | 20 (Server) | 10.0.20.103 (DHCP) | pollers, repo at /opt/settlement-auditor |
 | db | 201 | Dell-EMC | 20 (Server) | 10.0.20.104 (DHCP) | Postgres 16 + TimescaleDB, db `auditor` |
+| grafana | 202 | Dell-EMC | 20 (Server) | DHCP | Grafana, live dashboard on port 3000 |
 
 Both: Debian 12, unprivileged, nesting=1, onboot. Time comes from the host's
 chrony (containers share the host clock).
@@ -32,3 +33,19 @@ pct exec 200 -- sh -c "echo AUDITOR_DB_URL=postgresql://auditor:$(pct exec 201 -
 pct exec 200 -- sh -c "cd /opt/settlement-auditor && git pull && .venv/bin/pip -q install . && sh deploy/systemd/install.sh"
 ```
 Logs: `pct exec 200 -- journalctl -u sa-nws_observer -u sa-kalshi_poller -f`
+
+## Live dashboard (Grafana, container 202)
+Grafana reads the database through `grafana_ro`, a role that can only SELECT
+(`default_transaction_read_only`, 10 s statement timeout). Its password is
+generated in container 201 (`/root/grafana-ro-password`) and copied straight
+into container 202; the Grafana admin password is generated in 202
+(`/root/grafana-admin-password`). Neither is committed.
+
+On the Dell-EMC host, after `git pull` in container 200:
+```
+pct exec 200 -- cat /opt/settlement-auditor/deploy/grafana/host-setup.sh > /root/grafana-setup.sh
+sh /root/grafana-setup.sh
+```
+It creates CT 202 if missing, sets up the read-only role and `pg_hba` line,
+installs Grafana from apt.grafana.com and provisions `dashboards/live.json`.
+Safe to re-run. To update the dashboard later, re-run the same two commands.
