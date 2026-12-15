@@ -61,3 +61,25 @@ Database errors show the exception type and SQLSTATE when available.
 
 Both use public GET requests. Stop with Ctrl+C. Run `python -m pytest`
 offline without a database or environment settings.
+
+## Export daily settlements
+
+From the same environment, run
+`python -m collectors.kalshi_poller.settlements > settlements.csv`.
+This one-time public export needs no database. It pages through both
+[recent](https://docs.kalshi.com/api-reference/market/get-markets) and
+[archived](https://docs.kalshi.com/api-reference/historical/get-historical-markets)
+markets for KXHIGHNY and KXHIGHCHI, deduplicating by ticker.
+
+Each row covers one series and weather event date from August 14, 2026
+through yesterday UTC. The date comes from the event ticker, even if
+settlement happened the next day. `high_f` is Kalshi's numeric
+`expiration_value`, never the binary dollar payout or a bracket midpoint.
+A missing or conflicting set of temperatures leaves the high blank.
+Review any status other than `ok` for gaps, partial values or unexpected
+winner counts. This checks consistency within Kalshi, not agreement with
+independent station data.
+
+The [December 15 export](docs/data/settlements-2026-12-15.csv) covers 123 dates per
+series, August 14 through December 14, 2026. The [public verification run](https://github.com/Rushi1000/Settlement-auditor/actions/runs/49579770483)
+found six finalized markets and one winner on all 246 series-days.
