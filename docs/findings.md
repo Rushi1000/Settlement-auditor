@@ -108,9 +108,9 @@ requires December 2026 reports. Missing coverage stops the export.
 
 ## Historical comparison · January 1, 2021 through December 14, 2026
 
-**One confirmed bracket change** among 2,858 checkable city-days. On
-February 22, 2025, Central Park's archived 39°F put the winner at 38–39°F
-(`KXHIGHNY-25FEB22-B38.5`). NOAA's 40°F puts it at 40–41°F
+Using GHCN-Daily would change **one winner in 2,858 checkable city-days**. On
+February 22, 2025, Central Park’s published 39°F put the winner at 38–39°F
+(`KXHIGHNY-25FEB22-B38.5`). The later 40°F record puts it at 40–41°F
 (`KXHIGHNY-25FEB22-B40.5`). The largest difference, 5°F on June 2, 2025,
 left both values below 72°F. All differences predate the TWC switch.
 A later climate record may differ from the report available at settlement.
@@ -149,3 +149,108 @@ check supplied the extra Chicago event and historical threshold labels.
 Run `python -m engine.settlement_check.history > history.csv` to refresh.
 The historical export retains the prior NOAA capture for missing recent
 dates, including 16 preliminary CF6 highs in this run.
+
+## Central Park daily reports · February 20–March 3, 2025
+
+**All 12 settlements matched the full-day NWS reports available before
+settlement.** For February 22, the [daily report issued February 23 at
+06:18 UTC](https://mesonet.agron.iastate.edu/api/1/nwstext/202502230618-KOKX-CDUS41-CLINYC)
+gave 39°F. [Kalshi settled the 38–39°F contract](https://external-api.kalshi.com/trade-api/v2/historical/markets/KXHIGHNY-25FEB22-B38.5)
+at 17:41 UTC on February 23. The historical comparison uses a later
+GHCN-Daily snapshot showing 40°F.
+
+We matched the [archived CLINYC texts](data/nyc-2025/feb-20-mar-3.txt) by
+the Central Park **climate summary date**. For each day, we checked the
+latest `YESTERDAY` maximum issued before the winning market’s
+[`settlement_ts`](https://docs.kalshi.com/api-reference/historical/get-historical-market).
+Afternoon `TODAY` reports cover only part of the day. For February 21 the
+first full-day report at 06:29 UTC on February 22 showed `MM` (missing).
+The 10:33 UTC reissue gave 36°F before settlement at 17:00 UTC.
+The [comparison CSV](data/nyc-2025/settlements.csv) links each market and
+the daily report used.
+
+Five highs changed in subsequent NWS monthly climate tables (CF6NYC).
+The [March 1](https://mesonet.agron.iastate.edu/api/1/nwstext/202503011010-KOKX-CXUS51-CF6NYC)
+and [March 3](https://mesonet.agron.iastate.edu/api/1/nwstext/202503031010-KOKX-CXUS51-CF6NYC)
+tables at 10:10 UTC still showed the original values. The
+[March 4 release at 06:47 UTC](https://mesonet.agron.iastate.edu/api/1/nwstext/202503040647-KOKX-CXUS51-CF6NYC?nolimit=true)
+contains both February and March tables. All five revised highs agree
+with GHCN-Daily.
+
+| Climate date | CLINYC, Kalshi and earlier CF6 | March 4 CF6 and GHCN-Daily |
+|---|---:|---:|
+| February 21 | 36°F | 35°F |
+| February 22 | 39°F | 40°F |
+| February 24 | 48°F | 49°F |
+| February 28 | 50°F | 51°F |
+| March 2 | 34°F | 33°F |
+
+NWS marked both versions of the February table `#FINAL-02-25#`.
+The [saved bulletins](data/nyc-2025/supporting-bulletins.txt) document
+changes to CF6 after settlement. They do not establish whether GHCN-Daily
+itself changed or whether NWS reissued the daily reports with those highs.
+
+## June 2, 2025: missing report
+
+**The settled value matches the prior day's report.** [Kalshi’s June 2
+Central Park market](https://external-api.kalshi.com/trade-api/v2/historical/markets/KXHIGHNY-25JUN02-T72)
+recorded 66°F at 14:59:59 UTC on June 3. The most recent archived CLINYC
+at that time was issued June 2 at 06:17 UTC and explicitly covers **June 1**.
+We found no archived CLINYC for the June 2 climate day. The June 4 CF6NYC
+lists **71°F** for June 2. Both temperatures win the **below 72°F**
+contract. The records do not establish how Kalshi obtained 66°F.
+
+### NWS products issued June 1–4, 2025
+
+We searched the Iowa Environmental Mesonet (IEM) archive by product and
+UTC issue date across all offices. The [seven bulletins](data/nyc-2025/june-1-4.txt)
+include four CLINYC daily reports and three CF6NYC monthly tables.
+Kalshi’s rules specify the NWS daily report.
+The [inventory CSV](data/nyc-2025/june-1-4.csv) lists every date and
+high in each bulletin, including all 31 May rows.
+
+| Issued (UTC) | NWS product | Climate dates covered | Maximum °F |
+|---|---|---|---|
+| June 1 06:21 | [CLINYC](https://mesonet.agron.iastate.edu/api/1/nwstext/202506010621-KOKX-CDUS41-CLINYC) | May 31, full day | 67 |
+| June 1 09:10 | [CF6NYC](https://mesonet.agron.iastate.edu/api/1/nwstext/202506010910-KOKX-CXUS51-CF6NYC) | May 1–31 | May 31 was 67. Monthly peak 85 on May 3 |
+| June 1 20:42 | [CLINYC](https://mesonet.agron.iastate.edu/api/1/nwstext/202506012042-KOKX-CDUS41-CLINYC) | June 1, partial day | 66 |
+| June 2 06:17 | [CLINYC](https://mesonet.agron.iastate.edu/api/1/nwstext/202506020617-KOKX-CDUS41-CLINYC) | June 1, full day | 66 |
+| June 2 09:10 | [CF6NYC](https://mesonet.agron.iastate.edu/api/1/nwstext/202506020910-KOKX-CXUS51-CF6NYC) | June 1 only | 66 |
+| June 3 | No [CLINYC](https://mesonet.agron.iastate.edu/api/1/nws/afos/list.json?pil=CLINYC&date=2025-06-03) or [CF6NYC](https://mesonet.agron.iastate.edu/api/1/nws/afos/list.json?pil=CF6NYC&date=2025-06-03) found | — | — |
+| June 4 20:35 | [CLINYC](https://mesonet.agron.iastate.edu/api/1/nwstext/202506042035-KOKX-CDUS41-CLINYC) | June 4, partial day | 83 |
+| June 4 23:28 | [CF6NYC](https://mesonet.agron.iastate.edu/api/1/nwstext/202506042328-KOKX-CXUS51-CF6NYC) | June 1, 2 and 3 | 66, **71**, 79 respectively |
+
+We also checked CLINYC through June 9 for a delayed June 2 summary.
+An archive gap alone cannot prove that no report was issued. NWS Mount
+Holly [assumed backup duties](https://mesonet.agron.iastate.edu/api/1/nwstext/202506021239-KVUY-NOUS71-ADMERH)
+during a New York office system upgrade on June 2. New York
+[reported resuming normal operations](https://mesonet.agron.iastate.edu/api/1/nwstext/202506042143-KVUY-NOUS71-ADMERH)
+on June 4. The notices do not explain the missing daily report.
+
+### KNYC observations for June 2
+
+The [24 hourly METARs](data/nyc-2025/knyc-hourly-2025-06-02.csv) from
+[NOAA Global Hourly](https://noaa-global-hourly-pds.s3.amazonaws.com/2025/72505394728.csv)
+cover the Central Park climate day starting June 2 at 05:00 UTC and
+ending just before June 3 at 05:00 UTC. The highest hourly reading was
+21.1°C (70°F) at 19:51 and 20:51 UTC. The station recorded the daily
+high between hourly readings.
+
+| METAR time (UTC) | Period | Maximum group | Maximum °C | Rounded °F |
+|---|---|---|---:|---:|
+| June 2 05:51 | 6 hours, overlaps June 1 | `10178` | 17.8 | 64 |
+| June 2 11:51 | 6 hours | `10144` | 14.4 | 58 |
+| June 2 17:51 | 6 hours | `10211` | 21.1 | 70 |
+| June 2 23:51 | 6 hours | `10217` | **21.7** | **71** |
+| June 3 04:51 | 24 hours | `402170117` | **21.7** | **71** |
+
+[Five-minute KNYC observations](https://www.ncei.noaa.gov/data/automated-surface-observing-system-five-minute/access/2025/06/asos-5min-KNYC-202506.dat)
+also [recorded 21.7°C](data/nyc-2025/knyc-5min-peaks-2025-06-02.txt)
+at 19:35, 20:20 and 20:40 UTC. That converts to 71.06°F.
+
+The [NWS regional temperature table](https://mesonet.agron.iastate.edu/api/1/nwstext/202506031325-KOKX-ASUS61-RTPOKX)
+on June 3 listed 71°F for Central Park under yesterday’s highs. The
+archive time (13:25 UTC) and bulletin header (13:27 UTC) both precede
+settlement by more than 90 minutes.
+That preliminary table corroborates the observations but cannot fill the
+gap in the market’s specified daily report.
