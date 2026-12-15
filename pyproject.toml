@@ -1,0 +1,12 @@
+[project]
+name = "settlement-auditor"
+version = "0.1.0"
+requires-python = ">=3.11"
+# Pin exact versions; check each on https://osv.dev before adding.
+dependencies = []
+
+[project.optional-dependencies]
+dev = []
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

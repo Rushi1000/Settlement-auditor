@@ -1,0 +1,24 @@
+# Phase 1 checklist
+
+## Verify before building (days 1–2)
+- [ ] Historical station data covers Paris CDG, spring 2026 (replay hero clip)
+- [ ] api.weather.gov: User-Agent only? rate limits?
+- [ ] Kalshi unauthenticated rate limit (start slow, measure)
+- [ ] Does Kalshi expose earlier versions of a market's rules?
+- [ ] Polymarket API terms on age/location for read-only use
+- [ ] Pick 5 cities + exact settling station from each rulebook
+- [ ] Sanity-check the 2°F neighbour threshold on real data
+
+## Week 1 – infrastructure (homelab)
+- [x] Omada VLAN 50 "Collectors" 10.0.50.0/24 (tagged only)
+- [ ] Tag VLAN 50 on SG300 uplink + Dell EMC port
+- [ ] Unprivileged LXC for collectors on VLAN 50
+- [ ] Postgres + TimescaleDB LXC on Dell EMC, apply `db/migrations/001`
+- [ ] chrony time sync on all containers
+- [ ] Firewall: collectors VLAN → internet + DB port only
+- [ ] Nightly backup / Parquet export
+
+## Week 1 – code
+- [ ] Python project + test setup
+- [ ] Kalshi client (public endpoints, backoff)
+- [ ] NWS client (User-Agent, backoff)
