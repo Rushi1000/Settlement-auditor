@@ -12,11 +12,11 @@ END = date(2026, 12, 14)
 STATIONS = {"KXHIGHNY": "USW00094728", "KXHIGHCHI": "USW00014819"}
 
 
-def fetch(api):
+def fetch(api, start=START, end=END):
     for station in STATIONS.values():
         records, _ = api.get(
             URL, dataset="daily-summaries", stations=station, dataTypes="TMAX",
-            startDate=START.isoformat(), endDate=END.isoformat(),
+            startDate=start.isoformat(), endDate=end.isoformat(),
             units="standard", format="json", includeAttributes="true",
         )
         if not isinstance(records, list) or any(r["STATION"] != station for r in records):
@@ -29,11 +29,11 @@ def expected():
             for i in range((END - START).days + 1) for station in STATIONS.values()}
 
 
-def ncei_highs(records):
+def ncei_highs(records, start=START):
     highs = {}
     for row in records:
         day, station = date.fromisoformat(row["DATE"]), row["STATION"]
-        if station not in STATIONS.values() or not START <= day <= END:
+        if station not in STATIONS.values() or not start <= day <= END:
             raise ValueError(f"Unexpected record {day} {station}")
         if row.get("TMAX") in (None, "", "-9999"):
             continue
