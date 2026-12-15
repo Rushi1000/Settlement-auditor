@@ -11,10 +11,11 @@
 
 ## Week 1 – infrastructure (homelab)
 - [x] Omada VLAN 50 "Collectors" 10.0.50.0/24 (tagged only)
-- [ ] Tag VLAN 50 on SG300 uplink + Dell EMC port
-- [ ] Unprivileged LXC for collectors on VLAN 50
-- [ ] Postgres + TimescaleDB LXC on Dell EMC, apply `db/migrations/001`
-- [ ] chrony time sync on all containers
+- [ ] Tag VLAN 50 on SG300 uplink + Dell EMC port (retry on-site; see deploy/homelab.md)
+- [x] Unprivileged LXC for collectors (CT 200, on VLAN 20 for now)
+- [x] Postgres + TimescaleDB LXC on Dell EMC (CT 201), `db/migrations/001` applied
+- [x] Collector → DB login verified
+- [x] Time sync (containers use host chrony)
 - [ ] Firewall: collectors VLAN → internet + DB port only
 - [ ] Nightly backup / Parquet export
 
