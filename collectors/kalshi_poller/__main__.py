@@ -3,7 +3,8 @@
 import logging
 from decimal import InvalidOperation
 
-from collectors.common import number, run, utc
+from collectors.common import error_message, number, run, utc
+from engine.rulebook_parser import settlement_station
 
 BASE = "https://external-api.kalshi.com/trade-api/v2"
 SERIES = ("KXHIGHNY", "KXHIGHCHI")
@@ -30,28 +31,35 @@ def collect(api, db, series):
         for market in page["markets"]:
             try:
                 ticker, close, quotes = parse(market)
-            except (KeyError, TypeError, ValueError, InvalidOperation, OverflowError):
-                logging.warning("Skipping invalid market in %s", series)
+            except (KeyError, TypeError, ValueError, InvalidOperation, OverflowError) as exc:
+                logging.warning("Skipping invalid market in %s (%s)", series, error_message(exc))
                 continue
             if ticker not in seen:
                 seen.add(ticker)
-                rows.append((ticker, close, quotes))
+                try:
+                    station = settlement_station(market)
+                except ValueError as exc:
+                    logging.error("Unverified station for %s (%s)", ticker, error_message(exc))
+                    station = None
+                rows.append((ticker, close, station, quotes))
 
         # Never hold a transaction open while waiting for another page.
         if rows:
             with db.transaction(), db.cursor() as cursor:
                 cursor.executemany(
-                    """INSERT INTO markets (ticker, venue, close_time)
-                       VALUES (%s, 'kalshi', %s)
+                    """INSERT INTO markets (ticker, venue, close_time, station_id)
+                       VALUES (%s, 'kalshi', %s, %s)
                        ON CONFLICT (ticker) DO UPDATE
-                       SET close_time = EXCLUDED.close_time
-                       WHERE markets.close_time IS DISTINCT FROM EXCLUDED.close_time""",
-                    [(ticker, close) for ticker, close, _ in rows],
+                       SET close_time = EXCLUDED.close_time,
+                           station_id = EXCLUDED.station_id
+                       WHERE markets.close_time IS DISTINCT FROM EXCLUDED.close_time
+                          OR markets.station_id IS DISTINCT FROM EXCLUDED.station_id""",
+                    [(ticker, close, station) for ticker, close, station, _ in rows],
                 )
                 cursor.executemany(
                     """INSERT INTO prices (ts, ticker, yes_bid, yes_ask, last_price)
                        VALUES (%s, %s, %s, %s, %s)""",
-                    [(received, ticker, *quotes) for ticker, _, quotes in rows],
+                    [(received, ticker, *quotes) for ticker, _, _, quotes in rows],
                 )
         token = page.get("cursor")
         if not token:
