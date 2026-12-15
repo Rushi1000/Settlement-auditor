@@ -1,0 +1,21 @@
+name: Record public weather rules
+on:
+  push:
+    branches: [collector-fallback-and-rules]
+    paths: [.github/workflows/record-public-rules.yml]
+permissions: {}
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Read public market fields without credentials
+        shell: python
+        run: |
+          import json, time, urllib.request
+          for series in ("KXHIGHNY", "KXHIGHCHI"):
+              url = f"https://external-api.kalshi.com/trade-api/v2/markets?series_ticker={series}&status=open&limit=1"
+              with urllib.request.urlopen(url, timeout=15) as response:
+                  market = json.load(response)["markets"][0]
+              print("RULES_JSON", json.dumps({k: market[k] for k in ("ticker", "rules_primary", "rules_secondary")}))
+              time.sleep(2)
