@@ -33,13 +33,17 @@ written from scratch, no secrets.
 ## Run the collectors
 
 From the repo root in a Python 3.11 virtual environment, run
-`python -m pip install '.[dev]'`. Apply `db/migrations/001_initial_schema.sql`
-once to a TimescaleDB database and set `AUDITOR_DB_URL` in the environment
-of each process. Start one instance of each in separate terminals.
+`python -m pip install '.[dev]'`. Apply migrations 001 and 002 in
+`db/migrations/` in order, once each, to a TimescaleDB database. If 001 is
+already installed, apply only 002 before starting the updated observer.
+Existing duplicate station, time and product combinations must be resolved
+before creating the unique index. Keep the earliest `fetched_at` for each.
+Set `AUDITOR_DB_URL` in each process environment. Start one instance of each
+in separate terminals.
 
 - `python -m collectors.nws_observer` checks KNYC, KMDW, KHOU, KMIA and KLAX
-  once a minute, spacing requests at least one second apart. Repeated hourly
-  readings retain distinct UTC fetch times for latency analysis.
+  once a minute, spacing requests at least one second apart. Repeated polls
+  of the same hourly observation preserve its first UTC fetch time.
 - `python -m collectors.kalshi_poller` staggers KXHIGHNY and KXHIGHCHI by
   two seconds. Each series targets a five-second interval. Prices are decimal
   dollars at UTC receipt time. Pagination and retries can delay samples.
