@@ -1,0 +1,20 @@
+[
+  {
+    "ticker": "KXHIGHNY-26DEC14-T68",
+    "event_ticker": "KXHIGHNY-26DEC14",
+    "status": "finalized",
+    "result": "no",
+    "expiration_value": "65.00",
+    "settlement_value_dollars": "0.0000",
+    "settlement_ts": "2026-12-15T13:07:50.349384Z"
+  },
+  {
+    "ticker": "KXHIGHNY-26OCT14-T85",
+    "event_ticker": "KXHIGHNY-26OCT14",
+    "status": "finalized",
+    "result": "no",
+    "expiration_value": "77.00",
+    "settlement_value_dollars": "0.0000",
+    "settlement_ts": "2026-10-15T11:08:41.788294Z"
+  }
+]
