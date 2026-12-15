@@ -1,0 +1,245 @@
+[
+  {
+    "ticker": "HIGHCHI-21OCT01-T84",
+    "yes_sub_title": "85° or higher",
+    "result": "yes",
+    "expiration_value": "84",
+    "strike_type": null,
+    "floor_strike": null,
+    "cap_strike": null
+  },
+  {
+    "ticker": "HIGHCHI-22APR02-T45",
+    "yes_sub_title": "46° or higher",
+    "result": "no",
+    "expiration_value": "47",
+    "strike_type": null,
+    "floor_strike": null,
+    "cap_strike": null
+  },
+  {
+    "ticker": "HIGHCHI-22APR02-T43",
+    "yes_sub_title": "44° or higher",
+    "result": "yes",
+    "expiration_value": "47",
+    "strike_type": null,
+    "floor_strike": null,
+    "cap_strike": null
+  },
+  {
+    "ticker": "HIGHCHI-24FEB28-T31",
+    "yes_sub_title": "32° or above",
+    "result": "yes",
+    "expiration_value": "53.00",
+    "strike_type": "greater",
+    "floor_strike": 31,
+    "cap_strike": null
+  },
+  {
+    "ticker": "HIGHCHI-24FEB28-B30.5",
+    "yes_sub_title": "30° to 31°",
+    "result": "no",
+    "expiration_value": "",
+    "strike_type": "between",
+    "floor_strike": 30,
+    "cap_strike": 31
+  },
+  {
+    "ticker": "HIGHCHI-24FEB28-B28.5",
+    "yes_sub_title": "28° to 29°",
+    "result": "no",
+    "expiration_value": "",
+    "strike_type": "between",
+    "floor_strike": 28,
+    "cap_strike": 29
+  },
+  {
+    "ticker": "HIGHCHI-24FEB28-B26.5",
+    "yes_sub_title": "26° to 27°",
+    "result": "no",
+    "expiration_value": "",
+    "strike_type": "between",
+    "floor_strike": 26,
+    "cap_strike": 27
+  },
+  {
+    "ticker": "HIGHCHI-24FEB28-T24",
+    "yes_sub_title": "23° or below",
+    "result": "no",
+    "expiration_value": "",
+    "strike_type": "less",
+    "floor_strike": null,
+    "cap_strike": 24
+  },
+  {
+    "ticker": "HIGHCHI-24FEB28-B24.5",
+    "yes_sub_title": "24° to 25°",
+    "result": "no",
+    "expiration_value": "",
+    "strike_type": "between",
+    "floor_strike": 24,
+    "cap_strike": 25
+  },
+  {
+    "ticker": "HIGHCHI-2-24FEB28-T55",
+    "yes_sub_title": "56° or above",
+    "result": "no",
+    "expiration_value": "",
+    "strike_type": "greater",
+    "floor_strike": 55,
+    "cap_strike": null
+  },
+  {
+    "ticker": "HIGHCHI-2-24FEB28-B54.5",
+    "yes_sub_title": "54° to 55°",
+    "result": "no",
+    "expiration_value": "",
+    "strike_type": "between",
+    "floor_strike": 54,
+    "cap_strike": 55
+  },
+  {
+    "ticker": "HIGHCHI-2-24FEB28-B52.5",
+    "yes_sub_title": "52° to 53°",
+    "result": "yes",
+    "expiration_value": "53.00",
+    "strike_type": "between",
+    "floor_strike": 52,
+    "cap_strike": 53
+  },
+  {
+    "ticker": "HIGHCHI-2-24FEB28-B50.5",
+    "yes_sub_title": "50° to 51°",
+    "result": "no",
+    "expiration_value": "",
+    "strike_type": "between",
+    "floor_strike": 50,
+    "cap_strike": 51
+  },
+  {
+    "ticker": "HIGHCHI-2-24FEB28-T48",
+    "yes_sub_title": "47° or below",
+    "result": "no",
+    "expiration_value": "",
+    "strike_type": "less",
+    "floor_strike": null,
+    "cap_strike": 48
+  },
+  {
+    "ticker": "HIGHCHI-2-24FEB28-B48.5",
+    "yes_sub_title": "48° to 49°",
+    "result": "no",
+    "expiration_value": "",
+    "strike_type": "between",
+    "floor_strike": 48,
+    "cap_strike": 49
+  },
+  {
+    "ticker": "KXHIGHNY-25FEB22-T41",
+    "yes_sub_title": "42° or above",
+    "result": "no",
+    "expiration_value": "39.00",
+    "strike_type": "greater",
+    "floor_strike": 41,
+    "cap_strike": null
+  },
+  {
+    "ticker": "KXHIGHNY-25FEB22-B40.5",
+    "yes_sub_title": "40° to 41°",
+    "result": "no",
+    "expiration_value": "39.00",
+    "strike_type": "between",
+    "floor_strike": 40,
+    "cap_strike": 41
+  },
+  {
+    "ticker": "KXHIGHNY-25FEB22-T34",
+    "yes_sub_title": "33° or below",
+    "result": "no",
+    "expiration_value": "39.00",
+    "strike_type": "less",
+    "floor_strike": null,
+    "cap_strike": 34
+  },
+  {
+    "ticker": "KXHIGHNY-25FEB22-B38.5",
+    "yes_sub_title": "38° to 39°",
+    "result": "yes",
+    "expiration_value": "39.00",
+    "strike_type": "between",
+    "floor_strike": 38,
+    "cap_strike": 39
+  },
+  {
+    "ticker": "KXHIGHNY-25FEB22-B36.5",
+    "yes_sub_title": "36° to 37°",
+    "result": "no",
+    "expiration_value": "39.00",
+    "strike_type": "between",
+    "floor_strike": 36,
+    "cap_strike": 37
+  },
+  {
+    "ticker": "KXHIGHNY-25FEB22-B34.5",
+    "yes_sub_title": "34° to 35°",
+    "result": "no",
+    "expiration_value": "39.00",
+    "strike_type": "between",
+    "floor_strike": 34,
+    "cap_strike": 35
+  },
+  {
+    "ticker": "KXHIGHNY-25JUN02-T79",
+    "yes_sub_title": "80° or above",
+    "result": "no",
+    "expiration_value": "66.00",
+    "strike_type": "greater",
+    "floor_strike": 79,
+    "cap_strike": null
+  },
+  {
+    "ticker": "KXHIGHNY-25JUN02-B78.5",
+    "yes_sub_title": "78° to 79°",
+    "result": "no",
+    "expiration_value": "66.00",
+    "strike_type": "between",
+    "floor_strike": 78,
+    "cap_strike": 79
+  },
+  {
+    "ticker": "KXHIGHNY-25JUN02-B76.5",
+    "yes_sub_title": "76° to 77°",
+    "result": "no",
+    "expiration_value": "66.00",
+    "strike_type": "between",
+    "floor_strike": 76,
+    "cap_strike": 77
+  },
+  {
+    "ticker": "KXHIGHNY-25JUN02-B74.5",
+    "yes_sub_title": "74° to 75°",
+    "result": "no",
+    "expiration_value": "66.00",
+    "strike_type": "between",
+    "floor_strike": 74,
+    "cap_strike": 75
+  },
+  {
+    "ticker": "KXHIGHNY-25JUN02-T72",
+    "yes_sub_title": "71° or below",
+    "result": "yes",
+    "expiration_value": "66.00",
+    "strike_type": "less",
+    "floor_strike": null,
+    "cap_strike": 72
+  },
+  {
+    "ticker": "KXHIGHNY-25JUN02-B72.5",
+    "yes_sub_title": "72° to 73°",
+    "result": "no",
+    "expiration_value": "66.00",
+    "strike_type": "between",
+    "floor_strike": 72,
+    "cap_strike": 73
+  }
+]
