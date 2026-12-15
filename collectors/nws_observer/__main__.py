@@ -22,7 +22,8 @@ def collect(api, db, station):
     db.execute(
         """INSERT INTO observations
            (ts, fetched_at, station_id, temp_f, product, is_final)
-           VALUES (%s, %s, %s, %s, 'hourly', FALSE)""",
+           VALUES (%s, %s, %s, %s, 'hourly', FALSE)
+           ON CONFLICT (station_id, ts, product) DO NOTHING""",
         (observed, received, station, fahrenheit),
     )
 
