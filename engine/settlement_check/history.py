@@ -1,0 +1,127 @@
+"""Compare complete daily weather history, including legacy HIGH series."""
+
+import csv
+import json
+import sys
+from collections import defaultdict
+from datetime import date, timedelta
+from decimal import InvalidOperation
+from pathlib import Path
+
+from collectors.common import PublicAPI, USER_AGENT, number
+from collectors.kalshi_poller.settlements import BASE, MONTHS, SERIES, settled
+from collectors.nws_climate import history
+
+START = date(2021, 1, 1)
+CAPTURE = Path("tests/fixtures/nws_climate_2026-12-15.json")
+
+
+def climate(api):
+    # Annual requests keep the response below the NCEI service row limit.
+    highs = {}
+    for year in range(START.year, history.END.year + 1):
+        end = min(history.END, date(year, 12, 31))
+        records = history.fetch(api, date(year, 1, 1), end)
+        highs.update(history.ncei_highs(records, START))
+    for key, value in history.parse(json.loads(CAPTURE.read_text())).items():
+        highs.setdefault(key, value)
+    return highs
+
+
+def group(markets, series):
+    groups = defaultdict(dict)
+    for market in markets:
+        ticker = market["ticker"]
+        prefix, code, _ = ticker.split("-", 2)
+        if prefix not in (series, series[2:]):
+            raise ValueError(f"unexpected ticker {ticker}")
+        day = date(2000 + int(code[:2]), MONTHS.index(code[2:5]) + 1, int(code[5:]))
+        if START <= day <= history.END:
+            # Recent and archived copies can differ in unrelated metadata.
+            fields = ("result", "expiration_value", "strike_type", "floor_strike", "cap_strike")
+            record = {k: market.get(k) for k in fields}
+            record["ticker"] = ticker
+            previous = groups[day].setdefault(ticker, record)
+            if previous != record:
+                previous["conflict"] = True
+    return groups
+
+
+def contains(market, high):
+    kind = market.get("strike_type")
+    low = number(market.get("floor_strike"))
+    top = number(market.get("cap_strike"))
+    if kind == "less" and top is not None:
+        return high < top
+    if kind == "greater" and low is not None:
+        return high > low
+    if kind == "between" and low is not None and top is not None:
+        return low <= high <= top
+    return None
+
+
+def check(markets, weather):
+    nws, source = weather
+    conflict = any(m.get("conflict") for m in markets)
+    winners = [m for m in markets if m["result"] == "yes" and not conflict]
+    issues = ["duplicate_conflict"] if conflict else []
+    values = set()
+    for m in markets:
+        raw = m.get("expiration_value")
+        if raw not in (None, ""):
+            try:
+                values.add(number(raw))
+            except (InvalidOperation, ValueError):
+                issues.append("invalid_value")
+    if len(values) > 1:
+        issues.append("conflicting_values")
+    high = next(iter(values)) if len(values) == 1 and not issues else None
+    if not markets:
+        issues.append("no_market")
+    elif high is None and not issues:
+        issues.append("no_value")
+    if nws is None:
+        issues.append("no_noaa")
+    diff = high - nws if high is not None and nws is not None else None
+    winner = changed = None
+    if len(winners) == 1:
+        win = winners[0]
+        winner = win["ticker"]
+        match = contains(win, nws) if nws is not None else None
+        if match is not None:
+            changed = not match
+        elif nws is not None:
+            issues.append("unknown_strike")
+        if high is not None and contains(win, high) is False:
+            issues.append("winner_value_conflict")
+    elif markets:
+        issues.append("winner_count")
+    return dict(markets=len(markets), winning_ticker=winner, kalshi_high_f=high,
+                nws_high_f=nws, source=source, diff_f=diff, bracket_changed=changed,
+                possible_day_boundary=(diff != 0 if diff is not None else changed),
+                status="|".join(sorted(set(issues))) or "ok")
+
+
+def compare(api):
+    highs = climate(api)
+    for series in SERIES:
+        groups = group(settled(api, series), series)
+        station = history.STATIONS[series]
+        for i in range((history.END - START).days + 1):
+            day = START + timedelta(days=i)
+            result = check(groups[day].values(), highs.get((day, station), (None, None)))
+            yield dict(event_date=day, series=series, station_id=station, **result)
+
+
+def main():
+    import httpx
+
+    with httpx.Client(base_url=BASE, headers={"User-Agent": USER_AGENT}, timeout=60) as client:
+        rows = list(compare(PublicAPI(client, 2, httpx.RequestError)))
+    writer = csv.DictWriter(sys.stdout, fieldnames=rows[0].keys(), lineterminator="\n")
+    writer.writeheader()
+    writer.writerows(rows)
+
+
+if __name__ == "__main__":
+    main()
