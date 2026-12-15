@@ -50,3 +50,8 @@ class History(TestCase):
             if second == "41":
                 self.assertIsNone(result["diff_f"])
                 self.assertIsNone(result["bracket_changed"])
+
+    def test_numeric_legacy_dates(self):
+        for code in ("20220101", "220101", "2022JAN01", "2022-01-01"):
+            data = group([winner(ticker=f"HIGHNY-{code}-B40.5")], "KXHIGHNY")
+            self.assertEqual(list(data), [date(2022, 1, 1)])
