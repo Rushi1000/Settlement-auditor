@@ -2,11 +2,11 @@
 
 ## Verify before building (days 1–2)
 - [ ] Historical station data covers Paris CDG, spring 2026 (replay hero clip)
-- [ ] api.weather.gov: User-Agent only? rate limits?
+- [x] api.weather.gov: User-Agent only? rate limits? (see findings.md)
 - [ ] Kalshi unauthenticated rate limit (start slow, measure)
 - [ ] Does Kalshi expose earlier versions of a market's rules?
 - [ ] Polymarket API terms on age/location for read-only use
-- [ ] Pick 5 cities + exact settling station from each rulebook
+- [ ] Pick 5 cities + exact settling station from each rulebook (candidates in findings.md)
 - [ ] Sanity-check the 2°F neighbour threshold on real data
 
 ## Week 1 – infrastructure (homelab)
