@@ -24,6 +24,7 @@ def response(status, data=None, **headers):
 
 class Collectors(TestCase):
     def setUp(self):
+        self.enterContext(patch.object(kalshi, "_reported_tickers", set()))
         self.now = 0
         self.clock = self.enterContext(patch.object(common, "time"))
         self.clock.monotonic.side_effect = lambda: self.now
@@ -111,6 +112,72 @@ class Collectors(TestCase):
         nws.collect(api, self.db, "KNYC")
         self.assertEqual(api.get.call_count, 3)
         self.db.execute.assert_called_once()
+
+    def test_history_fallback_for_other_stations(self):
+        for station in nws.STATIONS:
+            with self.subTest(station=station):
+                latest = fixture("nws.json")
+                report = fixture("nws.json")
+                for item in (latest, report):
+                    item["properties"]["station"] = f"https://api.weather.gov/stations/{station}"
+                latest["properties"]["temperature"] = None
+                api = Mock()
+                fetched = datetime.now(UTC)
+                api.get.side_effect = [(latest, fetched), ({"features": [report]}, fetched)]
+                nws.collect(api, self.db, station)
+                api.get.assert_called_with(f"/stations/{station}/observations", limit=5)
+                self.assertEqual(self.db.execute.call_args.args[1][2:], (station, Decimal("82.04")))
+
+    def test_full_market_rules(self):
+        markets = fixture("kalshi_rules.json")
+        self.assertEqual(len(markets), 2)
+        for market in markets:
+            self.assertTrue(market["rules_secondary"])
+        self.assertEqual({m["ticker"].split("-")[0]: settlement_station(m) for m in markets},
+                         {"KXHIGHNY": "KNYC", "KXHIGHCHI": "KMDW"})
+
+    def test_unverified_station_logs_once_per_ticker_across_polls(self):
+        for market in self.page["markets"][:2]:
+            market.pop("rules_primary")
+        self.client.get.return_value = response(200, self.page)
+        api = common.PublicAPI(self.client, 2)
+        with self.assertLogs(level="ERROR") as logs:
+            for _ in range(3):
+                kalshi.collect(api, self.db, "KXHIGHNY")
+        self.assertEqual(len(logs.records), 2)
+        for market in self.page["markets"][:2]:
+            self.assertEqual(str(logs.output).count(market["ticker"]), 1)
+        self.assertEqual(self.db.transaction.call_count, 3)
+
+    def test_station_upsert_preserves_verified_mapping(self):
+        conn = sqlite3.connect(":memory:")
+        self.addCleanup(conn.close)
+        conn.execute("""CREATE TABLE markets (
+            ticker TEXT PRIMARY KEY, venue TEXT, close_time TEXT, station_id TEXT
+        )""")
+        market = self.page["markets"][0]
+        self.client.get.return_value = response(200, {"markets": [market]})
+        api = common.PublicAPI(self.client, 2)
+
+        def poll_once(rule):
+            market["rules_primary"] = rule
+            kalshi.collect(api, self.db, "KXHIGHNY")
+            writes = self.db.cursor.return_value.__enter__.return_value.executemany
+            sql, rows = writes.call_args_list[-2].args
+            conn.executemany(sql.replace("%s", "?"),
+                             [(t, close.isoformat(), station) for t, close, station in rows])
+            return conn.execute("SELECT station_id, close_time FROM markets").fetchone()
+
+        with self.assertLogs(level="ERROR"):
+            self.assertIsNone(poll_once(None)[0])
+        self.assertEqual(poll_once("CLINYC")[0], "KNYC")
+        market["close_time"] = "2026-12-17T04:59:00Z"
+        self.assertEqual(poll_once(None), ("KNYC", "2026-12-17T04:59:00+00:00"))
+        before = conn.total_changes
+        poll_once(None)
+        self.assertEqual(conn.total_changes, before)
+        conn.execute("UPDATE markets SET station_id = 'KJFK'")
+        self.assertEqual(poll_once("CLINYC")[0], "KNYC")
 
     def test_rule_identifiers(self):
         market = {"ticker": "KXHIGHCHI-26DEC16-B33.5",
@@ -213,7 +280,6 @@ class Collectors(TestCase):
         writes = self.db.cursor.return_value.__enter__.return_value.executemany
         upsert, first, _, second = writes.call_args_list
         self.assertIn("ON CONFLICT", upsert.args[0])
-        self.assertIn("station_id = EXCLUDED.station_id", upsert.args[0])
         self.assertEqual(upsert.args[1][0][2], "KNYC")
         self.assertEqual(upsert.args[1][0][1], datetime(2026, 12, 16, 4, 59, tzinfo=UTC))
         self.assertEqual(len(first.args[1]) + len(second.args[1]), 6)
