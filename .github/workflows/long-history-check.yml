@@ -1,0 +1,867 @@
+name: Verify settlement history since 2021
+on:
+  push:
+    branches: [settlement-history-2021]
+    paths: [.github/workflows/long-history-check.yml]
+permissions: {}
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Compare public data
+        run: |
+          mkdir -p collectors/kalshi_poller engine/rulebook_parser collectors/nws_climate tests/fixtures engine/settlement_check
+          cat > collectors/common.py <<'PY'
+          """Synchronous polling with one shared request budget per service."""
+          
+          import logging
+          import os
+          import random
+          import re
+          import time
+          from datetime import UTC, datetime
+          from decimal import Decimal
+          from email.utils import parsedate_to_datetime
+          
+          USER_AGENT = "SettlementAuditor/0.1 (https://github.com/Rushi1000/settlement-auditor)"
+          
+          
+          def error_message(exc):
+              """Keep public API diagnostics, suppress database connection details."""
+              name = type(exc).__name__
+              if any(cls.__module__.split(".")[0] == "psycopg" for cls in type(exc).__mro__):
+                  state = getattr(exc, "sqlstate", None)
+                  return f"{name} (SQLSTATE {state})" if state else name
+              message = str(exc)
+              dsn = os.environ.get("AUDITOR_DB_URL")
+              if dsn:
+                  message = message.replace(dsn, "[redacted]")
+              if re.search(r"postgres(?:ql)?://|(?:password|passfile|dsn)\s*=", message, re.I):
+                  return f"{name}: [redacted connection details]"
+              return f"{name}: {message}"
+          
+          
+          def utc(value):
+              stamp = datetime.fromisoformat(value)
+              if stamp.tzinfo is None:
+                  raise ValueError("missing time zone")
+              return stamp.astimezone(UTC)
+          
+          
+          def number(value):
+              if value is None:
+                  return None
+              result = Decimal(str(value))
+              if not result.is_finite():
+                  raise ValueError("non-finite number")
+              return result
+          
+          
+          def retry_after(value):
+              if not value:
+                  return 0
+              try:
+                  if value.isdecimal():
+                      return int(value)
+                  return (parsedate_to_datetime(value) - datetime.now(UTC)).total_seconds()
+              except (ValueError, TypeError, OverflowError):
+                  return 0
+          
+          
+          class PublicAPI:
+              def __init__(self, client, spacing, transport_error=TimeoutError):
+                  self.client = client
+                  self.spacing = spacing
+                  self.transport_error = transport_error
+                  self.next_start = 0.0
+                  self.failures = 0
+          
+              def get(self, path, *, as_text=False, **params):
+                  for _ in range(3):
+                      time.sleep(max(0, self.next_start - time.monotonic()))
+                      self.next_start = time.monotonic() + self.spacing
+                      retry = 0
+                      try:
+                          response = self.client.get(path, params=params)
+                          received = datetime.now(UTC)
+                          limits = {k: v for k, v in response.headers.items()
+                                    if "ratelimit" in k.lower().replace("-", "")
+                                    or k.lower() == "retry-after"}
+                          if limits:
+                              logging.info("%s rate headers %s", path, limits)
+                          code = response.status_code
+                          if code == 200:
+                              data = response.text if as_text else response.json()
+                              self.failures = 0
+                              return data, received
+                          if code != 429 and code < 500:
+                              raise ValueError(f"unexpected HTTP {code}")
+                          reason = f"HTTP {code}"
+                          retry = retry_after(response.headers.get("retry-after"))
+                      except self.transport_error as exc:
+                          reason = error_message(exc)
+          
+                      # Carry the cooldown across pages, stations and exhausted retries.
+                      delay = self.spacing * 2 ** min(self.failures, 5)
+                      self.failures += 1
+                      wait = max(retry, delay + random.uniform(0, delay / 2))
+                      self.next_start = time.monotonic() + wait
+                      logging.warning("%s %s, waiting %.2fs", path, reason, wait)
+                  raise RuntimeError("retry budget exhausted")
+          
+          
+          def poll(api, db, targets, interval, collect):
+              while True:
+                  start = time.monotonic()
+                  for target in targets:
+                      try:
+                          collect(api, db, target)
+                      except Exception as exc:
+                          # Isolate a bad response and keep connection details out of logs.
+                          logging.warning("Skipping %s (%s)", target, error_message(exc))
+                          if db.closed:
+                              raise SystemExit("Database disconnected")
+                  time.sleep(max(0, start + interval - time.monotonic()))
+          
+          
+          def run(url, spacing, targets, interval, collect):
+              logging.basicConfig(level=logging.INFO)
+              dsn = os.environ.get("AUDITOR_DB_URL")
+              if not dsn:
+                  raise SystemExit("Set AUDITOR_DB_URL before starting the collector")
+          
+              import httpx
+              import psycopg
+          
+              try:
+                  with psycopg.connect(dsn, autocommit=True) as db, httpx.Client(
+                      base_url=url, headers={"User-Agent": USER_AGENT}, timeout=10
+                  ) as client:
+                      poll(PublicAPI(client, spacing, httpx.RequestError),
+                           db, targets, interval, collect)
+              except KeyboardInterrupt:
+                  logging.info("Collector stopped")
+              except psycopg.Error as exc:
+                  raise SystemExit(f"Database connection failed ({error_message(exc)})") from None
+          PY
+          cat > collectors/kalshi_poller/__main__.py <<'PY'
+          """https://docs.kalshi.com/api-reference/market/get-markets"""
+          
+          import logging
+          from decimal import InvalidOperation
+          
+          from collectors.common import error_message, number, run, utc
+          from engine.rulebook_parser import settlement_station
+          
+          BASE = "https://external-api.kalshi.com/trade-api/v2"
+          SERIES = ("KXHIGHNY", "KXHIGHCHI")
+          _reported_tickers: set[str] = set()
+          FIELDS = ("yes_bid_dollars", "yes_ask_dollars", "last_price_dollars")
+          
+          
+          def parse(market):
+              ticker = market["ticker"]
+              if not isinstance(ticker, str) or not ticker.strip():
+                  raise ValueError("missing ticker")
+              quotes = tuple(number(market.get(field)) for field in FIELDS)
+              if any(q is not None and not 0 <= q <= 1 for q in quotes):
+                  raise ValueError("invalid dollar quote")
+              return ticker, utc(market["close_time"]), quotes
+          
+          
+          def collect(api, db, series):
+              params = {"series_ticker": series, "status": "open", "limit": 1000}
+              cursors = set()
+              seen = set()
+              while True:
+                  page, received = api.get("/markets", **params)
+                  rows = []
+                  for market in page["markets"]:
+                      try:
+                          ticker, close, quotes = parse(market)
+                      except (KeyError, TypeError, ValueError, InvalidOperation, OverflowError) as exc:
+                          logging.warning("Skipping invalid market in %s (%s)", series, error_message(exc))
+                          continue
+                      if ticker not in seen:
+                          seen.add(ticker)
+                          try:
+                              station = settlement_station(market)
+                          except ValueError as exc:
+                              if ticker not in _reported_tickers:
+                                  logging.error("Unverified station for %s (%s)", ticker, error_message(exc))
+                                  _reported_tickers.add(ticker)
+                              station = None
+                          rows.append((ticker, close, station, quotes))
+          
+                  # Never hold a transaction open while waiting for another page.
+                  if rows:
+                      with db.transaction(), db.cursor() as cursor:
+                          cursor.executemany(
+                              """INSERT INTO markets (ticker, venue, close_time, station_id)
+                                 VALUES (%s, 'kalshi', %s, %s)
+                                 ON CONFLICT (ticker) DO UPDATE
+                                 SET close_time = EXCLUDED.close_time,
+                                     station_id = COALESCE(EXCLUDED.station_id, markets.station_id)
+                                 WHERE markets.close_time IS DISTINCT FROM EXCLUDED.close_time
+                                    OR (EXCLUDED.station_id IS NOT NULL
+                                        AND markets.station_id IS DISTINCT FROM EXCLUDED.station_id)""",
+                              [(ticker, close, station) for ticker, close, station, _ in rows],
+                          )
+                          cursor.executemany(
+                              """INSERT INTO prices (ts, ticker, yes_bid, yes_ask, last_price)
+                                 VALUES (%s, %s, %s, %s, %s)""",
+                              [(received, ticker, *quotes) for ticker, _, _, quotes in rows],
+                          )
+                  token = page.get("cursor")
+                  if not token:
+                      return
+                  if not isinstance(token, str) or token in cursors:
+                      raise ValueError("invalid pagination cursor")
+                  cursors.add(token)
+                  params["cursor"] = token
+          
+          
+          if __name__ == "__main__":
+              run(BASE, 2, SERIES, 5, collect)
+          PY
+          cat > engine/rulebook_parser/__init__.py <<'PY'
+          """Extract explicit station identifiers from Kalshi temperature rules."""
+          
+          import re
+          
+          # Candidate stations from docs/findings.md are checks, never defaults.
+          EXPECTED = {
+              "KXHIGHNY": "KNYC",
+              "KXHIGHCHI": "KMDW",
+              "KXHIGHHOU": "KHOU",
+              "KXHIGHMIA": "KMIA",
+              "KXHIGHLAX": "KLAX",
+          }
+          IDENTIFIER = re.compile(r"\b(?:CLI([A-Z]{3})|(K[A-Z]{3}))\b")
+          
+          
+          def settlement_station(market):
+              series = market["ticker"].partition("-")[0]
+              expected = EXPECTED.get(series)
+              if not expected:
+                  raise ValueError(f"unverified series {series}")
+          
+              stations = set()
+              for field in ("rules_primary", "rules_secondary"):
+                  text = market.get(field)
+                  if text is None:
+                      continue
+                  if not isinstance(text, str):
+                      raise ValueError(f"invalid {field}")
+                  for climate, icao in IDENTIFIER.findall(text):
+                      # Only accept the CLI suffix convention for the checked US stations.
+                      stations.add(icao or "K" + climate)
+          
+              if not stations:
+                  raise ValueError("no station identifier in market rules")
+              if len(stations) > 1:
+                  raise ValueError(f"conflicting station identifiers: {sorted(stations)}")
+              station = stations.pop()
+              if station != expected:
+                  raise ValueError(f"rules specify {station}, expected {expected}")
+              return station
+          PY
+          cat > collectors/kalshi_poller/settlements.py <<'PY'
+          """Export daily highs from public Kalshi markets and historical/markets."""
+          
+          import csv
+          import logging
+          import sys
+          from collections import defaultdict
+          from datetime import UTC, date, datetime, timedelta
+          from decimal import InvalidOperation
+          
+          from collectors.common import PublicAPI, USER_AGENT, number
+          from collectors.kalshi_poller.__main__ import BASE, SERIES
+          
+          START = date(2026, 8, 14)
+          MONTHS = "JAN FEB MAR APR MAY JUN JUL AUG SEP OCT NOV DEC".split()
+          
+          
+          def settled(api, series):
+              # Only the recent endpoint supports a status filter.
+              for path in ("/markets", "/historical/markets"):
+                  params = {"series_ticker": series, "limit": 1000}
+                  if path == "/markets":
+                      params["status"] = "settled"
+                  cursors = set()
+                  while True:
+                      page, _ = api.get(path, **params)
+                      for market in page["markets"]:
+                          if market["status"] == "finalized":
+                              yield market
+                      cursor = page.get("cursor")
+                      if not cursor:
+                          break
+                      if cursor in cursors:
+                          raise ValueError(f"repeated cursor for {series} on {path}")
+                      cursors.add(cursor)
+                      params["cursor"] = cursor
+          
+          
+          def daily(api, through):
+              groups = defaultdict(dict)
+              for series in SERIES:
+                  for market in settled(api, series):
+                      # The archive also returns legacy HIGHNY / HIGHCHI contracts.
+                      if not market["ticker"].startswith(series + "-"):
+                          continue
+                      prefix, code = market["event_ticker"].split("-")
+                      ticker = market["ticker"]
+                      if prefix != series or not ticker.startswith(f"{prefix}-{code}-"):
+                          raise ValueError(f"unexpected market {ticker}")
+                      day = date(2000 + int(code[:2]), MONTHS.index(code[2:5]) + 1, int(code[5:]))
+                      if START <= day <= through:
+                          group = groups[day, series]
+                          record = (market.get("expiration_value"), market["result"])
+                          if group.setdefault(ticker, record) != record:
+                              raise ValueError(f"conflicting copies of {ticker}")
+          
+              for offset in range((through - START).days + 1):
+                  day = START + timedelta(days=offset)
+                  for series in SERIES:
+                      group = groups[day, series]
+                      winners = [t for t, (_, result) in group.items() if result == "yes"]
+                      values = set()
+                      issues = set()
+                      for raw, _ in group.values():
+                          try:
+                              if raw in (None, ""):
+                                  issues.add("missing_value")
+                              else:
+                                  values.add(number(raw))
+                          except (ValueError, InvalidOperation):
+                              issues.add("invalid_value")
+                      if not group:
+                          issues.add("no_settled_markets")
+                      elif len(winners) != 1:
+                          issues.add("winner_count")
+                      if len(values) > 1:
+                          issues.add("conflict")
+                      high = next(iter(values)) if len(values) == 1 else ""
+                      yield day, series, high, len(group), "|".join(sorted(winners)), "|".join(sorted(issues)) or "ok"
+          
+          
+          def main():
+              import httpx
+          
+              logging.basicConfig(level=logging.INFO)
+              with httpx.Client(base_url=BASE, headers={"User-Agent": USER_AGENT}, timeout=30) as client:
+                  api = PublicAPI(client, 2, httpx.RequestError)
+                  rows = list(daily(api, datetime.now(UTC).date() - timedelta(days=1)))
+              out = csv.writer(sys.stdout, lineterminator="\n")
+              out.writerow(("event_date", "series", "high_f", "markets", "winning_ticker", "status"))
+              out.writerows(rows)
+          
+          
+          if __name__ == "__main__":
+              main()
+          PY
+          cat > collectors/nws_climate/history.py <<'PY'
+          """NOAA NCEI Access Data Service, GHCN-Daily in standard (°F) units."""
+          
+          import json
+          from datetime import date, timedelta
+          
+          from collectors.common import PublicAPI, USER_AGENT
+          from collectors.nws_climate import cf6
+          
+          URL = "https://www.ncei.noaa.gov/access/services/data/v1"
+          START = date(2026, 8, 14)
+          END = date(2026, 12, 14)
+          STATIONS = {"KXHIGHNY": "USW00094728", "KXHIGHCHI": "USW00014819"}
+          
+          
+          def fetch(api, start=START, end=END):
+              for station in STATIONS.values():
+                  records, _ = api.get(
+                      URL, dataset="daily-summaries", stations=station, dataTypes="TMAX",
+                      startDate=start.isoformat(), endDate=end.isoformat(),
+                      units="standard", format="json", includeAttributes="true",
+                  )
+                  if not isinstance(records, list) or any(r["STATION"] != station for r in records):
+                      raise ValueError(f"Unexpected NCEI response for {station}")
+                  yield from records
+          
+          
+          def expected():
+              return {(START + timedelta(days=i), station)
+                      for i in range((END - START).days + 1) for station in STATIONS.values()}
+          
+          
+          def ncei_highs(records, start=START):
+              highs = {}
+              for row in records:
+                  day, station = date.fromisoformat(row["DATE"]), row["STATION"]
+                  if station not in STATIONS.values() or not start <= day <= END:
+                      raise ValueError(f"Unexpected record {day} {station}")
+                  if row.get("TMAX") in (None, "", "-9999"):
+                      continue
+                  # GHCN attributes: measurement flag, quality flag, source, optional time.
+                  flags = row["TMAX_ATTRIBUTES"].split(",")
+                  if len(flags) < 3 or flags[1].strip():
+                      raise ValueError(f"Check TMAX quality for {station} {day}: {flags}")
+                  if (day, station) in highs:
+                      raise ValueError(f"Duplicate NCEI record {day} {station}")
+                  highs[day, station] = (int(row["TMAX"]), "GHCN-Daily")
+              return highs
+          
+          
+          def parse(snapshot):
+              highs = ncei_highs(snapshot["ncei"])
+              for station, text in snapshot["cf6"].items():
+                  for day, high in cf6.maxima(text, station).items():
+                      if day <= END:
+                          highs.setdefault((day, station), (high, "CF6-preliminary"))
+              missing = expected() - highs.keys()
+              if missing:
+                  raise ValueError(f"Missing climate highs: {sorted(missing)}")
+              return highs
+          
+          
+          def main():
+              import httpx
+          
+              with httpx.Client(headers={"User-Agent": USER_AGENT}, timeout=60) as client:
+                  api = PublicAPI(client, 2, httpx.RequestError)
+                  records = list(fetch(api))
+                  gaps = expected() - ncei_highs(records).keys()
+                  reports = {s: cf6.report(api, s) for s in sorted({s for _, s in gaps})}
+              snapshot = {"ncei": records, "cf6": reports}
+              parse(snapshot)
+              print(json.dumps(snapshot))
+          
+          
+          if __name__ == "__main__":
+              main()
+          PY
+          cat > collectors/nws_climate/cf6.py <<'PY'
+          """NWS preliminary monthly climate report, column 2 (daily maximum °F)."""
+          
+          import html
+          import re
+          from datetime import date
+          
+          URL = "https://forecast.weather.gov/product.php"
+          OFFICES = {"USW00094728": ("NYC", "OKX"), "USW00014819": ("MDW", "LOT")}
+          
+          
+          def report(api, station):
+              location, office = OFFICES[station]
+              page, _ = api.get(URL, as_text=True, site=office, issuedby=location,
+                                product="CF6", format="TXT", version=1, glossary=0)
+              for block in re.findall(r"<pre\b[^>]*>(.*?)</pre>", page, re.I | re.S):
+                  text = html.unescape(re.sub(r"<[^>]*>", "", block))
+                  if re.search(rf"(?m)^\s*CF6{location}\s*$", text):
+                      return text
+              raise ValueError(f"Missing CF6{location} report")
+          
+          
+          def maxima(text, station):
+              """Parse only the December 2026 observations, never summary statistics."""
+              code = "CF6" + OFFICES[station][0]
+              if not (re.search(rf"(?m)^\s*{code}\s*$", text)
+                      and re.search(r"MONTH:\s+DECEMBER\b", text)
+                      and re.search(r"YEAR:\s+2026\b", text)
+                      and "TEMPERATURE IN F" in text):
+                  raise ValueError(f"Expected December 2026 {code}")
+              _, header, table = text.partition("DY MAX MIN")
+              if not header:
+                  raise ValueError(f"Missing {code} header")
+              highs = {}
+              for line in table.splitlines()[1:]:
+                  if highs and line.startswith("==="):
+                      break
+                  fields = line.split()
+                  if len(fields) < 3 or not fields[0].isdigit() or fields[1] == "M":
+                      continue
+                  day = date(2026, 12, int(fields[0]))
+                  if day in highs:
+                      raise ValueError(f"Duplicate {code} date {day}")
+                  highs[day] = int(fields[1])
+              return highs
+          PY
+          cat > tests/fixtures/nws_climate_2026-12-15.json <<'PY'
+          {
+            "ncei": [
+              {"DATE":"2026-08-14","STATION":"USW00094728","TMAX":"84","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-08-15","STATION":"USW00094728","TMAX":"83","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-08-16","STATION":"USW00094728","TMAX":"80","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-08-17","STATION":"USW00094728","TMAX":"81","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-08-18","STATION":"USW00094728","TMAX":"86","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-08-19","STATION":"USW00094728","TMAX":"85","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-08-20","STATION":"USW00094728","TMAX":"84","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-08-21","STATION":"USW00094728","TMAX":"79","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-08-22","STATION":"USW00094728","TMAX":"77","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-08-23","STATION":"USW00094728","TMAX":"80","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-08-24","STATION":"USW00094728","TMAX":"79","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-08-25","STATION":"USW00094728","TMAX":"78","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-08-26","STATION":"USW00094728","TMAX":"81","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-08-27","STATION":"USW00094728","TMAX":"77","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-08-28","STATION":"USW00094728","TMAX":"84","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-08-29","STATION":"USW00094728","TMAX":"76","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-08-30","STATION":"USW00094728","TMAX":"79","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-08-31","STATION":"USW00094728","TMAX":"78","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-09-01","STATION":"USW00094728","TMAX":"82","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-09-02","STATION":"USW00094728","TMAX":"71","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-09-03","STATION":"USW00094728","TMAX":"84","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-09-04","STATION":"USW00094728","TMAX":"84","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-09-05","STATION":"USW00094728","TMAX":"79","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-09-06","STATION":"USW00094728","TMAX":"76","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-09-07","STATION":"USW00094728","TMAX":"78","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-09-08","STATION":"USW00094728","TMAX":"80","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-09-09","STATION":"USW00094728","TMAX":"82","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-09-10","STATION":"USW00094728","TMAX":"84","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-09-11","STATION":"USW00094728","TMAX":"79","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-09-12","STATION":"USW00094728","TMAX":"78","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-09-13","STATION":"USW00094728","TMAX":"79","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-09-14","STATION":"USW00094728","TMAX":"75","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-09-15","STATION":"USW00094728","TMAX":"72","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-09-16","STATION":"USW00094728","TMAX":"77","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-09-17","STATION":"USW00094728","TMAX":"82","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-09-18","STATION":"USW00094728","TMAX":"80","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-09-19","STATION":"USW00094728","TMAX":"69","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-09-20","STATION":"USW00094728","TMAX":"69","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-09-21","STATION":"USW00094728","TMAX":"72","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-09-22","STATION":"USW00094728","TMAX":"68","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-09-23","STATION":"USW00094728","TMAX":"67","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-09-24","STATION":"USW00094728","TMAX":"66","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-09-25","STATION":"USW00094728","TMAX":"69","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-09-26","STATION":"USW00094728","TMAX":"61","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-09-27","STATION":"USW00094728","TMAX":"63","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-09-28","STATION":"USW00094728","TMAX":"62","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-09-29","STATION":"USW00094728","TMAX":"70","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-09-30","STATION":"USW00094728","TMAX":"74","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-10-01","STATION":"USW00094728","TMAX":"76","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-10-02","STATION":"USW00094728","TMAX":"83","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-10-03","STATION":"USW00094728","TMAX":"70","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-10-04","STATION":"USW00094728","TMAX":"62","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-10-05","STATION":"USW00094728","TMAX":"68","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-10-06","STATION":"USW00094728","TMAX":"60","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-10-07","STATION":"USW00094728","TMAX":"65","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-10-08","STATION":"USW00094728","TMAX":"73","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-10-09","STATION":"USW00094728","TMAX":"70","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-10-10","STATION":"USW00094728","TMAX":"69","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-10-11","STATION":"USW00094728","TMAX":"60","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-10-12","STATION":"USW00094728","TMAX":"70","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-10-13","STATION":"USW00094728","TMAX":"71","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-10-14","STATION":"USW00094728","TMAX":"77","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-10-15","STATION":"USW00094728","TMAX":"64","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-10-16","STATION":"USW00094728","TMAX":"72","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-10-17","STATION":"USW00094728","TMAX":"62","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-10-18","STATION":"USW00094728","TMAX":"57","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-10-19","STATION":"USW00094728","TMAX":"62","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-10-20","STATION":"USW00094728","TMAX":"67","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-10-21","STATION":"USW00094728","TMAX":"62","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-10-22","STATION":"USW00094728","TMAX":"67","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-10-23","STATION":"USW00094728","TMAX":"59","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-10-24","STATION":"USW00094728","TMAX":"60","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-10-25","STATION":"USW00094728","TMAX":"64","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-10-26","STATION":"USW00094728","TMAX":"69","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-10-27","STATION":"USW00094728","TMAX":"61","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-10-28","STATION":"USW00094728","TMAX":"61","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-10-29","STATION":"USW00094728","TMAX":"66","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-10-30","STATION":"USW00094728","TMAX":"70","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-10-31","STATION":"USW00094728","TMAX":"58","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-11-01","STATION":"USW00094728","TMAX":"59","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-11-02","STATION":"USW00094728","TMAX":"66","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-11-03","STATION":"USW00094728","TMAX":"68","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-11-04","STATION":"USW00094728","TMAX":"72","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-11-05","STATION":"USW00094728","TMAX":"72","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-11-06","STATION":"USW00094728","TMAX":"70","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-11-07","STATION":"USW00094728","TMAX":"61","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-11-08","STATION":"USW00094728","TMAX":"60","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-11-09","STATION":"USW00094728","TMAX":"58","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-11-10","STATION":"USW00094728","TMAX":"62","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-11-11","STATION":"USW00094728","TMAX":"63","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-11-12","STATION":"USW00094728","TMAX":"61","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-11-13","STATION":"USW00094728","TMAX":"47","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-11-14","STATION":"USW00094728","TMAX":"46","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-11-15","STATION":"USW00094728","TMAX":"49","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-11-16","STATION":"USW00094728","TMAX":"55","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-11-17","STATION":"USW00094728","TMAX":"57","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-11-18","STATION":"USW00094728","TMAX":"64","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-11-19","STATION":"USW00094728","TMAX":"64","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-11-20","STATION":"USW00094728","TMAX":"68","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-11-21","STATION":"USW00094728","TMAX":"65","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-11-22","STATION":"USW00094728","TMAX":"61","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-11-23","STATION":"USW00094728","TMAX":"69","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-11-24","STATION":"USW00094728","TMAX":"51","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-11-25","STATION":"USW00094728","TMAX":"45","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-11-26","STATION":"USW00094728","TMAX":"52","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-11-27","STATION":"USW00094728","TMAX":"57","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-11-28","STATION":"USW00094728","TMAX":"51","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-11-29","STATION":"USW00094728","TMAX":"58","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-11-30","STATION":"USW00094728","TMAX":"58","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-12-01","STATION":"USW00094728","TMAX":"49","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-12-02","STATION":"USW00094728","TMAX":"49","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-12-03","STATION":"USW00094728","TMAX":"57","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-12-04","STATION":"USW00094728","TMAX":"59","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-12-05","STATION":"USW00094728","TMAX":"66","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-12-06","STATION":"USW00094728","TMAX":"53","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-08-14","STATION":"USW00014819","TMAX":"80","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-08-15","STATION":"USW00014819","TMAX":"81","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-08-16","STATION":"USW00014819","TMAX":"86","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-08-17","STATION":"USW00014819","TMAX":"78","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-08-18","STATION":"USW00014819","TMAX":"81","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-08-19","STATION":"USW00014819","TMAX":"80","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-08-20","STATION":"USW00014819","TMAX":"78","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-08-21","STATION":"USW00014819","TMAX":"80","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-08-22","STATION":"USW00014819","TMAX":"82","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-08-23","STATION":"USW00014819","TMAX":"76","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-08-24","STATION":"USW00014819","TMAX":"79","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-08-25","STATION":"USW00014819","TMAX":"81","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-08-26","STATION":"USW00014819","TMAX":"85","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-08-27","STATION":"USW00014819","TMAX":"81","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-08-28","STATION":"USW00014819","TMAX":"84","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-08-29","STATION":"USW00014819","TMAX":"82","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-08-30","STATION":"USW00014819","TMAX":"81","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-08-31","STATION":"USW00014819","TMAX":"91","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-09-01","STATION":"USW00014819","TMAX":"94","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-09-02","STATION":"USW00014819","TMAX":"96","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-09-03","STATION":"USW00014819","TMAX":"92","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-09-04","STATION":"USW00014819","TMAX":"93","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-09-05","STATION":"USW00014819","TMAX":"83","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-09-06","STATION":"USW00014819","TMAX":"79","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-09-07","STATION":"USW00014819","TMAX":"80","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-09-08","STATION":"USW00014819","TMAX":"87","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-09-09","STATION":"USW00014819","TMAX":"80","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-09-10","STATION":"USW00014819","TMAX":"76","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-09-11","STATION":"USW00014819","TMAX":"81","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-09-12","STATION":"USW00014819","TMAX":"88","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-09-13","STATION":"USW00014819","TMAX":"75","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-09-14","STATION":"USW00014819","TMAX":"72","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-09-15","STATION":"USW00014819","TMAX":"85","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-09-16","STATION":"USW00014819","TMAX":"75","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-09-17","STATION":"USW00014819","TMAX":"82","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-09-18","STATION":"USW00014819","TMAX":"72","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-09-19","STATION":"USW00014819","TMAX":"72","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-09-20","STATION":"USW00014819","TMAX":"69","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-09-21","STATION":"USW00014819","TMAX":"65","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-09-22","STATION":"USW00014819","TMAX":"64","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-09-23","STATION":"USW00014819","TMAX":"65","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-09-24","STATION":"USW00014819","TMAX":"69","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-09-25","STATION":"USW00014819","TMAX":"64","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-09-26","STATION":"USW00014819","TMAX":"68","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-09-27","STATION":"USW00014819","TMAX":"72","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-09-28","STATION":"USW00014819","TMAX":"73","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-09-29","STATION":"USW00014819","TMAX":"80","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-09-30","STATION":"USW00014819","TMAX":"70","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-10-01","STATION":"USW00014819","TMAX":"72","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-10-02","STATION":"USW00014819","TMAX":"65","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-10-03","STATION":"USW00014819","TMAX":"70","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-10-04","STATION":"USW00014819","TMAX":"74","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-10-05","STATION":"USW00014819","TMAX":"68","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-10-06","STATION":"USW00014819","TMAX":"74","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-10-07","STATION":"USW00014819","TMAX":"79","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-10-08","STATION":"USW00014819","TMAX":"73","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-10-09","STATION":"USW00014819","TMAX":"74","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-10-10","STATION":"USW00014819","TMAX":"81","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-10-11","STATION":"USW00014819","TMAX":"78","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-10-12","STATION":"USW00014819","TMAX":"88","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-10-13","STATION":"USW00014819","TMAX":"79","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-10-14","STATION":"USW00014819","TMAX":"67","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-10-15","STATION":"USW00014819","TMAX":"66","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-10-16","STATION":"USW00014819","TMAX":"58","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-10-17","STATION":"USW00014819","TMAX":"56","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-10-18","STATION":"USW00014819","TMAX":"64","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-10-19","STATION":"USW00014819","TMAX":"68","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-10-20","STATION":"USW00014819","TMAX":"69","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-10-21","STATION":"USW00014819","TMAX":"71","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-10-22","STATION":"USW00014819","TMAX":"72","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-10-23","STATION":"USW00014819","TMAX":"71","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-10-24","STATION":"USW00014819","TMAX":"70","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-10-25","STATION":"USW00014819","TMAX":"74","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-10-26","STATION":"USW00014819","TMAX":"64","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-10-27","STATION":"USW00014819","TMAX":"69","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-10-28","STATION":"USW00014819","TMAX":"76","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-10-29","STATION":"USW00014819","TMAX":"69","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-10-30","STATION":"USW00014819","TMAX":"57","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-10-31","STATION":"USW00014819","TMAX":"63","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-11-01","STATION":"USW00014819","TMAX":"62","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-11-02","STATION":"USW00014819","TMAX":"61","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-11-03","STATION":"USW00014819","TMAX":"73","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-11-04","STATION":"USW00014819","TMAX":"69","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-11-05","STATION":"USW00014819","TMAX":"55","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-11-06","STATION":"USW00014819","TMAX":"48","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-11-07","STATION":"USW00014819","TMAX":"52","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-11-08","STATION":"USW00014819","TMAX":"60","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-11-09","STATION":"USW00014819","TMAX":"61","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-11-10","STATION":"USW00014819","TMAX":"66","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-11-11","STATION":"USW00014819","TMAX":"57","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-11-12","STATION":"USW00014819","TMAX":"48","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-11-13","STATION":"USW00014819","TMAX":"44","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-11-14","STATION":"USW00014819","TMAX":"47","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-11-15","STATION":"USW00014819","TMAX":"52","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-11-16","STATION":"USW00014819","TMAX":"54","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-11-17","STATION":"USW00014819","TMAX":"57","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-11-18","STATION":"USW00014819","TMAX":"62","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-11-19","STATION":"USW00014819","TMAX":"66","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-11-20","STATION":"USW00014819","TMAX":"68","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-11-21","STATION":"USW00014819","TMAX":"69","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-11-22","STATION":"USW00014819","TMAX":"60","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-11-23","STATION":"USW00014819","TMAX":"43","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-11-24","STATION":"USW00014819","TMAX":"42","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-11-25","STATION":"USW00014819","TMAX":"43","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-11-26","STATION":"USW00014819","TMAX":"45","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-11-27","STATION":"USW00014819","TMAX":"46","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-11-28","STATION":"USW00014819","TMAX":"55","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-11-29","STATION":"USW00014819","TMAX":"48","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-11-30","STATION":"USW00014819","TMAX":"42","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-12-01","STATION":"USW00014819","TMAX":"46","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-12-02","STATION":"USW00014819","TMAX":"56","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-12-03","STATION":"USW00014819","TMAX":"59","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-12-04","STATION":"USW00014819","TMAX":"57","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-12-05","STATION":"USW00014819","TMAX":"57","TMAX_ATTRIBUTES":",,1"},
+              {"DATE":"2026-12-06","STATION":"USW00014819","TMAX":"52","TMAX_ATTRIBUTES":",,1"}
+            ],
+            "cf6": {
+            "USW00094728": "\n492\nCXUS51 KOKX 151010\nCF6NYC\nPRELIMINARY LOCAL CLIMATOLOGICAL DATA (WS FORM: F-6)\n\n                                          STATION:   CENTRAL PARK NY\n                                          MONTH:     DECEMBER\n                                          YEAR:      2026\n                                          LATITUDE:   40 46 N\n                                          LONGITUDE:  73 58 W\n\n  TEMPERATURE IN F:       :PCPN:    SNOW:  WIND      :SUNSHINE: SKY     :PK WND\n================================================================================\n1   2   3   4   5  6A  6B    7    8   9   10  11  12  13   14  15   16   17  18\n                                     12Z  AVG MX 2MIN\nDY MAX MIN AVG DEP HDD CDD  WTR  SNW DPTH SPD SPD DIR MIN PSBL S-S WX    SPD DR\n================================================================================\n\n 1  49  41  45   2  20   0 0.00  0.0    0  4.8 12 300   M    M   3        21 300\n 2  49  37  43   0  22   0 0.00  0.0    0  3.4 10  60   M    M   0        14  60\n 3  57  44  51   8  14   0 0.00  0.0    0  4.7 13 250   M    M   0        23 250\n 4  59  48  54  12  11   0 0.16  0.0    0  4.0 14  70   M    M   2 1      20 120\n 5  66  50  58  16   7   0 0.35  0.0    0  5.5 16  10   M    M   7 1      27  20\n 6  53  41  47   5  18   0 0.23  0.0    0  8.1 16  20   M    M   7 1      28  50\n 7  67  41  54  13  11   0 0.65  0.0    0  6.3 21 250   M    M   5 1      40 300\n 8  49  40  45   4  20   0 0.00  0.0    0    M  M   M   M    M   0         M   M\n 9  51  38  45   4  20   0 0.00  0.0    0  2.5  8 260   M    M   0        15 260\n10  50  39  45   4  20   0    T  0.0    0    M  M   M   M    M   5         M   M\n11  50  42  46   6  19   0 0.00  0.0    0  5.3 13 280   M    M   7        21 280\n12  48  40  44   4  21   0 0.00  0.0    0  6.6 15 300   M    M   1        26 290\n13  56  41  49   9  16   0 0.00  0.0    0    M 12 230   M    M   0        23 230\n14  65  51  58  18   7   0 1.97  0.0    0    M  M   M   M    M   9 18      M   M\n================================================================================\nSM  769  593       226   0  3.36  0.0     51.2          M       46\n================================================================================\nAV 54.9 42.4                               5.1 FASTST   M    M   3    MAX(MPH)\n                                 MISC ---->    21 250                 40 300\n================================================================================\nNOTES:\n# LAST OF SEVERAL OCCURRENCES\n\nCOLUMN 17 PEAK WIND IN M.P.H.\n\nPRELIMINARY LOCAL CLIMATOLOGICAL DATA (WS FORM: F-6) , PAGE 2\n\n                                          STATION:   CENTRAL PARK NY\n                                          MONTH:     DECEMBER\n                                          YEAR:      2026\n                                          LATITUDE:   40 46 N\n                                          LONGITUDE:  73 58 W\n\n[TEMPERATURE DATA]      [PRECIPITATION DATA]       SYMBOLS USED IN COLUMN 16\n\nAVERAGE MONTHLY: 48.6   TOTAL FOR MONTH:   3.36    1 = FOG OR MIST\nDPTR FM NORMAL:   7.3   DPTR FM NORMAL:    1.29    2 = FOG REDUCING VISIBILITY\nHIGHEST:    67 ON  7    GRTST 24HR  1.97 ON 14-14      TO 1/4 MILE OR LESS\nLOWEST:     37 ON  2                               3 = THUNDER\n                        SNOW, ICE PELLETS, HAIL    4 = ICE PELLETS\n                        TOTAL MONTH:   0.0 INCH    5 = HAIL\n                        GRTST 24HR  0.0            6 = FREEZING RAIN OR DRIZZLE\n                        GRTST DEPTH:  0            7 = DUSTSTORM OR SANDSTORM:\n                                                       VSBY 1/2 MILE OR LESS\n                                                   8 = SMOKE OR HAZE\n[NO. OF DAYS WITH]      [WEATHER - DAYS WITH]      9 = BLOWING SNOW\n                                                   X = TORNADO\nMAX 32 OR BELOW:   0    0.01 INCH OR MORE:   5\nMAX 90 OR ABOVE:   0    0.10 INCH OR MORE:   5\nMIN 32 OR BELOW:   0    0.50 INCH OR MORE:   2\nMIN  0 OR BELOW:   0    1.00 INCH OR MORE:   1\n\n[HDD (BASE 65) ]\nTOTAL THIS MO.   226    CLEAR  (SCALE 0-3)   7\nDPTR FM NORMAL  -106    PTCLDY (SCALE 4-7)   6\nTOTAL FM JUL 1   810    CLOUDY (SCALE 8-10)  1\nDPTR FM NORMAL  -306\n\n[CDD (BASE 65) ]\nTOTAL THIS MO.     0\nDPTR FM NORMAL     0    [PRESSURE DATA]\nTOTAL FM JAN 1  1269    HIGHEST SLP M ON M\nDPTR FM NORMAL    47    LOWEST  SLP 29.47 ON  7\n\n[REMARKS]\n\n\n",
+            "USW00014819": "\n790\nCXUS53 KLOT 150800\nCF6MDW\nPRELIMINARY LOCAL CLIMATOLOGICAL DATA (WS FORM: F-6)\n\n                                          STATION:   CHICAGO-MIDWAY\n                                          MONTH:     DECEMBER\n                                          YEAR:      2026\n                                          LATITUDE:   41 46 N\n                                          LONGITUDE:  87 45 W\n\n  TEMPERATURE IN F:       :PCPN:    SNOW:  WIND      :SUNSHINE: SKY     :PK WND\n================================================================================\n1   2   3   4   5  6A  6B    7    8   9   10  11  12  13   14  15   16   17  18\n                                     12Z  AVG MX 2MIN\nDY MAX MIN AVG DEP HDD CDD  WTR  SNW DPTH SPD SPD DIR MIN PSBL S-S WX    SPD DR\n================================================================================\n\n 1  46  31  39   3  26   0 0.00    M    0  7.1 15 190   M    M   6        26 180\n 2  56  34  45   9  20   0 0.00    M    0  7.6 16 200   M    M   6        26 190\n 3  59  48  54  19  11   0 0.00    M    0  8.7 15 210   M    M   9 18     25 210\n 4  57  50  54  19  11   0 0.38    M    0 10.0 16 230   M    M  10 1      24 210\n 5  57  51  54  20  11   0 0.00    M    0  5.5 13 250   M    M  10        17 230\n 6  52  37  45  11  20   0 1.01    M    0 12.1 28 310   M    M  10 1      37 310\n 7  41  33  37   3  28   0 0.00    M    0 10.6 25 320   M    M   4        37 310\n 8  45  33  39   5  26   0 0.00    M    0  9.1 18 240   M    M   2        23 230\n 9  47  30  39   6  26   0 0.00    M    0  7.4 17 240   M    M   1        23 180\n10  46  32  39   6  26   0 0.00    M    0  8.1 23 330   M    M   9        35 350\n11  43  28  36   4  29   0 0.00    M    0  7.9 15 170   M    M   2        24 160\n12  57  39  48  16  17   0 0.02    M    0 17.0 30 200   M    M   6        44 180\n13  42  31  37   5  28   0 0.00    M    0  8.1 22 290   M    M   8        33 270\n14  38  31  35   3  30   0 0.07    M    0 10.0 18  60   M    M  10 1      29  20\n================================================================================\nSM  686  508       309   0  1.48    M    129.2          M       93\n================================================================================\nAV 49.0 36.3                               9.2 FASTST   M    M   7    MAX(MPH)\n                                 MISC ---->    30 200                 44 180\n================================================================================\nNOTES:\n# LAST OF SEVERAL OCCURRENCES\n\nCOLUMN 17 PEAK WIND IN M.P.H.\n\nPRELIMINARY LOCAL CLIMATOLOGICAL DATA (WS FORM: F-6) , PAGE 2\n\n                                          STATION:   CHICAGO-MIDWAY\n                                          MONTH:     DECEMBER\n                                          YEAR:      2026\n                                          LATITUDE:   41 46 N\n                                          LONGITUDE:  87 45 W\n\n[TEMPERATURE DATA]      [PRECIPITATION DATA]       SYMBOLS USED IN COLUMN 16\n\nAVERAGE MONTHLY: 42.6   TOTAL FOR MONTH:   1.48    1 = FOG OR MIST\nDPTR FM NORMAL:   8.9   DPTR FM NORMAL:    0.61    2 = FOG REDUCING VISIBILITY\nHIGHEST:    59 ON  3    GRTST 24HR  1.01 ON  6- 6      TO 1/4 MILE OR LESS\nLOWEST:     28 ON 11                               3 = THUNDER\n                        SNOW, ICE PELLETS, HAIL    4 = ICE PELLETS\n                        TOTAL MONTH:  M            5 = HAIL\n                        GRTST 24HR    M  ON   M    6 = FREEZING RAIN OR DRIZZLE\n                        GRTST DEPTH:  0            7 = DUSTSTORM OR SANDSTORM:\n                                                       VSBY 1/2 MILE OR LESS\n                                                   8 = SMOKE OR HAZE\n[NO. OF DAYS WITH]      [WEATHER - DAYS WITH]      9 = BLOWING SNOW\n                                                   X = TORNADO\nMAX 32 OR BELOW:   0    0.01 INCH OR MORE:   4\nMAX 90 OR ABOVE:   0    0.10 INCH OR MORE:   2\nMIN 32 OR BELOW:   6    0.50 INCH OR MORE:   1\nMIN  0 OR BELOW:   0    1.00 INCH OR MORE:   1\n\n[HDD (BASE 65) ]\nTOTAL THIS MO.   309    CLEAR  (SCALE 0-3)   3\nDPTR FM NORMAL  -129    PTCLDY (SCALE 4-7)   5\nTOTAL FM JUL 1  1001    CLOUDY (SCALE 8-10)  6\nDPTR FM NORMAL  -521\n\n[CDD (BASE 65) ]\nTOTAL THIS MO.     0\nDPTR FM NORMAL     0    [PRESSURE DATA]\nTOTAL FM JAN 1  1214    HIGHEST SLP M ON M\nDPTR FM NORMAL   102    LOWEST  SLP 29.39 ON  6\n\n[REMARKS]\n\n\n"
+          }
+          }
+          PY
+          cat > engine/settlement_check/history.py <<'PY'
+          """Compare complete daily weather history, including legacy HIGH series."""
+          
+          import csv
+          import json
+          import sys
+          from collections import defaultdict
+          from datetime import date, timedelta
+          from decimal import InvalidOperation
+          from pathlib import Path
+          
+          from collectors.common import PublicAPI, USER_AGENT, number
+          from collectors.kalshi_poller.settlements import BASE, MONTHS, SERIES, settled
+          from collectors.nws_climate import history
+          
+          START = date(2021, 1, 1)
+          CAPTURE = Path("tests/fixtures/nws_climate_2026-12-15.json")
+          
+          
+          def climate(api):
+              # Annual requests keep the response below the NCEI service row limit.
+              highs = {}
+              for year in range(START.year, history.END.year + 1):
+                  end = min(history.END, date(year, 12, 31))
+                  records = history.fetch(api, date(year, 1, 1), end)
+                  highs.update(history.ncei_highs(records, START))
+              for key, value in history.parse(json.loads(CAPTURE.read_text())).items():
+                  highs.setdefault(key, value)
+              return highs
+          
+          
+          def group(markets, series):
+              groups = defaultdict(dict)
+              for market in markets:
+                  ticker = market["ticker"]
+                  prefix, code, strike = ticker.split("-", 2)
+                  if prefix not in (series, series[2:]):
+                      raise ValueError(f"unexpected ticker {ticker}")
+                  day = date(2000 + int(code[:2]), MONTHS.index(code[2:5]) + 1, int(code[5:]))
+                  if START <= day <= history.END:
+                      if groups[day].setdefault(ticker, market) != market:
+                          raise ValueError(f"inconsistent records for {ticker}")
+              return groups
+          
+          
+          def contains(market, high):
+              kind = market.get("strike_type")
+              low = number(market.get("floor_strike"))
+              top = number(market.get("cap_strike"))
+              if kind == "less" and top is not None:
+                  return high < top
+              if kind == "greater" and low is not None:
+                  return high > low
+              if kind == "between" and low is not None and top is not None:
+                  return low <= high <= top
+              return None
+          
+          
+          def check(markets, weather):
+              nws, source = weather
+              winners = [m for m in markets if m["result"] == "yes"]
+              issues = []
+              values = set()
+              for m in markets:
+                  raw = m.get("expiration_value")
+                  if raw not in (None, ""):
+                      try:
+                          values.add(number(raw))
+                      except (InvalidOperation, ValueError):
+                          issues.append("invalid_value")
+              if len(values) > 1:
+                  issues.append("conflicting_values")
+              high = next(iter(values)) if len(values) == 1 and not issues else None
+              if not markets:
+                  issues.append("no_market")
+              elif high is None and not issues:
+                  issues.append("no_value")
+              if nws is None:
+                  issues.append("no_noaa")
+              diff = high - nws if high is not None and nws is not None else None
+              winner = changed = None
+              if len(winners) == 1:
+                  win = winners[0]
+                  winner = win["ticker"]
+                  match = contains(win, nws) if nws is not None else None
+                  if match is not None:
+                      changed = not match
+                  elif nws is not None:
+                      issues.append("unknown_strike")
+                  if high is not None and contains(win, high) is False:
+                      issues.append("winner_value_conflict")
+              elif markets:
+                  issues.append("winner_count")
+              return dict(markets=len(markets), winning_ticker=winner, kalshi_high_f=high,
+                          nws_high_f=nws, source=source, diff_f=diff, bracket_changed=changed,
+                          possible_day_boundary=(diff != 0 if diff is not None else changed),
+                          status="|".join(sorted(set(issues))) or "ok")
+          
+          
+          def compare(api):
+              highs = climate(api)
+              for series in SERIES:
+                  groups = group(settled(api, series), series)
+                  station = history.STATIONS[series]
+                  for i in range((history.END - START).days + 1):
+                      day = START + timedelta(days=i)
+                      result = check(groups[day].values(), highs.get((day, station), (None, None)))
+                      yield dict(event_date=day, series=series, station_id=station, **result)
+          
+          
+          def main():
+              import httpx
+          
+              with httpx.Client(base_url=BASE, headers={"User-Agent": USER_AGENT}, timeout=60) as client:
+                  rows = list(compare(PublicAPI(client, 2, httpx.RequestError)))
+              writer = csv.DictWriter(sys.stdout, fieldnames=rows[0].keys(), lineterminator="\n")
+              writer.writeheader()
+              writer.writerows(rows)
+          
+          
+          if __name__ == "__main__":
+              main()
+          PY
+          python -m pip install -q httpx==0.28.1
+          python -m engine.settlement_check.history > comparison.csv
+          python - <<'PY'
+          import csv,collections
+          rows=list(csv.DictReader(open('comparison.csv')))
+          for s in ['KXHIGHNY','KXHIGHCHI']:
+              for year in range(2021,2027):
+                  a=[r for r in rows if r['series']==s and r['event_date'].startswith(str(year))]
+                  d=[float(r['diff_f']) for r in a if r['diff_f']]
+                  print('STATS',s,year,collections.Counter(r['status'] for r in a),len(d),sum(x!=0 for x in d),max(map(abs,d),default=None),collections.Counter(r['bracket_changed'] for r in a))
+          for r in rows:
+              if r['bracket_changed']=='True' or float(r['diff_f'] or 0):
+                  print('DIFF',','.join(r.values()))
+          PY
+          cat comparison.csv
