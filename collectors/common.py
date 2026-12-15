@@ -62,7 +62,7 @@ class PublicAPI:
         self.next_start = 0.0
         self.failures = 0
 
-    def get(self, path, **params):
+    def get(self, path, *, as_text=False, **params):
         for _ in range(3):
             time.sleep(max(0, self.next_start - time.monotonic()))
             self.next_start = time.monotonic() + self.spacing
@@ -77,7 +77,7 @@ class PublicAPI:
                     logging.info("%s rate headers %s", path, limits)
                 code = response.status_code
                 if code == 200:
-                    data = response.json()
+                    data = response.text if as_text else response.json()
                     self.failures = 0
                     return data, received
                 if code != 429 and code < 500:

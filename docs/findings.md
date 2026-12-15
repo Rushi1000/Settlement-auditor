@@ -67,3 +67,41 @@ loudly if it differs from this table.
   engine must treat 0 as "no trade", not a real price.
 - Volume estimate: ~12 markets × every 5 s ≈ 200k price rows/day. Add a
   TimescaleDB compression policy on `prices` in week 2.
+
+## Kalshi / TWC vs NOAA daily highs · December 15, 2026
+
+[All 246 comparisons](data/settlement-vs-nws-2026-12-15.csv) matched across
+123 dates from August 14 through December 14 inclusive. **Dates with a
+different winning bracket — none in New York and none in Chicago.**
+
+| City and climate code | NCEI station metadata | Days compared | Nonzero differences | Max absolute difference | Changed winners |
+|---|---|---:|---:|---:|---:|
+| Central Park · CLINYC | [USW00094728](https://www.ncei.noaa.gov/cdo-web/datasets/GHCND/stations/GHCND%3AUSW00094728/detail) | 123 | 0 | 0°F | 0 |
+| Chicago Midway · CLIMDW | [USW00014819](https://www.ncei.noaa.gov/cdo-web/datasets/GHCND/stations/GHCND%3AUSW00014819/detail) | 123 | 0 | 0°F | 0 |
+
+The [NCEI Access Data Service](https://www.ncei.noaa.gov/support/access-data-service-api-user-documentation)
+returned [GHCN-Daily](https://www.ncei.noaa.gov/pub/data/ghcn/daily/readme.txt)
+TMAX in standard units through December 6 ([230 records](https://github.com/Rushi1000/Settlement-auditor/actions/runs/49580800162)).
+For December 7–14, 16 values are **preliminary**. They come from column 2
+of [NWS monthly climate reports](https://www.weather.gov/btv/product_descriptions)
+[CF6NYC and CF6MDW](https://github.com/Rushi1000/Settlement-auditor/actions/runs/49581039299).
+All 12 overlapping station-days agreed. Recheck the preliminary rows when
+NCEI publishes them.
+
+We joined the [settlements](data/settlements-2026-12-15.csv) by city and
+weather date. `diff_f` is Kalshi minus NOAA. For 207 bounded winners, both
+integers adjacent to the ticker midpoint win. For 39 tails, the settled
+high identifies which side of the strict threshold won. Equality loses.
+The CSV tests whether the original winner would lose using NOAA's high.
+
+NWS climate days run midnight to midnight local standard time year-round.
+During daylight saving time that corresponds to 1 a.m. to 1 a.m. on local
+clocks. TWC's cutoff is unknown. Every nonzero difference is flagged for
+possible day-boundary review without shifting dates or adjusting highs.
+No rows triggered this flag. Agreement here does not establish TWC's cutoff.
+
+Replay offline from the repository root with
+`python -m engine.settlement_check tests/fixtures/nws_climate_2026-12-15.json`.
+To refresh, run `python -m collectors.nws_climate.history > climate.json`
+then `python -m engine.settlement_check climate.json`. The live CF6 fallback
+requires December 2026 reports. Missing coverage stops the export.
