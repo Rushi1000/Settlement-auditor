@@ -3,10 +3,13 @@ name = "settlement-auditor"
 version = "0.1.0"
 requires-python = ">=3.11"
 # Pin exact versions; check each on https://osv.dev before adding.
-dependencies = []
+dependencies = ["httpx==0.28.1", "psycopg[binary]==3.3.10"]
 
 [project.optional-dependencies]
-dev = []
+dev = ["pytest==9.2.0"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+
+[tool.setuptools.packages.find]
+include = ["collectors*"]
