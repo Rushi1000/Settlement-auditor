@@ -1,0 +1,22 @@
+[Unit]
+Description=Settlement Auditor collector (kalshi_poller)
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+User=auditor
+Group=auditor
+WorkingDirectory=/opt/settlement-auditor
+EnvironmentFile=/etc/settlement-auditor/env
+ExecStart=/opt/settlement-auditor/.venv/bin/python -m collectors.kalshi_poller
+Restart=always
+RestartSec=30
+# Hardening: read-only system, no privilege escalation
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
