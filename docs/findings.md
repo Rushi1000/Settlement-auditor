@@ -34,3 +34,17 @@
 
 The rulebook parser should read the station from the API rules field and fail
 loudly if it differs from this table.
+
+## First live run (2026-12-15)
+- NWS: all five stations return 200. `/observations/latest` lags about an hour
+  (obs 14:20 UTC first seen 15:18 UTC). KNYC's latest report had a null
+  temperature; add a fallback to the most recent non-null reading in
+  `/stations/KNYC/observations?limit=5`.
+- Kalshi: 24 requests in 60 s (0.4 req/s) to `/markets`, all 200, and no
+  rate-limit headers were returned at all. 0.4 req/s is safe; keep backoff.
+- Open KXHIGH markets were for the next day (e.g. KXHIGHCHI-26DEC16-B33.5).
+  Brackets are `B<mid>` (2°F ranges) and `T<n>` (tails).
+- `last_price_dollars` is `0.0000` for markets that have never traded. The
+  engine must treat 0 as "no trade", not a real price.
+- Volume estimate: ~12 markets × every 5 s ≈ 200k price rows/day. Add a
+  TimescaleDB compression policy on `prices` in week 2.
