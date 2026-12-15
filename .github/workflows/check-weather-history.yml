@@ -309,6 +309,9 @@ jobs:
               groups = defaultdict(dict)
               for series in SERIES:
                   for market in settled(api, series):
+                      # The archive also returns legacy HIGHNY / HIGHCHI contracts.
+                      if not market["ticker"].startswith(series + "-"):
+                          continue
                       prefix, code = market["event_ticker"].split("-")
                       ticker = market["ticker"]
                       if prefix != series or not ticker.startswith(f"{prefix}-{code}-"):
