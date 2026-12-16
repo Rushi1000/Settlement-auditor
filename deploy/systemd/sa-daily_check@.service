@@ -1,0 +1,19 @@
+[Unit]
+Description=Daily climate and settlement check for %i
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=auditor
+Group=auditor
+WorkingDirectory=/opt/settlement-auditor
+EnvironmentFile=/etc/settlement-auditor/env
+ExecStart=/opt/settlement-auditor/.venv/bin/python -m engine.daily_check --station %i --scheduled
+Restart=on-failure
+RestartSec=15min
+RestartPreventExitStatus=2
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true

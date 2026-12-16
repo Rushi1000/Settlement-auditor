@@ -49,3 +49,24 @@ sh /root/grafana-setup.sh
 It creates CT 202 if missing, sets up the read-only role and `pg_hba` line,
 installs Grafana from apt.grafana.com and provisions `dashboards/live.json`.
 Safe to re-run. To update the dashboard later, re-run the same two commands.
+
+## Daily climate check
+
+The collector installer also enables `sa-daily_check@KNYC.timer` and
+`sa-daily_check@KMDW.timer` in CT 200. They use the collector environment
+and run one check per station at 09:00 in New York and Chicago respectively.
+The database role needs SELECT on markets, observations and anomalies,
+and INSERT on anomalies. No additional migration is required.
+
+On the collectors host, verify the timers and inspect results with
+```sh
+systemctl list-timers 'sa-daily_check@*'
+journalctl -u sa-daily_check@KNYC.service -u sa-daily_check@KMDW.service
+```
+
+Systemd retries a pending settlement or failed request every 15 minutes.
+The service uses `--scheduled` to target the most recent 09:00 deadline,
+including after midnight or a missed timer during downtime. The next
+deadline advances the target by one day. Review persistent failures and
+settlements still pending at that point separately. The timers do not
+backfill older days.

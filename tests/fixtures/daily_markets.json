@@ -1,0 +1,227 @@
+{
+  "KXHIGHCHI-26DEC15": {
+    "cursor": "",
+    "markets": [
+      {
+        "ticker": "KXHIGHCHI-26DEC15-B31.5",
+        "event_ticker": "KXHIGHCHI-26DEC15",
+        "status": "finalized",
+        "result": "no",
+        "expiration_value": "33.00",
+        "strike_type": "between",
+        "floor_strike": 31,
+        "cap_strike": 32,
+        "rules_primary": "If the maximum temperature recorded at Chicago (CLIMDW) for Dec 15, 2026, is between 31-32° fahrenheit according to The Weather Company, then the market resolves to Yes.",
+        "settlement_ts": "2026-12-16T13:07:55.395229Z"
+      },
+      {
+        "ticker": "KXHIGHCHI-26DEC15-B33.5",
+        "event_ticker": "KXHIGHCHI-26DEC15",
+        "status": "finalized",
+        "result": "yes",
+        "expiration_value": "33.00",
+        "strike_type": "between",
+        "floor_strike": 33,
+        "cap_strike": 34,
+        "rules_primary": "If the maximum temperature recorded at Chicago (CLIMDW) for Dec 15, 2026, is between 33-34° fahrenheit according to The Weather Company, then the market resolves to Yes.",
+        "settlement_ts": "2026-12-16T13:07:55.395229Z"
+      },
+      {
+        "ticker": "KXHIGHCHI-26DEC15-B35.5",
+        "event_ticker": "KXHIGHCHI-26DEC15",
+        "status": "finalized",
+        "result": "no",
+        "expiration_value": "33.00",
+        "strike_type": "between",
+        "floor_strike": 35,
+        "cap_strike": 36,
+        "rules_primary": "If the maximum temperature recorded at Chicago (CLIMDW) for Dec 15, 2026, is between 35-36° fahrenheit according to The Weather Company, then the market resolves to Yes.",
+        "settlement_ts": "2026-12-16T13:07:55.395229Z"
+      },
+      {
+        "ticker": "KXHIGHCHI-26DEC15-B37.5",
+        "event_ticker": "KXHIGHCHI-26DEC15",
+        "status": "finalized",
+        "result": "no",
+        "expiration_value": "33.00",
+        "strike_type": "between",
+        "floor_strike": 37,
+        "cap_strike": 38,
+        "rules_primary": "If the maximum temperature recorded at Chicago (CLIMDW) for Dec 15, 2026, is between 37-38° fahrenheit according to The Weather Company, then the market resolves to Yes.",
+        "settlement_ts": "2026-12-16T13:07:55.395229Z"
+      },
+      {
+        "ticker": "KXHIGHCHI-26DEC15-T38",
+        "event_ticker": "KXHIGHCHI-26DEC15",
+        "status": "finalized",
+        "result": "no",
+        "expiration_value": "33.00",
+        "strike_type": "greater",
+        "floor_strike": 38,
+        "rules_primary": "If the maximum temperature recorded at Chicago (CLIMDW) for Dec 15, 2026, is greater than 38° fahrenheit according to The Weather Company, then the market resolves to Yes.",
+        "settlement_ts": "2026-12-16T13:07:55.395229Z"
+      },
+      {
+        "ticker": "KXHIGHCHI-26DEC15-T31",
+        "event_ticker": "KXHIGHCHI-26DEC15",
+        "status": "finalized",
+        "result": "no",
+        "expiration_value": "33.00",
+        "strike_type": "less",
+        "cap_strike": 31,
+        "rules_primary": "If the maximum temperature recorded at Chicago (CLIMDW) for Dec 15, 2026, is less than 31° fahrenheit according to The Weather Company, then the market resolves to Yes.",
+        "settlement_ts": "2026-12-16T13:07:55.395229Z"
+      }
+    ]
+  },
+  "KXHIGHNY-26DEC15": {
+    "cursor": "",
+    "markets": [
+      {
+        "ticker": "KXHIGHNY-26DEC15-T64",
+        "event_ticker": "KXHIGHNY-26DEC15",
+        "status": "finalized",
+        "result": "no",
+        "expiration_value": "65.00",
+        "strike_type": "less",
+        "cap_strike": 64,
+        "rules_primary": "If the maximum temperature recorded at New York City (CLINYC) for Dec 15, 2026, is less than 64° fahrenheit according to The Weather Company, then the market resolves to Yes.",
+        "settlement_ts": "2026-12-16T13:07:55.392158Z"
+      },
+      {
+        "ticker": "KXHIGHNY-26DEC15-B64.5",
+        "event_ticker": "KXHIGHNY-26DEC15",
+        "status": "finalized",
+        "result": "yes",
+        "expiration_value": "65.00",
+        "strike_type": "between",
+        "floor_strike": 64,
+        "cap_strike": 65,
+        "rules_primary": "If the maximum temperature recorded at New York City (CLINYC) for Dec 15, 2026, is between 64-65° fahrenheit according to The Weather Company, then the market resolves to Yes.",
+        "settlement_ts": "2026-12-16T13:07:55.392158Z"
+      },
+      {
+        "ticker": "KXHIGHNY-26DEC15-B66.5",
+        "event_ticker": "KXHIGHNY-26DEC15",
+        "status": "finalized",
+        "result": "no",
+        "expiration_value": "65.00",
+        "strike_type": "between",
+        "floor_strike": 66,
+        "cap_strike": 67,
+        "rules_primary": "If the maximum temperature recorded at New York City (CLINYC) for Dec 15, 2026, is between 66-67° fahrenheit according to The Weather Company, then the market resolves to Yes.",
+        "settlement_ts": "2026-12-16T13:07:55.392158Z"
+      },
+      {
+        "ticker": "KXHIGHNY-26DEC15-B68.5",
+        "event_ticker": "KXHIGHNY-26DEC15",
+        "status": "finalized",
+        "result": "no",
+        "expiration_value": "65.00",
+        "strike_type": "between",
+        "floor_strike": 68,
+        "cap_strike": 69,
+        "rules_primary": "If the maximum temperature recorded at New York City (CLINYC) for Dec 15, 2026, is between 68-69° fahrenheit according to The Weather Company, then the market resolves to Yes.",
+        "settlement_ts": "2026-12-16T13:07:55.392158Z"
+      },
+      {
+        "ticker": "KXHIGHNY-26DEC15-B70.5",
+        "event_ticker": "KXHIGHNY-26DEC15",
+        "status": "finalized",
+        "result": "no",
+        "expiration_value": "65.00",
+        "strike_type": "between",
+        "floor_strike": 70,
+        "cap_strike": 71,
+        "rules_primary": "If the maximum temperature recorded at New York City (CLINYC) for Dec 15, 2026, is between 70-71° fahrenheit according to The Weather Company, then the market resolves to Yes.",
+        "settlement_ts": "2026-12-16T13:07:55.392158Z"
+      },
+      {
+        "ticker": "KXHIGHNY-26DEC15-T71",
+        "event_ticker": "KXHIGHNY-26DEC15",
+        "status": "finalized",
+        "result": "no",
+        "expiration_value": "65.00",
+        "strike_type": "greater",
+        "floor_strike": 71,
+        "rules_primary": "If the maximum temperature recorded at New York City (CLINYC) for Dec 15, 2026, is greater than 71° fahrenheit according to The Weather Company, then the market resolves to Yes.",
+        "settlement_ts": "2026-12-16T13:07:55.392158Z"
+      }
+    ]
+  },
+  "KXHIGHNY-25JUN02": {
+    "cursor": "",
+    "markets": [
+      {
+        "ticker": "KXHIGHNY-25JUN02-T79",
+        "event_ticker": "KXHIGHNY-25JUN02",
+        "status": "finalized",
+        "result": "no",
+        "expiration_value": "66.00",
+        "strike_type": "greater",
+        "floor_strike": 79,
+        "rules_primary": "If the highest temperature recorded in Central Park, New York for June 02, 2025 as reported by the National Weather Service's Climatological Report (Daily), is greater than 79°, then the market resolves to Yes.",
+        "settlement_ts": "2025-06-03T14:59:59.3625Z"
+      },
+      {
+        "ticker": "KXHIGHNY-25JUN02-B78.5",
+        "event_ticker": "KXHIGHNY-25JUN02",
+        "status": "finalized",
+        "result": "no",
+        "expiration_value": "66.00",
+        "strike_type": "between",
+        "floor_strike": 78,
+        "cap_strike": 79,
+        "rules_primary": "If the highest temperature recorded in Central Park, New York for June 02, 2025 as reported by the National Weather Service's Climatological Report (Daily), is between 78-79°, then the market resolves to Yes.",
+        "settlement_ts": "2025-06-03T14:59:59.3625Z"
+      },
+      {
+        "ticker": "KXHIGHNY-25JUN02-B76.5",
+        "event_ticker": "KXHIGHNY-25JUN02",
+        "status": "finalized",
+        "result": "no",
+        "expiration_value": "66.00",
+        "strike_type": "between",
+        "floor_strike": 76,
+        "cap_strike": 77,
+        "rules_primary": "If the highest temperature recorded in Central Park, New York for June 02, 2025 as reported by the National Weather Service's Climatological Report (Daily), is between 76-77°, then the market resolves to Yes.",
+        "settlement_ts": "2025-06-03T14:59:59.3625Z"
+      },
+      {
+        "ticker": "KXHIGHNY-25JUN02-B74.5",
+        "event_ticker": "KXHIGHNY-25JUN02",
+        "status": "finalized",
+        "result": "no",
+        "expiration_value": "66.00",
+        "strike_type": "between",
+        "floor_strike": 74,
+        "cap_strike": 75,
+        "rules_primary": "If the highest temperature recorded in Central Park, New York for June 02, 2025 as reported by the National Weather Service's Climatological Report (Daily), is between 74-75°, then the market resolves to Yes.",
+        "settlement_ts": "2025-06-03T14:59:59.3625Z"
+      },
+      {
+        "ticker": "KXHIGHNY-25JUN02-T72",
+        "event_ticker": "KXHIGHNY-25JUN02",
+        "status": "finalized",
+        "result": "yes",
+        "expiration_value": "66.00",
+        "strike_type": "less",
+        "cap_strike": 72,
+        "rules_primary": "If the highest temperature recorded in Central Park, New York for June 02, 2025 as reported by the National Weather Service's Climatological Report (Daily), is less than 72°, then the market resolves to Yes.",
+        "settlement_ts": "2025-06-03T14:59:59.3625Z"
+      },
+      {
+        "ticker": "KXHIGHNY-25JUN02-B72.5",
+        "event_ticker": "KXHIGHNY-25JUN02",
+        "status": "finalized",
+        "result": "no",
+        "expiration_value": "66.00",
+        "strike_type": "between",
+        "floor_strike": 72,
+        "cap_strike": 73,
+        "rules_primary": "If the highest temperature recorded in Central Park, New York for June 02, 2025 as reported by the National Weather Service's Climatological Report (Daily), is between 72-73°, then the market resolves to Yes.",
+        "settlement_ts": "2025-06-03T14:59:59.3625Z"
+      }
+    ]
+  }
+}
