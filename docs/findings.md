@@ -259,3 +259,64 @@ archive time (13:25 UTC) and bulletin header (13:27 UTC) both precede
 settlement by more than 90 minutes.
 That preliminary table corroborates the observations but cannot fill the
 gap in the market’s specified daily report.
+
+## Daily CLI and settlement check · verified December 16, 2026
+
+The [NWS OpenAPI specification](https://api.weather.gov/openapi.json)
+documents two JSON-LD operations. The [NWS API guide](https://www.weather.gov/documentation/services-web-api)
+describes the identifying User-Agent. A [read-only verification run](https://github.com/Rushi1000/Settlement-auditor/actions/runs/49898534872)
+checked the schema and both locations.
+
+- `products_type_location` lists [NYC](https://api.weather.gov/products/types/CLI/locations/NYC)
+  and [MDW](https://api.weather.gov/products/types/CLI/locations/MDW) products.
+  `TextProductCollection.@graph` contains metadata including `id`, `productCode`,
+  `issuingOffice` and `issuanceTime`. Each list returned 14 products that day.
+- `product` at `GET /products/{productId}` returns `TextProduct.productText`.
+  Check the CLI identifier, the date in `CLIMATE SUMMARY FOR` and the
+  observed `MAXIMUM` in the `TEMPERATURE (F)` section for `YESTERDAY`.
+  The [Central Park report](https://api.weather.gov/products/0d035927-0b43-4fe6-bafe-4b9fb9234b6d)
+  issued December 16 at 07:11 UTC covered December 15 and gave 65°F.
+  The [Midway report](https://api.weather.gov/products/c115ef5a-ea2a-4b06-a6d6-b6741990a01f)
+  issued at 06:35 UTC gave 33°F for the same day. The API serves recent
+  products. [Recorded excerpts](../tests/fixtures/daily_cli.json) preserve these examples.
+
+[Kalshi Get Markets](https://docs.kalshi.com/api-reference/market/get-markets)
+returns the whole event in one response when `event_ticker` is the only
+filter. The [New York](https://external-api.kalshi.com/trade-api/v2/markets?event_ticker=KXHIGHNY-26DEC15)
+and [Chicago](https://external-api.kalshi.com/trade-api/v2/markets?event_ticker=KXHIGHCHI-26DEC15)
+events each returned six finalized markets. Their numeric `expiration_value`
+fields agreed with the respective CLI highs. The `result` field identifies
+the Yes winner. The rules on both events name The Weather Company.
+
+### How to read the flags
+
+The check uses standard-time days year-round, starting at 05:00 UTC for
+KNYC and 06:00 UTC for KMDW. The next midnight is excluded. The reporting
+deadline follows the local wall clock, including daylight saving time.
+
+| Kind | Trigger | Meaning of `delta_f` |
+|---|---|---|
+| `missing_report` | No matching full-day CLI issued by 09:00 local the next morning | NULL |
+| `wrong_day_report` | A full-day CLI issued in the following climate day names a different date | NULL |
+| `report_vs_obs` | Absolute difference of at least 2°F | CLI minus hourly maximum |
+| `settlement_mismatch` | Absolute difference of at least 1°F from either available NWS value | Settlement minus the reference in `detail.delta_basis` |
+
+A misdated report can trigger both report flags. A late report can supply
+a maximum while the missed deadline remains flagged. The latest matching
+full-day issuance supplies the value. `MM` means the value is unavailable.
+Request or parsing failures are logged and retried. Only successful lists
+can establish a missing report.
+
+One settlement flag records both comparisons. The CLI takes priority for
+`delta_f` when both exceed the threshold. `detail.delta_f_by_reference`
+keeps each available difference. `bracket_changed` follows `delta_basis`,
+and `bracket_changed_by_reference` gives each outcome, with null for an
+unknown result. Only the bracket check rounds hourly highs to whole °F,
+with halves rounded away from zero. A difference from NWS alone does
+not establish a settlement error. `settlement_source` is NWS CLI through
+August 13, 2026 and The Weather Company from August 14.
+
+In the June 2 replay, the first check flags the missing report. Once the
+market settles at 66°F the hourly maximum of 69.98°F produces a second
+flag with `delta_f = -3.98` and an unchanged winner. The 71.06°F six-hour
+maximum above is separate from the hourly readings stored by the observer.

@@ -6,6 +6,9 @@ id auditor >/dev/null 2>&1 || useradd --system --home /opt/settlement-auditor --
 test -f /etc/settlement-auditor/env || { echo "missing /etc/settlement-auditor/env"; exit 1; }
 chown root:auditor /etc/settlement-auditor/env && chmod 640 /etc/settlement-auditor/env
 cp /opt/settlement-auditor/deploy/systemd/sa-*.service /etc/systemd/system/
+cp /opt/settlement-auditor/deploy/systemd/sa-daily_check@*.timer /etc/systemd/system/
 systemctl daemon-reload
 systemctl enable --now sa-nws_observer.service sa-kalshi_poller.service
-systemctl --no-pager status sa-nws_observer.service sa-kalshi_poller.service | grep -E 'Active|sa-'
+systemctl enable --now sa-daily_check@KNYC.timer sa-daily_check@KMDW.timer
+systemctl --no-pager status sa-nws_observer.service sa-kalshi_poller.service \
+  sa-daily_check@KNYC.timer sa-daily_check@KMDW.timer | grep -E 'Active|sa-'

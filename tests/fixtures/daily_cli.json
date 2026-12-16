@@ -1,0 +1,106 @@
+{
+  "KNYC": {
+    "list": {
+      "@graph": [
+        {
+          "@id": "https://api.weather.gov/products/0d035927-0b43-4fe6-bafe-4b9fb9234b6d",
+          "id": "0d035927-0b43-4fe6-bafe-4b9fb9234b6d",
+          "wmoCollectiveId": "CDUS41",
+          "issuingOffice": "KOKX",
+          "issuanceTime": "2026-12-16T07:11:00+00:00",
+          "productCode": "CLI",
+          "productName": "Climatological Report (Daily)"
+        },
+        {
+          "@id": "https://api.weather.gov/products/a26aec41-a0d7-4c4d-ac00-1f63cfe2a563",
+          "id": "a26aec41-a0d7-4c4d-ac00-1f63cfe2a563",
+          "wmoCollectiveId": "CDUS41",
+          "issuingOffice": "KOKX",
+          "issuanceTime": "2026-12-15T21:35:00+00:00",
+          "productCode": "CLI",
+          "productName": "Climatological Report (Daily)"
+        },
+        {
+          "@id": "https://api.weather.gov/products/7c05309b-afea-44a4-bb94-fbdbe692c3b8",
+          "id": "7c05309b-afea-44a4-bb94-fbdbe692c3b8",
+          "wmoCollectiveId": "CDUS41",
+          "issuingOffice": "KOKX",
+          "issuanceTime": "2026-12-15T06:41:00+00:00",
+          "productCode": "CLI",
+          "productName": "Climatological Report (Daily)"
+        },
+        {
+          "@id": "https://api.weather.gov/products/1a2d3176-e114-4c31-aea4-a40ed77597c5",
+          "id": "1a2d3176-e114-4c31-aea4-a40ed77597c5",
+          "wmoCollectiveId": "CDUS41",
+          "issuingOffice": "KOKX",
+          "issuanceTime": "2026-12-14T21:44:00+00:00",
+          "productCode": "CLI",
+          "productName": "Climatological Report (Daily)"
+        }
+      ]
+    },
+    "product": {
+      "@id": "https://api.weather.gov/products/0d035927-0b43-4fe6-bafe-4b9fb9234b6d",
+      "id": "0d035927-0b43-4fe6-bafe-4b9fb9234b6d",
+      "wmoCollectiveId": "CDUS41",
+      "issuingOffice": "KOKX",
+      "issuanceTime": "2026-12-16T07:11:00+00:00",
+      "productCode": "CLI",
+      "productName": "Climatological Report (Daily)",
+      "productText": "\n000\nCDUS41 KOKX 160711\nCLINYC\n\nCLIMATE REPORT \nNATIONAL WEATHER SERVICE NEW YORK, NY\n211 AM EST WED DEC 16 2026\n\n...................................\n\n...THE CENTRAL PARK NY CLIMATE SUMMARY FOR DECEMBER 15 2026...\n\nCLIMATE NORMAL PERIOD 1991 TO 2020\nCLIMATE RECORD PERIOD 1869 TO 2026\n\n\nWEATHER ITEM   OBSERVED TIME   RECORD YEAR NORMAL DEPARTURE LAST      \n                VALUE   (LST)  VALUE       VALUE  FROM      YEAR     \n                                                  NORMAL           \n...................................................................\nTEMPERATURE (F)                                                          \n YESTERDAY                                                           \n  MAXIMUM         65    303 AM  68    2015  44     21       29       \n  MINIMUM         53   1014 PM   8    1874  34     19       19       \n  AVERAGE         59                        39     20       24\n"
+    }
+  },
+  "KMDW": {
+    "list": {
+      "@graph": [
+        {
+          "@id": "https://api.weather.gov/products/c115ef5a-ea2a-4b06-a6d6-b6741990a01f",
+          "id": "c115ef5a-ea2a-4b06-a6d6-b6741990a01f",
+          "wmoCollectiveId": "CDUS43",
+          "issuingOffice": "KLOT",
+          "issuanceTime": "2026-12-16T06:35:00+00:00",
+          "productCode": "CLI",
+          "productName": "Climatological Report (Daily)"
+        },
+        {
+          "@id": "https://api.weather.gov/products/cfa269f4-ccd9-46fb-bb65-57f75f683d04",
+          "id": "cfa269f4-ccd9-46fb-bb65-57f75f683d04",
+          "wmoCollectiveId": "CDUS43",
+          "issuingOffice": "KLOT",
+          "issuanceTime": "2026-12-15T22:44:00+00:00",
+          "productCode": "CLI",
+          "productName": "Climatological Report (Daily)"
+        },
+        {
+          "@id": "https://api.weather.gov/products/27067230-8752-4901-88ed-a9cf36cd00bb",
+          "id": "27067230-8752-4901-88ed-a9cf36cd00bb",
+          "wmoCollectiveId": "CDUS43",
+          "issuingOffice": "KLOT",
+          "issuanceTime": "2026-12-15T06:35:00+00:00",
+          "productCode": "CLI",
+          "productName": "Climatological Report (Daily)"
+        },
+        {
+          "@id": "https://api.weather.gov/products/46040516-d883-4877-8c42-7e618f91132a",
+          "id": "46040516-d883-4877-8c42-7e618f91132a",
+          "wmoCollectiveId": "CDUS43",
+          "issuingOffice": "KLOT",
+          "issuanceTime": "2026-12-14T23:02:00+00:00",
+          "productCode": "CLI",
+          "productName": "Climatological Report (Daily)"
+        }
+      ]
+    },
+    "product": {
+      "@id": "https://api.weather.gov/products/c115ef5a-ea2a-4b06-a6d6-b6741990a01f",
+      "id": "c115ef5a-ea2a-4b06-a6d6-b6741990a01f",
+      "wmoCollectiveId": "CDUS43",
+      "issuingOffice": "KLOT",
+      "issuanceTime": "2026-12-16T06:35:00+00:00",
+      "productCode": "CLI",
+      "productName": "Climatological Report (Daily)",
+      "productText": "\n000\nCDUS43 KLOT 160635\nCLIMDW\n\nCLIMATE REPORT \nNATIONAL WEATHER SERVICE CHICAGO IL\n1235 AM CST WED DEC 16 2026\n\n...................................\n\n...THE CHICAGO-MIDWAY CLIMATE SUMMARY FOR DECEMBER 15 2026...\n\nCLIMATE NORMAL PERIOD: 1991 TO 2020\nCLIMATE RECORD PERIOD: 1928 TO 2026\n\n\nWEATHER ITEM   OBSERVED TIME   RECORD YEAR NORMAL DEPARTURE LAST      \n                VALUE   (LST)  VALUE       VALUE  FROM      YEAR     \n                                                  NORMAL           \n...................................................................\nTEMPERATURE (F)                                                          \n YESTERDAY                                                           \n  MAXIMUM         33   3:50 PM  66    2021  38     -5       22        \n  MINIMUM         20  11:54 PM  -8    1951  25     -5        3        \n                                      1989                           \n  AVERAGE         27                        31     -4       13\n"
+    }
+  }
+}

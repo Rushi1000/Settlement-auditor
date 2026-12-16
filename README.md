@@ -83,3 +83,21 @@ independent station data.
 The [December 15 export](docs/data/settlements-2026-12-15.csv) covers 123 dates per
 series, August 14 through December 14, 2026. The [public verification run](https://github.com/Rushi1000/Settlement-auditor/actions/runs/49579770483)
 found six finalized markets and one winner on all 246 series-days.
+
+## Daily climate and settlement check
+
+With the same virtual environment, migrations and `AUDITOR_DB_URL`, run
+`python -m engine.daily_check` to check the previous climate day for
+KNYC and KMDW. Use `--station KNYC` or `--station KMDW` to select one.
+Each station becomes due at 09:00 local time. The checker looks up the
+corresponding public Kalshi event and uses the collector’s verified market
+rows as a fallback to run the NWS checks during a market API outage.
+
+The check reads only `hourly` observations in the station's standard-time
+day and writes [flags](docs/findings.md#how-to-read-the-flags) to `anomalies`.
+It retains the first live flag per station, climate date and kind. A
+PostgreSQL transaction advisory lock serializes concurrent inserts without
+a schema change. A rerun can add a later settlement flag.
+
+Exit 75 indicates a pending settlement or a failed check. The
+[systemd timers](deploy/homelab.md#daily-climate-check) handle retries.

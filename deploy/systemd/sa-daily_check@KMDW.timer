@@ -1,0 +1,10 @@
+[Unit]
+Description=Check KMDW climate reports at 09:00 local time
+
+[Timer]
+OnCalendar=*-*-* 09:00:00 America/Chicago
+Persistent=true
+AccuracySec=1s
+
+[Install]
+WantedBy=timers.target
