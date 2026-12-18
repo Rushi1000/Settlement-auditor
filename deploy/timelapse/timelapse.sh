@@ -24,9 +24,9 @@ command -v chromium >/dev/null && command -v ffmpeg >/dev/null || {
   apt-get update -q && apt-get install -y -q chromium ffmpeg fonts-dejavu-core
 }
 
-# Markets open the morning before; show from 10:00 the day before to 23:55.
+# Markets open the morning before and settle the next morning: 10:00 the day before to 12:00 the day after.
 START=$(TZ=$TZNAME date -d "$DAY - 1 day 10:00" +%s)
-END=$(TZ=$TZNAME date -d "$DAY 23:55" +%s)
+END=$(TZ=$TZNAME date -d "$DAY + 1 day 12:00" +%s)
 NOW=$(date +%s)
 [ "$END" -gt "$NOW" ] && END=$NOW
 

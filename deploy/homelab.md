@@ -62,3 +62,13 @@ pct push 202 /root/timelapse.sh /root/timelapse.sh
 pct exec 202 -- sh /root/timelapse.sh 2026-12-16 KXHIGHNY 5 test      # one frame
 pct exec 202 -- sh -c 'nohup sh /root/timelapse.sh 2026-12-16 > /root/timelapse.log 2>&1 &'
 ```
+
+### Replaying a past day (e.g. June 2, 2025)
+Load the day once from public data (Kalshi historical candlesticks plus the
+archived NWS readings in docs/data/), then make the video:
+```
+pct exec 200 -- sh -c 'set -a; . /etc/settlement-auditor/env; cd /opt/settlement-auditor && .venv/bin/python -m engine.replay.backfill 2025-06-02'
+pct exec 202 -- sh -c 'nohup sh /root/timelapse.sh 2025-06-02 > /root/timelapse.log 2>&1 &'
+```
+Backfilled rows are ordinary rows for a past date; the settlement is an
+`anomalies` row with `replay = true` and `detail.source = 'backfill'`.

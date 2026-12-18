@@ -97,7 +97,7 @@
           "rawQuery": true,
           "editorMode": "code",
           "format": "table",
-          "rawSql": "WITH c AS (\n  SELECT CASE '${city}' WHEN 'KXHIGHCHI' THEN 'KMDW' ELSE 'KNYC' END AS st,\n         CASE '${city}' WHEN 'KXHIGHCHI' THEN 'America/Chicago' ELSE 'America/New_York' END AS tz\n)\nSELECT max(o.temp_f) AS \"High so far\"\nFROM observations o, c\nWHERE o.station_id = c.st AND o.product = 'hourly'\n  AND o.ts <= coalesce(nullif('${asof}', '')::timestamptz, now())\n  AND o.ts >= (coalesce(nullif('${day}', '')::date, (coalesce(nullif('${asof}', '')::timestamptz, now()) AT TIME ZONE c.tz)::date)::timestamp AT TIME ZONE c.tz)\n  AND o.ts < ((coalesce(nullif('${day}', '')::date, (coalesce(nullif('${asof}', '')::timestamptz, now()) AT TIME ZONE c.tz)::date) + 1)::timestamp AT TIME ZONE c.tz)"
+          "rawSql": "WITH c AS (\n  SELECT CASE '${city}' WHEN 'KXHIGHCHI' THEN 'KMDW' ELSE 'KNYC' END AS st,\n         CASE '${city}' WHEN 'KXHIGHCHI' THEN 'America/Chicago' ELSE 'America/New_York' END AS tz\n)\nSELECT max(o.temp_f) AS \"High so far\"\nFROM observations o, c\nWHERE o.station_id = c.st AND o.product IN ('hourly', '5min')\n  AND o.ts <= coalesce(nullif('${asof}', '')::timestamptz, now())\n  AND o.ts >= (coalesce(nullif('${day}', '')::date, (coalesce(nullif('${asof}', '')::timestamptz, now()) AT TIME ZONE c.tz)::date)::timestamp AT TIME ZONE c.tz)\n  AND o.ts < ((coalesce(nullif('${day}', '')::date, (coalesce(nullif('${asof}', '')::timestamptz, now()) AT TIME ZONE c.tz)::date) + 1)::timestamp AT TIME ZONE c.tz)"
         }
       ],
       "fieldConfig": {
@@ -227,7 +227,7 @@
           "rawQuery": true,
           "editorMode": "code",
           "format": "table",
-          "rawSql": "WITH c AS (\n  SELECT CASE '${city}' WHEN 'KXHIGHCHI' THEN 'KMDW' ELSE 'KNYC' END AS st,\n         CASE '${city}' WHEN 'KXHIGHCHI' THEN 'America/Chicago' ELSE 'America/New_York' END AS tz\n)\nSELECT extract(epoch FROM coalesce(nullif('${asof}', '')::timestamptz, now()) - max(o.ts)) AS \"Age\"\nFROM observations o, c\nWHERE o.station_id = c.st AND o.product = 'hourly' AND o.ts > coalesce(nullif('${asof}', '')::timestamptz, now()) - interval '1 day' AND o.ts <= coalesce(nullif('${asof}', '')::timestamptz, now())"
+          "rawSql": "WITH c AS (\n  SELECT CASE '${city}' WHEN 'KXHIGHCHI' THEN 'KMDW' ELSE 'KNYC' END AS st,\n         CASE '${city}' WHEN 'KXHIGHCHI' THEN 'America/Chicago' ELSE 'America/New_York' END AS tz\n)\nSELECT extract(epoch FROM coalesce(nullif('${asof}', '')::timestamptz, now()) - max(o.ts)) AS \"Age\"\nFROM observations o, c\nWHERE o.station_id = c.st AND o.product IN ('hourly', '5min') AND o.ts > coalesce(nullif('${asof}', '')::timestamptz, now()) - interval '1 day' AND o.ts <= coalesce(nullif('${asof}', '')::timestamptz, now())"
         }
       ],
       "fieldConfig": {
@@ -450,7 +450,7 @@
         "type": "grafana-postgresql-datasource",
         "uid": "auditor"
       },
-      "description": "Solid: NWS readings at the settlement station, collected by our homelab. Dashed: the station's high so far. Orange: the high Kalshi's market expects, the odds-weighted middle of each bracket.",
+      "description": "Solid: NWS readings at the settlement station, collected by our homelab. Dashed: the station's high so far. Orange: the high Kalshi's market expects, the odds-weighted middle of each bracket. Red dot: the value Kalshi settled on, at the moment it settled.",
       "gridPos": {
         "x": 0,
         "y": 15,
@@ -467,7 +467,7 @@
           "rawQuery": true,
           "editorMode": "code",
           "format": "table",
-          "rawSql": "WITH c AS (\n  SELECT CASE '${city}' WHEN 'KXHIGHCHI' THEN 'KMDW' ELSE 'KNYC' END AS st,\n         CASE '${city}' WHEN 'KXHIGHCHI' THEN 'America/Chicago' ELSE 'America/New_York' END AS tz\n)\nSELECT o.ts AS time,\n       o.temp_f AS \"Observed\",\n       max(o.temp_f) OVER (PARTITION BY (o.ts AT TIME ZONE c.tz)::date ORDER BY o.ts) AS \"High so far\"\nFROM observations o, c\nWHERE o.station_id = c.st AND o.product = 'hourly' AND $__timeFilter(o.ts) AND o.ts <= coalesce(nullif('${asof}', '')::timestamptz, now())\n  AND o.ts <= coalesce(nullif('${asof}', '')::timestamptz, now())\n  AND o.ts >= (coalesce(nullif('${day}', '')::date, (coalesce(nullif('${asof}', '')::timestamptz, now()) AT TIME ZONE c.tz)::date)::timestamp AT TIME ZONE c.tz)\n  AND o.ts < ((coalesce(nullif('${day}', '')::date, (coalesce(nullif('${asof}', '')::timestamptz, now()) AT TIME ZONE c.tz)::date) + 1)::timestamp AT TIME ZONE c.tz)\nORDER BY 1"
+          "rawSql": "WITH c AS (\n  SELECT CASE '${city}' WHEN 'KXHIGHCHI' THEN 'KMDW' ELSE 'KNYC' END AS st,\n         CASE '${city}' WHEN 'KXHIGHCHI' THEN 'America/Chicago' ELSE 'America/New_York' END AS tz\n)\nSELECT o.ts AS time,\n       o.temp_f AS \"Observed\",\n       max(o.temp_f) OVER (PARTITION BY (o.ts AT TIME ZONE c.tz)::date ORDER BY o.ts) AS \"High so far\"\nFROM observations o, c\nWHERE o.station_id = c.st AND o.product IN ('hourly', '5min') AND $__timeFilter(o.ts) AND o.ts <= coalesce(nullif('${asof}', '')::timestamptz, now())\n  AND o.ts <= coalesce(nullif('${asof}', '')::timestamptz, now())\n  AND o.ts >= (coalesce(nullif('${day}', '')::date, (coalesce(nullif('${asof}', '')::timestamptz, now()) AT TIME ZONE c.tz)::date)::timestamp AT TIME ZONE c.tz)\n  AND o.ts < ((coalesce(nullif('${day}', '')::date, (coalesce(nullif('${asof}', '')::timestamptz, now()) AT TIME ZONE c.tz)::date) + 1)::timestamp AT TIME ZONE c.tz)\nORDER BY 1"
         },
         {
           "refId": "B",
@@ -479,6 +479,17 @@
           "editorMode": "code",
           "format": "time_series",
           "rawSql": "WITH c AS (\n  SELECT CASE '${city}' WHEN 'KXHIGHCHI' THEN 'America/Chicago' ELSE 'America/New_York' END AS tz\n), m AS (\n  SELECT ticker,\n         substr(split_part(ticker, '-', 3), 1, 1) AS kind,\n         substr(split_part(ticker, '-', 3), 2)::numeric AS k\n  FROM markets, c\n  WHERE ticker LIKE '${city}-' || upper(to_char(coalesce(nullif('${day}', '')::date, (coalesce(nullif('${asof}', '')::timestamptz, now()) AT TIME ZONE c.tz)::date), 'YYMONDD')) || '-%'\n), b AS (\n  SELECT ticker, k,\n         CASE WHEN kind = 'B' THEN (k - 0.5)::int || '–' || (k + 0.5)::int || '°F'\n              WHEN k < (SELECT min(k) FROM m WHERE kind = 'B') THEN 'below ' || k::int || '°F'\n              ELSE 'above ' || k::int || '°F' END AS bracket\n  FROM m\n), v AS (\n  SELECT ticker, CASE WHEN bracket LIKE 'below%' THEN k - 1\n                      WHEN bracket LIKE 'above%' THEN k + 1\n                      ELSE k END AS val\n  FROM b\n), pm AS (\n  SELECT $__timeGroup(p.ts, '1m') AS t, p.ticker, avg((coalesce(p.yes_bid, 0) + coalesce(p.yes_ask, 1)) / 2 * 100) AS mid\n  FROM prices p JOIN b USING (ticker)\n  WHERE $__timeFilter(p.ts) AND p.ts <= coalesce(nullif('${asof}', '')::timestamptz, now())\n  GROUP BY 1, 2\n)\nSELECT pm.t AS time,\n       sum(pm.mid * v.val) / nullif(sum(pm.mid), 0) AS \"Kalshi: market's expected high\"\nFROM pm JOIN v USING (ticker)\nGROUP BY 1\nORDER BY 1"
+        },
+        {
+          "refId": "C",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "auditor"
+          },
+          "rawQuery": true,
+          "editorMode": "code",
+          "format": "table",
+          "rawSql": "WITH c AS (\n  SELECT CASE '${city}' WHEN 'KXHIGHCHI' THEN 'KMDW' ELSE 'KNYC' END AS st,\n         CASE '${city}' WHEN 'KXHIGHCHI' THEN 'America/Chicago' ELSE 'America/New_York' END AS tz\n)\nSELECT coalesce((a.detail->>'settlement_ts')::timestamptz, a.ts) AS time,\n       (a.detail->>'settled_high_f')::numeric AS \"Kalshi settled at\"\nFROM anomalies a, c\nWHERE a.station_id = c.st AND a.detail ? 'settled_high_f'\n  AND a.detail->>'climate_date' = (coalesce(nullif('${day}', '')::date, (coalesce(nullif('${asof}', '')::timestamptz, now()) AT TIME ZONE c.tz)::date))::text\n  AND coalesce((a.detail->>'settlement_ts')::timestamptz, a.ts) <= coalesce(nullif('${asof}', '')::timestamptz, now())\nORDER BY 1"
         }
       ],
       "fieldConfig": {
@@ -569,6 +580,33 @@
                   "mode": "fixed",
                   "fixedColor": "blue"
                 }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Kalshi settled at"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "red"
+                }
+              },
+              {
+                "id": "custom.drawStyle",
+                "value": "points"
+              },
+              {
+                "id": "custom.pointSize",
+                "value": 16
+              },
+              {
+                "id": "custom.showPoints",
+                "value": "always"
               }
             ]
           }
