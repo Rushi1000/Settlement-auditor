@@ -443,7 +443,7 @@
           "rawQuery": true,
           "editorMode": "code",
           "format": "table",
-          "rawSql": "WITH c AS (\n  SELECT CASE '${city}' WHEN 'KXHIGHCHI' THEN 'KMDW' ELSE 'KNYC' END AS st,\n         CASE '${city}' WHEN 'KXHIGHCHI' THEN 'America/Chicago' ELSE 'America/New_York' END AS tz\n)\nSELECT o.ts AS time,\n       o.temp_f AS \"Observed\",\n       max(o.temp_f) OVER (PARTITION BY (o.ts AT TIME ZONE c.tz)::date ORDER BY o.ts) AS \"High so far\"\nFROM observations o, c\nWHERE o.station_id = c.st AND o.product = 'hourly' AND $__timeFilter(o.ts)\nORDER BY 1"
+          "rawSql": "WITH c AS (\n  SELECT CASE '${city}' WHEN 'KXHIGHCHI' THEN 'KMDW' ELSE 'KNYC' END AS st,\n         CASE '${city}' WHEN 'KXHIGHCHI' THEN 'America/Chicago' ELSE 'America/New_York' END AS tz\n)\nSELECT o.ts AS time,\n       o.temp_f AS \"Observed\",\n       max(o.temp_f) OVER (PARTITION BY (o.ts AT TIME ZONE c.tz)::date ORDER BY o.ts) AS \"High so far\"\nFROM observations o, c\nWHERE o.station_id = c.st AND o.product = 'hourly' AND $__timeFilter(o.ts)\n  AND o.ts >= (date_trunc('day', now() AT TIME ZONE c.tz) AT TIME ZONE c.tz)\nORDER BY 1"
         },
         {
           "refId": "B",
