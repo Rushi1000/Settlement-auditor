@@ -1,0 +1,24 @@
+{
+  "markets": [
+    {"ticker": "KXHIGHNY-25JUN02-T72", "event_ticker": "KXHIGHNY-25JUN02", "result": "yes",
+     "expiration_value": "66", "settlement_ts": "2025-06-03T14:59:59.3625Z",
+     "close_time": "2025-06-03T03:59:00Z", "strike_type": "less", "cap_strike": 72},
+    {"ticker": "KXHIGHNY-25JUN02-B72.5", "event_ticker": "KXHIGHNY-25JUN02", "result": "no",
+     "expiration_value": "66", "settlement_ts": "2025-06-03T14:59:59.3625Z",
+     "close_time": "2025-06-03T03:59:00Z", "strike_type": "between", "floor_strike": 72, "cap_strike": 73},
+    {"ticker": "KXHIGHNY-25JUN03-T80", "event_ticker": "KXHIGHNY-25JUN03", "result": "no"}
+  ],
+  "candlesticks": {
+    "ticker": "KXHIGHNY-25JUN02-T72",
+    "candlesticks": [
+      {"end_period_ts": 1748872800, "volume": "10.00", "open_interest": "50.00",
+       "yes_bid": {"open": "0.6000", "low": "0.6000", "high": "0.6200", "close": "0.6100"},
+       "yes_ask": {"open": "0.6400", "low": "0.6300", "high": "0.6500", "close": "0.6300"},
+       "price": {"open": null, "low": null, "high": null, "close": "0.6200", "mean": null, "previous": null}},
+      {"end_period_ts": 1748872860, "volume": "0.00", "open_interest": "50.00",
+       "yes_bid": {"open": "0.6100", "low": "0.6100", "high": "0.6100", "close": "0.6100"},
+       "yes_ask": {"open": "0.6300", "low": "0.6300", "high": "0.6300", "close": "0.6300"},
+       "price": {"open": null, "low": null, "high": null, "close": null, "mean": null, "previous": null}}
+    ]
+  }
+}

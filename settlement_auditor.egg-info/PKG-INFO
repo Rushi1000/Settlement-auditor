@@ -1,0 +1,8 @@
+Metadata-Version: 2.4
+Name: settlement-auditor
+Version: 0.1.0
+Requires-Python: >=3.11
+Requires-Dist: httpx==0.28.1
+Requires-Dist: psycopg[binary]==3.3.10
+Provides-Extra: dev
+Requires-Dist: pytest==9.2.0; extra == "dev"
