@@ -345,7 +345,7 @@
         "x": 0,
         "y": 4,
         "w": 16,
-        "h": 13
+        "h": 11
       },
       "targets": [
         {
@@ -403,7 +403,7 @@
         "x": 16,
         "y": 4,
         "w": 8,
-        "h": 13
+        "h": 11
       },
       "targets": [
         {
@@ -453,9 +453,9 @@
       "description": "Solid: NWS readings at the settlement station, collected by our homelab. Dashed: the station's high so far. Orange: the high Kalshi's market expects, the odds-weighted middle of each bracket.",
       "gridPos": {
         "x": 0,
-        "y": 17,
+        "y": 15,
         "w": 24,
-        "h": 12
+        "h": 11
       },
       "targets": [
         {
