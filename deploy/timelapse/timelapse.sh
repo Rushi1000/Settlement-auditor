@@ -24,9 +24,9 @@ command -v chromium >/dev/null && command -v ffmpeg >/dev/null || {
   apt-get update -q && apt-get install -y -q chromium ffmpeg fonts-dejavu-core
 }
 
-# Markets open the morning before; show from 09:00 the day before to midnight.
-START=$(TZ=$TZNAME date -d "$DAY - 1 day 09:00" +%s)
-END=$(TZ=$TZNAME date -d "$DAY + 1 day 00:00" +%s)
+# Markets open the morning before; show from 10:00 the day before to 23:55.
+START=$(TZ=$TZNAME date -d "$DAY - 1 day 10:00" +%s)
+END=$(TZ=$TZNAME date -d "$DAY 23:55" +%s)
 NOW=$(date +%s)
 [ "$END" -gt "$NOW" ] && END=$NOW
 
@@ -39,8 +39,8 @@ t=$START
 [ "$MODE" = test ] && t=$END
 while [ "$t" -le "$END" ]; do
   ASOF=$(date -u -d "@$t" +%Y-%m-%dT%H:%M:%SZ)
-  URL="http://localhost:3000/d/settlement-live?orgId=1&kiosk&var-city=$CITY&var-asof=$ASOF&from=${START}000&to=${END}000"
-  chromium --headless=new --no-sandbox --disable-gpu --hide-scrollbars \
+  URL="http://localhost:3000/d/settlement-live?orgId=1&kiosk&var-city=$CITY&var-day=$DAY&var-asof=$ASOF&from=${START}000&to=${END}000"
+  TZ=$TZNAME chromium --headless=new --no-sandbox --disable-gpu --hide-scrollbars \
     --window-size=1920,1080 --virtual-time-budget=20000 \
     --screenshot="$WORK/$(printf %05d $i).png" "$URL" >/dev/null 2>&1
   i=$((i + 1))
