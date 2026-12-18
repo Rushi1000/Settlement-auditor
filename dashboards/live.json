@@ -421,17 +421,17 @@
     {
       "id": 7,
       "type": "timeseries",
-      "title": "Temperature at the settlement station (NWS)",
+      "title": "Today's high: my station (NWS) vs what Kalshi expects",
       "datasource": {
         "type": "grafana-postgresql-datasource",
         "uid": "auditor"
       },
-      "description": "Central Park (KNYC) or Midway (KMDW), the stations these markets settle on.",
+      "description": "Solid: NWS readings at the settlement station, collected by our homelab. Dashed: the station's high so far. Orange: the high Kalshi's market expects, the odds-weighted middle of each bracket.",
       "gridPos": {
         "x": 0,
         "y": 17,
         "w": 24,
-        "h": 9
+        "h": 12
       },
       "targets": [
         {
@@ -444,6 +444,17 @@
           "editorMode": "code",
           "format": "table",
           "rawSql": "WITH c AS (\n  SELECT CASE '${city}' WHEN 'KXHIGHCHI' THEN 'KMDW' ELSE 'KNYC' END AS st,\n         CASE '${city}' WHEN 'KXHIGHCHI' THEN 'America/Chicago' ELSE 'America/New_York' END AS tz\n)\nSELECT o.ts AS time,\n       o.temp_f AS \"Observed\",\n       max(o.temp_f) OVER (PARTITION BY (o.ts AT TIME ZONE c.tz)::date ORDER BY o.ts) AS \"High so far\"\nFROM observations o, c\nWHERE o.station_id = c.st AND o.product = 'hourly' AND $__timeFilter(o.ts)\nORDER BY 1"
+        },
+        {
+          "refId": "B",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "auditor"
+          },
+          "rawQuery": true,
+          "editorMode": "code",
+          "format": "time_series",
+          "rawSql": "WITH c AS (\n  SELECT CASE '${city}' WHEN 'KXHIGHCHI' THEN 'America/Chicago' ELSE 'America/New_York' END AS tz\n), m AS (\n  SELECT ticker,\n         substr(split_part(ticker, '-', 3), 1, 1) AS kind,\n         substr(split_part(ticker, '-', 3), 2)::numeric AS k\n  FROM markets, c\n  WHERE ticker LIKE '${city}-' || upper(to_char(now() AT TIME ZONE c.tz, 'YYMONDD')) || '-%'\n), b AS (\n  SELECT ticker, k,\n         CASE WHEN kind = 'B' THEN (k - 0.5)::int || '–' || (k + 0.5)::int || '°F'\n              WHEN k < (SELECT min(k) FROM m WHERE kind = 'B') THEN 'below ' || k::int || '°F'\n              ELSE 'above ' || k::int || '°F' END AS bracket\n  FROM m\n), v AS (\n  SELECT ticker, CASE WHEN bracket LIKE 'below%' THEN k - 1\n                      WHEN bracket LIKE 'above%' THEN k + 1\n                      ELSE k END AS val\n  FROM b\n), pm AS (\n  SELECT $__timeGroup(p.ts, '1m') AS t, p.ticker, avg((coalesce(p.yes_bid, 0) + coalesce(p.yes_ask, 1)) / 2 * 100) AS mid\n  FROM prices p JOIN b USING (ticker)\n  WHERE $__timeFilter(p.ts)\n  GROUP BY 1, 2\n)\nSELECT pm.t AS time,\n       sum(pm.mid * v.val) / nullif(sum(pm.mid), 0) AS \"Kalshi: market's expected high\"\nFROM pm JOIN v USING (ticker)\nGROUP BY 1\nORDER BY 1"
         }
       ],
       "fieldConfig": {
@@ -481,6 +492,59 @@
               {
                 "id": "custom.showPoints",
                 "value": "never"
+              },
+              {
+                "id": "displayName",
+                "value": "My station: high so far"
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "green"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Kalshi: market's expected high"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "orange"
+                }
+              },
+              {
+                "id": "custom.lineWidth",
+                "value": 3
+              },
+              {
+                "id": "custom.showPoints",
+                "value": "never"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Observed"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "My station: reading"
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "blue"
+                }
               }
             ]
           }
