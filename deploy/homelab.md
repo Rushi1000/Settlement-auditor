@@ -49,3 +49,16 @@ sh /root/grafana-setup.sh
 It creates CT 202 if missing, sets up the read-only role and `pg_hba` line,
 installs Grafana from apt.grafana.com and provisions `dashboards/live.json`.
 Safe to re-run. To update the dashboard later, re-run the same two commands.
+
+## Timelapse videos (container 202)
+`deploy/timelapse/timelapse.sh` replays a market day from stored data: each
+frame is the dashboard redrawn "as of" that moment (hidden `asof` variable),
+captured with headless Chromium and joined with ffmpeg. Grafana allows
+anonymous read-only viewing so the headless browser can load it.
+Give CT 202 2 GB first: `pct set 202 --memory 2048`. On the Dell-EMC host:
+```
+pct pull 200 /opt/settlement-auditor/deploy/timelapse/timelapse.sh /root/timelapse.sh
+pct push 202 /root/timelapse.sh /root/timelapse.sh
+pct exec 202 -- sh /root/timelapse.sh 2026-12-16 KXHIGHNY 5 test      # one frame
+pct exec 202 -- sh -c 'nohup sh /root/timelapse.sh 2026-12-16 > /root/timelapse.log 2>&1 &'
+```

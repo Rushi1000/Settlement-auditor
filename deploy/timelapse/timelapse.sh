@@ -1,0 +1,60 @@
+#!/bin/sh
+# Runs inside the grafana container (202). Replays one market day from the
+# data already stored and writes a timelapse video. Nothing is faked: each
+# frame is the live dashboard redrawn "as of" that moment.
+#
+#   sh timelapse.sh 2026-12-16                 New York, 5-minute steps
+#   sh timelapse.sh 2026-12-18 KXHIGHCHI 10    Chicago, 10-minute steps
+#   sh timelapse.sh 2026-12-18 KXHIGHNY 5 test one frame only, to check it renders
+#
+# Output: /root/timelapse-<date>-<city>.mp4
+set -eu
+
+DAY=${1:?usage: timelapse.sh YYYY-MM-DD [KXHIGHNY|KXHIGHCHI] [step minutes] [test]}
+CITY=${2:-KXHIGHNY}
+STEP=${3:-5}
+MODE=${4:-full}
+FPS=30
+case $CITY in
+  KXHIGHCHI) TZNAME=America/Chicago ;;
+  *)         TZNAME=America/New_York ;;
+esac
+
+command -v chromium >/dev/null && command -v ffmpeg >/dev/null || {
+  apt-get update -q && apt-get install -y -q chromium ffmpeg fonts-dejavu-core
+}
+
+# Markets open the morning before; show from 09:00 the day before to midnight.
+START=$(TZ=$TZNAME date -d "$DAY - 1 day 09:00" +%s)
+END=$(TZ=$TZNAME date -d "$DAY + 1 day 00:00" +%s)
+NOW=$(date +%s)
+[ "$END" -gt "$NOW" ] && END=$NOW
+
+WORK=$(mktemp -d)
+trap 'rm -rf "$WORK"' EXIT
+OUT=/root/timelapse-$DAY-$CITY.mp4
+
+i=0
+t=$START
+[ "$MODE" = test ] && t=$END
+while [ "$t" -le "$END" ]; do
+  ASOF=$(date -u -d "@$t" +%Y-%m-%dT%H:%M:%SZ)
+  URL="http://localhost:3000/d/settlement-live?orgId=1&kiosk&var-city=$CITY&var-asof=$ASOF&from=${START}000&to=${END}000"
+  chromium --headless=new --no-sandbox --disable-gpu --hide-scrollbars \
+    --window-size=1920,1080 --virtual-time-budget=20000 \
+    --screenshot="$WORK/$(printf %05d $i).png" "$URL" >/dev/null 2>&1
+  i=$((i + 1))
+  [ "$MODE" = test ] && break
+  [ $((i % 20)) -eq 0 ] && echo "$i frames (as of $ASOF)"
+  t=$((t + STEP * 60))
+done
+
+if [ "$MODE" = test ]; then
+  cp "$WORK/00000.png" /root/timelapse-test.png
+  echo "Test frame: /root/timelapse-test.png ($(stat -c %s /root/timelapse-test.png) bytes)"
+  exit 0
+fi
+
+ffmpeg -loglevel error -y -framerate $FPS -i "$WORK/%05d.png" \
+  -c:v libx264 -preset veryfast -crf 20 -pix_fmt yuv420p "$OUT"
+echo "Done: $OUT ($i frames, $((i / FPS)) s)"
