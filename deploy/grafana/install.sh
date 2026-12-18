@@ -25,6 +25,11 @@ if [ ! -s "$ENVFILE" ]; then
   } > "$ENVFILE")
 fi
 rm -f /root/grafana-ro-password
+# Read-only viewing without a login, so the timelapse's headless browser can
+# render the dashboard. Viewers can't edit anything; all data shown is public.
+for kv in GF_AUTH_ANONYMOUS_ENABLED=true GF_AUTH_ANONYMOUS_ORG_ROLE=Viewer GF_AUTH_ANONYMOUS_HIDE_VERSION=true; do
+  grep -q "^${kv%%=*}=" "$ENVFILE" || echo "$kv" >> "$ENVFILE"
+done
 
 install -d /etc/systemd/system/grafana-server.service.d
 printf '[Service]\nEnvironmentFile=%s\n' "$ENVFILE" \
