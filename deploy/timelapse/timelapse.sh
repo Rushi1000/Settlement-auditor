@@ -30,9 +30,13 @@ END=$(TZ=$TZNAME date -d "$DAY + 1 day 12:00" +%s)
 NOW=$(date +%s)
 [ "$END" -gt "$NOW" ] && END=$NOW
 
-WORK=$(mktemp -d)
-trap 'rm -rf "$WORK"' EXIT
 OUT=/root/timelapse-$DAY-$CITY.mp4
+# Frames are kept until the video is made, so a stopped run resumes here.
+if [ "$MODE" = test ]; then
+  WORK=$(mktemp -d); trap 'rm -rf "$WORK"' EXIT
+else
+  WORK=/root/timelapse-frames-$DAY-$CITY; mkdir -p "$WORK"
+fi
 
 # Stop rather than record live data if Grafana serves a dashboard without the
 # replay variables (it once rewrote the provisioned file mid-run).
@@ -51,9 +55,18 @@ while [ "$t" -le "$END" ]; do
   check_dashboard
   ASOF=$(date -u -d "@$t" +%Y-%m-%dT%H:%M:%SZ)
   URL="http://localhost:3000/d/settlement-live?orgId=1&kiosk&var-city=$CITY&var-day=$DAY&var-asof=$ASOF&from=${START}000&to=${END}000"
-  TZ=$TZNAME chromium --headless=new --no-sandbox --disable-gpu --hide-scrollbars \
-    --window-size=1920,1080 --virtual-time-budget=20000 \
-    --screenshot="$WORK/$(printf %05d $i).png" "$URL" >/dev/null 2>&1
+  FRAME="$WORK/$(printf %05d $i).png"
+  if [ ! -s "$FRAME" ]; then
+    # A screenshot can hang; give each try 90 s and retry twice.
+    for try in 1 2 3; do
+      TZ=$TZNAME timeout -k 10 90 chromium --headless=new --no-sandbox --disable-gpu --hide-scrollbars \
+        --window-size=1920,1080 --virtual-time-budget=20000 \
+        --screenshot="$FRAME" "$URL" >/dev/null 2>&1 || true
+      [ -s "$FRAME" ] && break
+      echo "frame $i: screenshot try $try failed (as of $ASOF)" >&2
+    done
+    [ -s "$FRAME" ] || { echo "frame $i failed 3 times; stopping. Re-run to resume." >&2; exit 1; }
+  fi
   i=$((i + 1))
   [ "$MODE" = test ] && break
   [ $((i % 20)) -eq 0 ] && echo "$i frames (as of $ASOF)"
@@ -68,4 +81,5 @@ fi
 
 ffmpeg -loglevel error -y -framerate $FPS -i "$WORK/%05d.png" \
   -c:v libx264 -preset veryfast -crf 20 -pix_fmt yuv420p "$OUT"
+rm -rf "$WORK"
 echo "Done: $OUT ($i frames, $((i / FPS)) s)"
