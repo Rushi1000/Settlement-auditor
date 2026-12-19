@@ -78,3 +78,11 @@ Backfilled rows are ordinary rows for a past date; the settlement is an
 `pct exec` returns. Use `systemd-run` as above. The dashboard file in CT 202
 is root-owned and read-only (`0444`) so Grafana can't rewrite it; the script
 also checks that Grafana still serves the replay variables before each frame.
+
+### Chart-only version for social posts
+`VIEW=chart` renders only the temperature chart (`viewPanel=7`), full screen at
+1.5x scale so the labels are readable on a phone, and writes
+`/root/timelapse-<date>-<city>-chart.mp4`:
+```
+pct exec 202 -- systemd-run --unit=timelapse --collect --setenv=VIEW=chart sh /root/timelapse.sh 2025-06-02
+```
