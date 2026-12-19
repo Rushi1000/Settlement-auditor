@@ -59,9 +59,12 @@ while [ "$t" -le "$END" ]; do
   if [ ! -s "$FRAME" ]; then
     # A screenshot can hang; give each try 90 s and retry twice.
     for try in 1 2 3; do
+      # Fresh throwaway profile each time: left behind, they filled the disk.
+      PROFILE=$(mktemp -d /tmp/timelapse-chrome.XXXXXX)
       TZ=$TZNAME timeout -k 10 90 chromium --headless=new --no-sandbox --disable-gpu --hide-scrollbars \
-        --window-size=1920,1080 --virtual-time-budget=20000 \
+        --user-data-dir="$PROFILE" --window-size=1920,1080 --virtual-time-budget=20000 \
         --screenshot="$FRAME" "$URL" >/dev/null 2>&1 || true
+      rm -rf "$PROFILE"
       [ -s "$FRAME" ] && break
       echo "frame $i: screenshot try $try failed (as of $ASOF)" >&2
     done
