@@ -34,10 +34,21 @@ WORK=$(mktemp -d)
 trap 'rm -rf "$WORK"' EXIT
 OUT=/root/timelapse-$DAY-$CITY.mp4
 
+# Stop rather than record live data if Grafana serves a dashboard without the
+# replay variables (it once rewrote the provisioned file mid-run).
+check_dashboard() {
+  curl -fs http://localhost:3000/api/dashboards/uid/settlement-live | grep -q '"asof"' || {
+    echo "Grafana's dashboard has no replay variables; stopping. Re-push dashboards/live.json." >&2
+    exit 1
+  }
+}
+check_dashboard
+
 i=0
 t=$START
 [ "$MODE" = test ] && t=$END
 while [ "$t" -le "$END" ]; do
+  check_dashboard
   ASOF=$(date -u -d "@$t" +%Y-%m-%dT%H:%M:%SZ)
   URL="http://localhost:3000/d/settlement-live?orgId=1&kiosk&var-city=$CITY&var-day=$DAY&var-asof=$ASOF&from=${START}000&to=${END}000"
   TZ=$TZNAME chromium --headless=new --no-sandbox --disable-gpu --hide-scrollbars \
