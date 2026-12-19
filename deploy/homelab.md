@@ -60,7 +60,8 @@ Give CT 202 2 GB first: `pct set 202 --memory 2048`. On the Dell-EMC host:
 pct pull 200 /opt/settlement-auditor/deploy/timelapse/timelapse.sh /root/timelapse.sh
 pct push 202 /root/timelapse.sh /root/timelapse.sh
 pct exec 202 -- sh /root/timelapse.sh 2026-12-16 KXHIGHNY 5 test      # one frame
-pct exec 202 -- sh -c 'nohup sh /root/timelapse.sh 2026-12-16 > /root/timelapse.log 2>&1 &'
+pct exec 202 -- systemd-run --unit=timelapse --collect sh /root/timelapse.sh 2026-12-16
+pct exec 202 -- journalctl -u timelapse --no-pager -n 3                  # progress
 ```
 
 ### Replaying a past day (e.g. June 2, 2025)
@@ -68,7 +69,12 @@ Load the day once from public data (Kalshi historical candlesticks plus the
 archived NWS readings in docs/data/), then make the video:
 ```
 pct exec 200 -- sh -c 'set -a; . /etc/settlement-auditor/env; cd /opt/settlement-auditor && .venv/bin/python -m engine.replay.backfill 2025-06-02'
-pct exec 202 -- sh -c 'nohup sh /root/timelapse.sh 2025-06-02 > /root/timelapse.log 2>&1 &'
+pct exec 202 -- systemd-run --unit=timelapse --collect sh /root/timelapse.sh 2025-06-02
 ```
 Backfilled rows are ordinary rows for a past date; the settlement is an
 `anomalies` row with `replay = true` and `detail.source = 'backfill'`.
+
+`nohup … &` inside `pct exec` does not survive: the job is killed when
+`pct exec` returns. Use `systemd-run` as above. The dashboard file in CT 202
+is root-owned and read-only (`0444`) so Grafana can't rewrite it; the script
+also checks that Grafana still serves the replay variables before each frame.

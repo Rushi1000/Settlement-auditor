@@ -66,8 +66,10 @@ providers:
       path: /var/lib/grafana/dashboards/auditor
 YAML
 
-install -d -o grafana -g grafana /var/lib/grafana/dashboards/auditor
-install -o grafana -g grafana -m 0644 /root/live.json /var/lib/grafana/dashboards/auditor/live.json
+# Root-owned and read-only: newer Grafana versions can write a provisioned
+# dashboard back to its file, which dropped the hidden replay variables once.
+install -d -o root -g root -m 0755 /var/lib/grafana/dashboards/auditor
+install -o root -g root -m 0444 /root/live.json /var/lib/grafana/dashboards/auditor/live.json
 
 systemctl daemon-reload
 systemctl enable grafana-server >/dev/null 2>&1
