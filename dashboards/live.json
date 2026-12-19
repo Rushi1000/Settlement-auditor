@@ -445,7 +445,7 @@
     {
       "id": 7,
       "type": "timeseries",
-      "title": "Today's high: my station (NWS) vs what Kalshi expects",
+      "title": "Actual temperature vs. what Kalshi expected",
       "datasource": {
         "type": "grafana-postgresql-datasource",
         "uid": "auditor"
@@ -495,7 +495,7 @@
       "fieldConfig": {
         "defaults": {
           "unit": "fahrenheit",
-          "decimals": 1,
+          "decimals": 0,
           "custom": {
             "lineWidth": 2,
             "showPoints": "always",
@@ -529,15 +529,15 @@
                 "value": "never"
               },
               {
-                "id": "displayName",
-                "value": "My station: high so far"
-              },
-              {
                 "id": "color",
                 "value": {
                   "mode": "fixed",
                   "fixedColor": "green"
                 }
+              },
+              {
+                "id": "displayName",
+                "value": "Actual high"
               }
             ]
           },
@@ -561,6 +561,10 @@
               {
                 "id": "custom.showPoints",
                 "value": "never"
+              },
+              {
+                "id": "displayName",
+                "value": "What the market expected"
               }
             ]
           },
@@ -571,15 +575,15 @@
             },
             "properties": [
               {
-                "id": "displayName",
-                "value": "My station: reading"
-              },
-              {
                 "id": "color",
                 "value": {
                   "mode": "fixed",
                   "fixedColor": "blue"
                 }
+              },
+              {
+                "id": "displayName",
+                "value": "Temperature now"
               }
             ]
           },
@@ -607,6 +611,10 @@
               {
                 "id": "custom.showPoints",
                 "value": "always"
+              },
+              {
+                "id": "displayName",
+                "value": "What Kalshi settled on"
               }
             ]
           }
@@ -615,7 +623,11 @@
       "options": {
         "legend": {
           "displayMode": "list",
-          "placement": "bottom"
+          "placement": "bottom",
+          "calcs": [
+            "lastNotNull"
+          ],
+          "showLegend": true
         },
         "tooltip": {
           "mode": "multi"
